@@ -15,6 +15,8 @@ return [
     'google_linked_subject' => 'A Google account was linked to your FamilyHUB account',
     'google_linked_line' => 'Someone just signed in with a Google account that uses your email address, and it is now linked to your FamilyHUB account.',
     'google_linked_action' => 'If this was you, nothing more to do. If it was not, ask your family admin to review your account and change your password right away.',
+    'ai_expired_subject' => 'FamilyHUB: AI sign-in expired (:agent)',
+    'ai_expired_body' => "The :agent sign-in on the server has expired.\n\nAI features (recipe import from a web page, reading medical documents) are paused until it is renewed.\n\nHow to fix it: whoever runs the server signs in again inside the ai-worker container by running\n\n:command\n\nin the directory of the FamilyHUB stack. The app notices within about 5 minutes and AI works again.\n\nYou get this e-mail once per expiry.",
     'salutation' => 'FamilyHUB',
     'shopping_list' => [
         'subject' => ':name — shopping list',

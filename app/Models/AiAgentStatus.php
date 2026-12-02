@@ -24,6 +24,7 @@ class AiAgentStatus extends Model
             'checked_at' => 'datetime',
             'last_success_at' => 'datetime',
             'last_auth_failure_at' => 'datetime',
+            'expiry_notified_at' => 'datetime',
         ];
     }
 }
