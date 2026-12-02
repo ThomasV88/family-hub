@@ -37,4 +37,15 @@ done < <(grep -rhoE 'client_max_body_size [0-9]+m' docker/nginx | awk '{print $2
 awk '/location ~ \^\/s\/\[A-Za-z0-9_-\]\+\(\/\.\*\)\?\$ \{/{f=1} f&&/access_log off;/{ok=1} f&&/^\}/{exit} END{exit ok?0:1}' "$SNIP" \
   || { echo "FAIL: the /s/ location is missing or logs access" >&2; exit 1; }
 
+# The same location must send no-referrer only: it must use the dedicated snippet (not the shared one with
+# strict-origin-when-cross-origin) and that snippet must carry exactly the shared headers otherwise.
+awk '/location ~ \^\/s\/\[A-Za-z0-9_-\]\+\(\/\.\*\)\?\$ \{/{f=1} f&&/security-headers-shared-link\.conf/{ok=1} f&&/security-headers\.conf/{bad=1} f&&/^\}/{exit} END{exit (ok&&!bad)?0:1}' "$SNIP" \
+  || { echo "FAIL: the /s/ location must include security-headers-shared-link.conf only" >&2; exit 1; }
+SH_DIR="$(dirname "$SNIP")"
+diff <(grep '^add_header' "$SH_DIR/security-headers.conf" | grep -v 'Referrer-Policy') \
+     <(grep '^add_header' "$SH_DIR/security-headers-shared-link.conf" | grep -v 'Referrer-Policy') >/dev/null \
+  || { echo "FAIL: security-headers-shared-link.conf drifted from security-headers.conf" >&2; exit 1; }
+grep -q 'Referrer-Policy "no-referrer"' "$SH_DIR/security-headers-shared-link.conf" \
+  || { echo "FAIL: the shared-link headers must set Referrer-Policy no-referrer" >&2; exit 1; }
+
 echo "CHECK-NGINX OK"
