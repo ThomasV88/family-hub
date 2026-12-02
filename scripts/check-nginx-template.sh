@@ -33,4 +33,8 @@ while read -r v; do
   [ "$n" -le 12 ] || { echo "FAIL: body limit $v exceeds 12m" >&2; exit 1; }
 done < <(grep -rhoE 'client_max_body_size [0-9]+m' docker/nginx | awk '{print $2}')
 
+# Public shopping links carry a secret in the path: the /s/ location must exist and must not write an access log.
+awk '/location ~ \^\/s\/\[A-Za-z0-9_-\]\+\(\/\.\*\)\?\$ \{/{f=1} f&&/access_log off;/{ok=1} f&&/^\}/{exit} END{exit ok?0:1}' "$SNIP" \
+  || { echo "FAIL: the /s/ location is missing or logs access" >&2; exit 1; }
+
 echo "CHECK-NGINX OK"

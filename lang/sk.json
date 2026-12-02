@@ -3225,7 +3225,7 @@
             "for_name": "Pre {name}",
             "start": "Začať nákup",
             "start_title": "Začať nákup?",
-            "start_body": "Počas nákupu je zoznam zamknutý, takže nikto nemôže meniť položky. Potom označte každú položku ako Kúpené alebo Nedostupné.",
+            "start_body": "Počas nákupu je zoznam zamknutý, takže nikto nemôže meniť položky. Potom označte každú položku ako Zakúpené alebo Nedostupné.",
             "start_confirm": "Začať nákup",
             "cancel": "Ešte nie",
             "finish_title": "Ukončiť nákup?",

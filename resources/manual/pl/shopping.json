@@ -101,7 +101,7 @@
           "Dopóki lista jest zablokowana, nikt nie może dodawać, usuwać ani edytować produktów.",
           "W sklepie osoba odpowiedzialna naciska przy każdym produkcie **Kupione** albo **Niedostępne**. Zmiana jest widoczna od razu. Wciśnięty przycisk ma też inną ikonę i grubą ramkę, więc nie zależy od koloru. Ponowne naciśnięcie tego samego przycisku cofa oznaczenie. Możesz szybko stukać wiele produktów: oznaczenia zapisują się jedno po drugim, a **Odblokuj listę** i **Zakończ zakupy** czekają, aż wszystkie zostaną zapisane.",
           "Jeśli oznaczenia nie da się zapisać, wraca tylko ten produkt i pojawia się komunikat **Nie udało się zapisać. Spróbuj ponownie.** Jeśli listę w międzyczasie zmieniła inna osoba (na przykład ją odblokowała), strona wczytuje się ponownie i o tym informuje.",
-          "Pozostali widzą oznaczenia i wiersz postępu dopiero po odświeżeniu strony.",
+          "Pozostali widzą oznaczenia i wiersz postępu w ciągu kilku sekund, bez ponownego wczytywania. Zakupy może zrobić także osoba bez konta przez link (zobacz [Udostępnianie listy linkiem](shopping#share)).",
           "**Odblokuj listę** przywraca planowanie, na przykład gdy o czymś zapomniałeś. Oznaczenia zostają zachowane."
         ] },
         { "type": "steps", "title": "Blokowanie i odblokowanie", "items": [
@@ -169,6 +169,29 @@
           "type": "tip",
           "text": "Komunikat po naciśnięciu Wyślij oznacza, że e-maile są wysyłane. Zwykle docierają w ciągu minuty. Dziennik audytu zapisuje tylko liczbę adresów, na które wysłano listę, nigdy same adresy."
         }
+      ]
+    },
+    {
+      "id": "share",
+      "title": "Udostępnianie listy linkiem",
+      "blocks": [
+        { "type": "p", "text": "Zakupy może zrobić także ktoś, kto nie ma konta, albo każdy, komu wyślesz listę. Tworzysz dla niego **link**. Kto go otworzy, zobaczy tylko tę jedną listę i może z niej robić zakupy bez logowania." },
+        { "type": "steps", "title": "Tworzenie linku", "items": [
+          "Otwórz listę i naciśnij przycisk udostępniania (ikona z trzema połączonymi kropkami) obok **Zablokuj listę**. Widzą go twórca i osoba odpowiedzialna, dopóki lista nie jest zakończona.",
+          "Wpisz **imię** osoby, dla której jest link, na przykład „Babcia”. To imię zobaczysz na liście, gdy będzie robić zakupy.",
+          "Naciśnij **Utwórz link**. Link pojawia się tylko raz. Naciśnij **Kopiuj link** (jeśli przeglądarka pozwala, kopiuje się też automatycznie) i wyślij go tej osobie, na przykład w wiadomości."
+        ] },
+        { "type": "warning", "text": "Cały link jest pokazany **tylko raz**. Jeśli go zgubisz, cofnij go i utwórz nowy." },
+        { "type": "p", "text": "Pod formularzem okno wymienia każdy link listy z imieniem, czasem utworzenia, czasem ostatniego użycia i stanem **Aktywny** lub **Cofnięty**. Link wyłączysz przyciskiem **Cofnij** i potwierdzeniem: przestaje działać od razu, także na już otwartej stronie. Lista może mieć najwyżej 10 aktywnych linków. Cofać można w każdym stanie listy; zakończona lista nie przyjmuje nowych linków." },
+        { "type": "p", "text": "Co może osoba z linkiem:" },
+        { "type": "list", "items": [
+          "Zobaczyć całą listę: nazwę, sklep, kto ją udostępnia, każdą pozycję z ilością, jednostką i notatką oraz postęp. Strona otwiera się w języku jej przeglądarki. Zdjęcia nie są pokazywane.",
+          "Nacisnąć **Zacznij zakupy**, co blokuje listę, potem oznaczyć każdą pozycję jako **Kupione** lub **Niedostępne** (ponowne dotknięcie cofa oznaczenie) i po oznaczeniu wszystkich nacisnąć **Zakończ zakupy**. Zakończona lista pozostaje czytelna przez link.",
+          "Widzieć zmiany wprowadzone przez innych w ciągu kilku sekund, bez ponownego wczytywania."
+        ] },
+        { "type": "p", "text": "Czego nie może: dodawać, usuwać ani edytować pozycji, odblokować listy, zmieniać ustawień ani zobaczyć niczego innego we FamilyHUB, na przykład innej listy, osób czy adresów e-mail. Zakończenie przez link nie proponuje nowej listy z niedostępnych pozycji. Zostają na zakończonej liście, a Ty możesz ją skopiować przez **Kopiuj listę**." },
+        { "type": "p", "text": "Na stronie Twojej listy informacja mówi **{imię} robi zakupy przez link**, gdy lista jest zablokowana, i **{imię} zrobił(a) zakupy przez link** po zakończeniu. Postęp odświeża się sam co kilka sekund. Odblokowanie listy przerywa zakupy i usuwa imię." },
+        { "type": "warning", "text": "Kto ma link, może go używać, dopóki go nie cofniesz. Wysyłaj go tylko osobie, dla której jest przeznaczony, i cofnij go po zakupach. Linki nie pokazują się w wyszukiwarkach. Dziennik audytu zapisuje tylko, że link został utworzony, cofnięty albo użyty do zakończenia zakupów, nigdy sam link ani imię." }
       ]
     },
     {

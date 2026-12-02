@@ -17,6 +17,10 @@ RUN set -eux; \
 # upload limits for wish images (app caps at 5 MiB; nginx allows 8m on the upload route only)
 COPY docker/app/php-uploads.ini "$PHP_INI_DIR/conf.d/zz-uploads.ini"
 
+# php-fpm access log without the request URI: the base image logs `%r` (the path), and a public shopping link carries its
+# secret in the path (/s/<token>). The file sorts after the image's zz-docker.conf and zz-prod.conf so it is read last.
+COPY docker/app/php-fpm-access.conf /usr/local/etc/php-fpm.d/zzz-access.conf
+
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /var/www/html

@@ -143,7 +143,7 @@ describe('phase 11 help registry and limits', () => {
 });
 
 describe('phase 11 manual section order', () => {
-    const IDS = ['overview', 'create-list', 'add-items', 'people', 'lock-and-shop', 'finish', 'copy', 'email', 'reminder', 'stores-catalog', 'units'];
+    const IDS = ['overview', 'create-list', 'add-items', 'people', 'lock-and-shop', 'finish', 'copy', 'email', 'share', 'reminder', 'stores-catalog', 'units'];
     it('has the same section ids in the same order in en, sk and pl', () => {
         for (const locale of LOCALES) {
             const topic = JSON.parse(readFileSync(`${root}/resources/manual/${locale}/shopping.json`, 'utf8'));

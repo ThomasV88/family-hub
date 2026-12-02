@@ -101,7 +101,7 @@
           "While the list is locked nobody can add, remove or edit items.",
           "In the shop the responsible person presses **Bought** or **Unavailable** next to each item. The change shows at once. The pressed button also gets a different icon and a thick border, so it does not depend on colour. Press the same button again to clear the mark. You can tap many items quickly: the marks are saved one after another, and **Unlock list** and **Finish shopping** wait until they are all saved.",
           "If a mark cannot be saved, only that item jumps back and a message says **Could not save. Try again.** If the list was changed by someone else meanwhile (for example unlocked), the page reloads and says so.",
-          "Everyone else sees the marks, and the progress line, after they reload the page.",
+          "Everyone else sees the marks and the progress line within a few seconds, without reloading. The shopping can also be done by someone without an account through a link (see [Sharing a list by link](shopping#share)).",
           "**Unlock list** brings the list back to planning, for example when you forgot an item. The marks are kept."
         ] },
         { "type": "steps", "title": "Locking and unlocking", "items": [
@@ -169,6 +169,29 @@
           "type": "tip",
           "text": "The message after pressing Send means the e-mails are being sent. They usually arrive within a minute. The audit log records only how many addresses a list was sent to, never the addresses."
         }
+      ]
+    },
+    {
+      "id": "share",
+      "title": "Sharing a list by link",
+      "blocks": [
+        { "type": "p", "text": "Someone who has no account, or any person you send the list to, can do the shopping for you. You create a **link** for them. Whoever opens it sees only that one list and can shop from it, without signing in." },
+        { "type": "steps", "title": "Creating a link", "items": [
+          "Open the list and press the share button (the icon with three connected dots) next to **Lock list**. The creator and the responsible person see it, while the list is not finished.",
+          "Type the **name** of the person the link is for, for example \"Granny\". You will see this name on the list when they shop.",
+          "Press **Create link**. The link appears once. Press **Copy link** (it is also copied automatically if the browser allows) and send it to the person, for example in a message."
+        ] },
+        { "type": "warning", "text": "The full link is shown **only once**. If you lose it, revoke it and create a new one." },
+        { "type": "p", "text": "Under the form, the window lists every link of the list with its name, when it was created, when it was last used and whether it is **Active** or **Revoked**. Press **Revoke** and confirm to turn a link off: it stops working at once, also on a page that is already open. A list can have up to 10 active links. You can revoke in every state of the list; a finished list takes no new links." },
+        { "type": "p", "text": "What the person with the link can do:" },
+        { "type": "list", "items": [
+          "See the whole list: its name, the store, who shared it, every item with its quantity, unit and note, and the progress. The page opens in the language of their browser. No pictures are shown.",
+          "Press **Start shopping**, which locks the list, then mark each item **Bought** or **Unavailable** (tap again to undo) and press **Finish shopping** when every item is marked. A finished list stays readable through the link.",
+          "See changes made by others within a few seconds, without reloading."
+        ] },
+        { "type": "p", "text": "What they cannot do: add, remove or edit items, unlock the list, change settings, or see anything else in FamilyHUB, such as another list, people or e-mail addresses. Finishing through a link does not offer a new list for the unavailable items. They stay on the finished list, and you can copy it with **Copy list**." },
+        { "type": "p", "text": "On your list page a note says **{name} is shopping with a link** while the list is locked and **Shopped by {name} with a link** once it is finished, and the progress refreshes by itself every few seconds. Unlocking the list stops the trip and clears the name." },
+        { "type": "warning", "text": "Anyone who has the link can use it until you revoke it. Send it only to the person it is meant for, and revoke it when the shopping is done. Links are kept out of search engines. The audit log records only that a link was created, revoked or used to finish the shopping, never the link or the name." }
       ]
     },
     {
