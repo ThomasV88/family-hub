@@ -8,7 +8,7 @@ it('has an nginx location for /s/ without an access log and with the security he
 
     expect(preg_match('#location ~ \^/s/\[A-Za-z0-9_-\]\+\(/\.\*\)\?\$ \{(.*?)\n\}#s', $conf, $m))->toBe(1);
     expect($m[1])->toContain('access_log off;')
-        ->and($m[1])->toContain('include /etc/nginx/snippets/security-headers.conf;')
+        ->and($m[1])->toContain('include /etc/nginx/snippets/security-headers-shared-link.conf;')
         ->and($m[1])->toContain('include /etc/nginx/snippets/fastcgi-app.conf;');
 });
 
