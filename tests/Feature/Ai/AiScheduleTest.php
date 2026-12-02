@@ -1,6 +1,7 @@
 <?php
 
 use App\Medical\Ai\CheckLoginJob;
+use App\Medical\Ai\KeepAliveJob;
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Queue;
@@ -72,4 +73,13 @@ it('schedules the upload batch tick every minute and the expiry hourly, both wit
         ->and($expire->expression)->toBe('0 * * * *')
         ->and($expire->command)->toContain('medical:expire-upload-batches')
         ->and($expire->withoutOverlapping)->toBeTrue();
+});
+
+it('schedules the daily keep-alive at 05:15 on the ai-control queue of the database connection', function () {
+    expect(aiScheduled('ai-keep-alive')->expression)->toBe('15 5 * * *');
+
+    Queue::fake();
+    aiScheduled('ai-keep-alive')->run(app());
+
+    Queue::assertPushed(KeepAliveJob::class, fn (KeepAliveJob $j) => $j->connection === 'database' && $j->queue === 'ai-control');
 });
