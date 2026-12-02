@@ -49,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureRememberDuration();
         $this->configureLoginLimiter();
         $this->configureShoppingMailLimiter();
+        $this->configureShoppingShareLimiters();
     }
 
     /** Remember cookie lives 30 days (the framework default is 400 days). */
@@ -71,6 +72,13 @@ class AppServiceProvider extends ServiceProvider
                 Limit::perDay((int) config('shopping.mail.per_user_day'))->by('shopping-mail-d:'.$by)->response($respond),
             ];
         });
+    }
+
+    /** Public shopping links: per IP and never keyed by the token (the key may reach the cache store). */
+    private function configureShoppingShareLimiters(): void
+    {
+        RateLimiter::for('shopping-share-read', fn (Request $request) => Limit::perMinute((int) config('shopping.share.read_per_minute'))->by('ssr:'.$request->ip()));
+        RateLimiter::for('shopping-share-write', fn (Request $request) => Limit::perMinute((int) config('shopping.share.write_per_minute'))->by('ssw:'.$request->ip()));
     }
 
     private function configureLoginLimiter(): void

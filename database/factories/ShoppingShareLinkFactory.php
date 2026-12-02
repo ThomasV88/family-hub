@@ -21,6 +21,7 @@ class ShoppingShareLinkFactory extends Factory
             'list_id' => ShoppingList::factory(),
             'token_hash' => ShareLinkService::hashToken(ShareLinkService::newToken()),
             'name' => fake()->firstName(),
+            'created_by' => fn (array $attrs) => ShoppingList::query()->whereKey($attrs['list_id'])->value('creator_id'),
         ];
     }
 

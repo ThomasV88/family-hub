@@ -28,11 +28,12 @@ class RequireAccess
 
     public function handle(Request $request, Closure $next, string $rule, ?string $module = null, ?string $level = null): Response
     {
-        $user = $request->user();
-
+        // Before asking for the user: public routes (the sessionless /s/ links) must not touch the auth guard at all.
         if ($rule === 'public') {
             return $next($request);
         }
+
+        $user = $request->user();
 
         if ($rule === 'guest') {
             return $user ? redirect('/') : $next($request);
