@@ -150,3 +150,27 @@ it('records the health of copilot from the local credential marker', function ()
     @unlink($dir.'/config.json');
     @rmdir($dir);
 });
+
+it('keeps an agent expired when the CLI still says logged in but the login file is older than the auth failure', function () {
+    $home = sys_get_temp_dir().'/codex-home-'.bin2hex(random_bytes(4));
+    mkdir($home);
+    file_put_contents($home.'/auth.json', '{}');
+    touch($home.'/auth.json', Carbon::parse('2026-11-14 09:00:00')->getTimestamp());
+    config(['ai.codex.home' => $home]);
+
+    Carbon::setTestNow('2026-11-14 10:00:00');
+    (new AgentHealth)->recordAuthFailure('codex');
+    Carbon::setTestNow('2026-11-14 10:05:00');
+    ($this->check)(0, 'Logged in using ChatGPT');
+
+    expect((new AgentHealth)->display())->toBe('expired');
+
+    // A new login rewrites the file after the failure: the agent is usable again.
+    touch($home.'/auth.json', Carbon::parse('2026-11-14 10:06:00')->getTimestamp());
+    Carbon::setTestNow('2026-11-14 10:10:00');
+    ($this->check)(0, 'Logged in using ChatGPT');
+    expect((new AgentHealth)->display())->toBe('logged_in');
+
+    @unlink($home.'/auth.json');
+    @rmdir($home);
+});

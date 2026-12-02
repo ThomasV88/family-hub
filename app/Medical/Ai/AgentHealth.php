@@ -138,6 +138,24 @@ final class AgentHealth
         return 'logged_in';
     }
 
+    /**
+     * True when the last real run hit an auth failure after the last success and the credential file has not been
+     * rewritten since (a new login or a token refresh rewrites it). The CLI's own status check only looks at the
+     * file, so a revoked refresh token still reads as "logged in"; this catches it.
+     */
+    public function authFailedSince(string $agent, ?Carbon $credentialsChangedAt): bool
+    {
+        if ($credentialsChangedAt === null) {
+            return false;
+        }
+        $row = AiAgentStatus::query()->find($agent);
+        $failure = $row?->last_auth_failure_at;
+
+        return $failure !== null
+            && ($row->last_success_at === null || $failure->gt($row->last_success_at))
+            && $failure->gt($credentialsChangedAt);
+    }
+
     /** 'unknown' is runnable: the UI says "not known to be expired" (PROVISIONAL). */
     public function runnable(string $agent = 'codex'): bool
     {
