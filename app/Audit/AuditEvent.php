@@ -58,6 +58,9 @@ enum AuditEvent: string
     case ChildCreated = 'child_created';
     case ChildConverted = 'child_converted';
     case ShoppingListMailed = 'shopping_list_mailed';
+    case ShoppingShareCreated = 'shopping_share_created';
+    case ShoppingShareRevoked = 'shopping_share_revoked';
+    case ShoppingShareFinished = 'shopping_share_finished';
 
     /** UI filter groups, in display order. */
     public const GROUPS = ['login', 'login_failed', 'invite', 'permission', 'session_revoked', 'health', 'finance', 'account', 'security'];
@@ -107,6 +110,8 @@ enum AuditEvent: string
             self::ProfileChangedByOther => ['field'],
             // How many addresses a list was e-mailed to; never the addresses.
             self::ShoppingListMailed => ['recipient_count'],
+            // Ids only: never the token and never the name entered for the link.
+            self::ShoppingShareCreated, self::ShoppingShareRevoked, self::ShoppingShareFinished => ['list', 'link'],
             default => [],
         };
     }
@@ -128,7 +133,8 @@ enum AuditEvent: string
             self::AiAgentSettingChanged, self::AiBulkRunChanged, self::MedicalUploadBatchChanged => 'health',
             self::FinanceRead, self::FinanceWrite, self::FinanceVisibilityChanged, self::FinanceAdminSelfAdded, self::FinanceCategoryChanged => 'finance',
             self::AccessDenied => $module === 'finance' ? 'finance' : 'health',
-            self::PasswordReset, self::AdminCreated, self::GoogleLinked, self::HelpTextChanged, self::ProfileChangedByOther, self::ChildCreated, self::ChildConverted, self::ShoppingListMailed => 'account',
+            self::PasswordReset, self::AdminCreated, self::GoogleLinked, self::HelpTextChanged, self::ProfileChangedByOther, self::ChildCreated, self::ChildConverted, self::ShoppingListMailed,
+            self::ShoppingShareCreated, self::ShoppingShareRevoked, self::ShoppingShareFinished => 'account',
             self::TwoFactorEnabled, self::TwoFactorDisabled, self::RecoveryCodesRegenerated, self::RecoveryCodeUsed,
             self::PasskeyAdded, self::PasskeyRenamed, self::PasskeyRemoved, self::SecondFactorFailed,
             self::ReauthConfirmed, self::SecondFactorReset, self::SecurityPolicyChanged => 'security',

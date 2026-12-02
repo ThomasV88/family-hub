@@ -138,6 +138,12 @@ final class ShoppingAccess
         return $this->canUnlock($user, $list);
     }
 
+    /** Create a public link: whoever manages the list, until it is finished. Revoking stays possible in every status. */
+    public function canShare(User $user, ShoppingList $list): bool
+    {
+        return $list->status !== ListStatus::Done && $this->mayManage($user, $list);
+    }
+
     /** Anyone who can see the list and holds Shopping edit, in every status. */
     public function canCopy(User $user, ShoppingList $list): bool
     {
@@ -176,6 +182,7 @@ final class ShoppingAccess
             'finish' => $this->canFinish($user, $list),
             'copy' => $this->canCopy($user, $list),
             'mail' => $this->canMail($user, $list),
+            'share' => $this->canShare($user, $list),
             'delete' => $this->canDelete($user, $list),
             'manageCatalog' => $this->canManageCatalog($user),
         ];

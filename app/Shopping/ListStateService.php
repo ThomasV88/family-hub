@@ -46,8 +46,8 @@ final class ListStateService
                 if ($list->status === ListStatus::Open) {
                     return $list;
                 }
-                // Marks are kept; finishing needs every item resolved again.
-                $list->forceFill(['status' => ListStatus::Open, 'locked_at' => null, 'locked_by' => null])->save();
+                // Marks are kept; finishing needs every item resolved again. The trip is abandoned, so a link shopper is cleared.
+                $list->forceFill(['status' => ListStatus::Open, 'locked_at' => null, 'locked_by' => null, 'shopper_link_id' => null])->save();
             }
 
             return $list->refresh();

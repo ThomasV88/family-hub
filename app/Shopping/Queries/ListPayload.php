@@ -10,6 +10,7 @@ use App\Models\ShoppingCatalogItem;
 use App\Models\ShoppingItem;
 use App\Models\ShoppingList;
 use App\Models\ShoppingListMember;
+use App\Models\ShoppingShareLink;
 use App\Models\ShoppingStore;
 use App\Models\ShoppingUnit;
 use App\Models\User;
@@ -100,7 +101,7 @@ final class ListPayload
     /** @return array<string, mixed> */
     public function show(User $user, ShoppingList $list): array
     {
-        $list->loadMissing(['store', 'creator', 'responsible']);
+        $list->loadMissing(['store', 'creator', 'responsible', 'shopperLink:id,name']);
         $abilities = $this->access->abilities($user, $list);
         $effective = $this->responsible->effective($list);
         $isCreator = $list->creator_id === $user->id;
@@ -133,6 +134,8 @@ final class ListPayload
                 'lockedAt' => $this->iso($list->locked_at),
                 'doneAt' => $this->iso($list->done_at),
                 'source' => $list->source_list_id === null ? null : ['id' => $list->source_list_id, 'kind' => $list->source_kind?->value],
+                // The person who shops (or shopped) this trip through a public link; only the name entered for it.
+                'shopper' => $list->shopperLink === null ? null : ['name' => $list->shopperLink->name],
             ],
             'items' => $items->map(fn (ShoppingItem $i) => [
                 'id' => $i->id,
@@ -160,6 +163,9 @@ final class ListPayload
                 'viewers' => $this->grantHolders(AccessLevel::View),
             ];
         }
+        if ($this->access->mayManage($user, $list)) {
+            $props['shareLinks'] = $this->shareLinks($list);
+        }
         if ($abilities['setReminder']) {
             $props['responsiblePushEnabled'] = $this->preferences->enabled($effective, 'push')
                 && PushSubscription::query()->where('user_id', $effective->id)->exists();
@@ -176,6 +182,21 @@ final class ListPayload
         }
 
         return $props;
+    }
+
+    /** @return list<array{id: int, name: string, createdAt: ?string, lastUsedAt: ?string, revoked: bool}> */
+    private function shareLinks(ShoppingList $list): array
+    {
+        return ShoppingShareLink::query()->where('list_id', $list->id)
+            ->orderByRaw('revoked_at is not null')->orderByDesc('created_at')->orderByDesc('id')->limit(30)
+            ->get(['id', 'name', 'created_at', 'last_used_at', 'revoked_at'])
+            ->map(fn (ShoppingShareLink $l) => [
+                'id' => $l->id,
+                'name' => $l->name,
+                'createdAt' => $this->iso($l->created_at),
+                'lastUsedAt' => $this->iso($l->last_used_at),
+                'revoked' => $l->revoked_at !== null,
+            ])->values()->all();
     }
 
     /** @return array{id: int, name: string, isChild: bool} */
