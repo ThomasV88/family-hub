@@ -15,6 +15,8 @@ return [
     'google_linked_subject' => 'K vášmu účtu vo FamilyHUB bol pripojený účet Google',
     'google_linked_line' => 'Niekto sa práve prihlásil účtom Google s vašou e-mailovou adresou a ten je teraz pripojený k vášmu účtu vo FamilyHUB.',
     'google_linked_action' => 'Ak ste to boli vy, nemusíte robiť nič. Ak nie, požiadajte správcu rodiny o kontrolu účtu a ihneď si zmeňte heslo.',
+    'ai_expired_subject' => 'FamilyHUB: prihlásenie AI vypršalo (:agent)',
+    'ai_expired_body' => "Prihlásenie :agent na serveri vypršalo.\n\nFunkcie AI (import receptu z webovej stránky, čítanie zdravotných dokumentov) sú pozastavené, kým sa prihlásenie neobnoví.\n\nAko to opraviť: ten, kto spravuje server, sa znova prihlási v kontajneri ai-worker príkazom\n\n:command\n\nspusteným v adresári stacku FamilyHUB. Aplikácia to zaznamená do približne 5 minút a AI opäť funguje.\n\nTento e-mail dostanete raz pri každom vypršaní.",
     'salutation' => 'FamilyHUB',
     'shopping_list' => [
         'subject' => ':name — nákupný zoznam',

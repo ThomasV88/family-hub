@@ -149,7 +149,7 @@
         { "type": "p", "text": "Open [Settings > AI agents](/settings/ai-agents). Here you choose which AI tools may read documents in Health and recipe pages in Recipes, and in which order. If the first has reached its usage limit, the next is tried. Each tool has a switch, a position and an optional model." },
         { "type": "list", "items": [
           "At least one tool must stay on, or nobody can run AI.",
-          "A tool must be signed in on the server. This cannot be done on this page: ask whoever runs the server. The page shows the login status and **Check again**.",
+          "A tool must be signed in on the server. This cannot be done on this page: ask whoever runs the server. The page shows the login status and **Check again**. If a sign-in expires, every administrator gets one e-mail with the fix (once per expiry). To keep the Codex sign-in fresh, the app makes one very small AI call a day; it contains no family data and is not listed under AI calls.",
           "Turning on a tool that sends documents to a new company shows members a new notice before their next run.",
           "**Bulk re-generation** reads past documents again. First press **Check what would run**, then **Start bulk run**. You can pause or cancel it. Anything a person already accepted is never changed.",
           "**Documents without recognised text** is shown only when reading of the full text is turned on. It reads only the text of each document, one call per 4 pages, and saves it so the document can be searched. Suggestions that exist or were accepted are not changed, and no new suggestions are made."

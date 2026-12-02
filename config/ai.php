@@ -56,6 +56,8 @@ return [
         // Shortest per-call timeout the attempt loop will start (seconds); 'job' covers up to two attempts plus one repair each.
         'min_call' => 30,
         'login' => 10,
+        // [ASSUMED] one minimal real call that keeps the ChatGPT token refreshed (issue #34)
+        'keep_alive' => 90,
         'abort_check_seconds' => 2,
         'queued_stale_hours' => 6,
     ],

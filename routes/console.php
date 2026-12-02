@@ -2,6 +2,7 @@
 
 use App\Jobs\RecordHeartbeat;
 use App\Medical\Ai\CheckLoginJob;
+use App\Medical\Ai\KeepAliveJob;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -26,6 +27,8 @@ Schedule::command('medical:enqueue-reminders')->hourly()->withoutOverlapping()->
 
 // AI extraction maintenance (08-14): login health, stuck runs, 12-month call history.
 Schedule::job(new CheckLoginJob)->everyFiveMinutes()->name('ai-check-login');
+// One minimal Codex call a day so the subscription token refreshes by use (issue #34).
+Schedule::job(new KeepAliveJob)->dailyAt('05:15')->name('ai-keep-alive');
 Schedule::command('ai:reap-stuck')->everyFiveMinutes()->withoutOverlapping()->name('ai-reap-stuck');
 Schedule::command('ai:resume-waiting')->everyMinute()->withoutOverlapping()->name('ai-resume-waiting');
 Schedule::command('ai:upload-batch-tick')->everyMinute()->withoutOverlapping()->name('ai-upload-batch-tick');

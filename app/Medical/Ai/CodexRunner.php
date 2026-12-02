@@ -161,6 +161,36 @@ final class CodexRunner
         );
     }
 
+    /**
+     * One minimal real call (issue #34) so the ChatGPT token is refreshed by use. Goes through exec(), so the same
+     * sandbox, environment allowlist and caps apply. Returns an enum only; nothing the CLI printed is read.
+     */
+    public function ping(string $workDir): PingResult
+    {
+        $schemaPath = $workDir.'/keepalive.schema.json';
+        $resultPath = $workDir.'/result.json';
+        file_put_contents($schemaPath, '{"type":"object","properties":{"ok":{"type":"boolean"}},"required":["ok"],"additionalProperties":false}');
+        chmod($schemaPath, 0600);
+
+        $model = config('ai.codex.model');
+        $model = is_string($model) && trim($model) !== '' && ModelId::isValid(trim($model)) ? trim($model) : null;
+
+        $result = $this->exec(
+            new CodexRequest($workDir, $schemaPath, $resultPath, [], 'Reply with {"ok": true}.', $model),
+            null,
+            (float) config('ai.timeouts.keep_alive'),
+        );
+
+        $json = is_file($resultPath) ? json_decode((string) file_get_contents($resultPath), true) : null;
+
+        return match (true) {
+            is_array($json) && array_key_exists('ok', $json) => PingResult::Ok,
+            $result->quotaSignature && $result->exitCode !== null && $result->exitCode !== 0 => PingResult::Quota,
+            $result->authSignature => PingResult::Auth,
+            default => PingResult::Failed,
+        };
+    }
+
     public function loginStatus(): LoginState
     {
         $this->assertWrappers();

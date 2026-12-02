@@ -149,7 +149,7 @@
         { "type": "p", "text": "Otvorte [Nastavenia > Agenti AI](/settings/ai-agents). Tu vyberáte, ktoré nástroje AI smú čítať dokumenty v Zdraví a stránky s receptami v Receptári a v akom poradí. Ak prvý dosiahol limit používania, skúsi sa ďalší. Každý nástroj má spínač, pozíciu a voliteľný model." },
         { "type": "list", "items": [
           "Aspoň jeden nástroj musí ostať zapnutý, inak nikto nemôže spustiť AI.",
-          "Nástroj musí byť prihlásený na serveri. Na tejto stránke sa to urobiť nedá: spýtajte sa toho, kto spravuje server. Stránka ukazuje stav prihlásenia a **Skontrolovať znova**.",
+          "Nástroj musí byť prihlásený na serveri. Na tejto stránke sa to urobiť nedá: spýtajte sa toho, kto spravuje server. Stránka ukazuje stav prihlásenia a **Skontrolovať znova**. Ak prihlásenie vyprší, každý správca dostane jeden e-mail s opravou (raz pri každom vypršaní). Aby prihlásenie do Codexu zostalo platné, aplikácia raz denne urobí jedno veľmi malé volanie AI; neobsahuje žiadne rodinné údaje a nezobrazuje sa medzi volaniami AI.",
           "Po zapnutí nástroja, ktorý posiela dokumenty novej spoločnosti, uvidia členovia pred ďalším behom nové oznámenie.",
           "**Hromadné spracovanie** prečíta staré dokumenty znova. Najprv stlačte **Skontrolovať, čo by sa spracovalo**, potom **Spustiť hromadné spracovanie**. Môžete ho pozastaviť alebo zrušiť. Nič, čo človek už prijal, sa nikdy nezmení.",
           "**Dokumenty bez rozpoznaného textu** sa zobrazuje len vtedy, keď je zapnuté čítanie celého textu. Prečíta iba text každého dokumentu, jedno volanie na 4 strany, a uloží ho, aby sa v dokumente dalo hľadať. Existujúce ani prijaté návrhy sa nemenia a nové návrhy sa nevytvárajú."

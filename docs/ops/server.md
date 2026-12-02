@@ -174,6 +174,13 @@ Before the first login check the data-controls and training settings of the Chat
 The login survives restarts because it lives in the `codex-home` volume. When a refresh fails, run the login again (the admin settings page
 reports "login expired" once the health check exists). Never set `OPENAI_API_KEY`/`CODEX_API_KEY`: per-token billing is out of scope.
 
+Keep-alive and expiry mail (issue #34): schedule `ai-keep-alive` runs `KeepAliveJob` daily at 05:15 (scheduler timezone) on `ai-control`. It makes
+one `codex exec` with a tiny prompt (read-only sandbox, ephemeral, empty temp dir), counted as a spawn, so the token refreshes by use. It is
+skipped when Codex is off, cooling down or already expired. On an auth failure the agent shows "login expired" and every admin with an e-mail
+gets ONE queued mail per expiry episode (`ai_agent_status.expiry_notified_at`, reset when the login check sees logged_in again). The core
+`worker` delivers it, since the `ai-worker` has no MAIL configuration. The fix stays `docker compose exec ai-worker codex login --device-auth`;
+the app recovers within about 5 minutes (next login check).
+
 ### Copilot CLI (Phase 9)
 
 - The GitHub Copilot CLI is pinned to 1.0.112 (`docker/ai/copilot/package-lock.json`) and baked into the ai image only (build stage `copilot`, one `COPY --from=copilot` into `ai-runtime`). Its runtime cache is extracted at build time into `/opt/copilot/cache` and read-only, so it starts in about a second and never self-updates (`COPILOT_AUTO_UPDATE=false`, `COPILOT_TELEMETRY_DISABLED=true`). The binary is not stripped or repacked (licence). The app, worker and web images contain no Copilot and no Node.

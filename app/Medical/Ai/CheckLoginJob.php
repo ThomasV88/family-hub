@@ -23,7 +23,7 @@ class CheckLoginJob implements ShouldBeUnique, ShouldQueue
         $this->onQueue((string) config('ai.control_queue'));
     }
 
-    public function handle(AgentRegistry $registry, AgentHealth $health): void
+    public function handle(AgentRegistry $registry, AgentHealth $health, ExpiryNotifier $notifier): void
     {
         foreach ($registry->all() as $agent) {
             $state = $agent->loginStatus();
@@ -31,6 +31,7 @@ class CheckLoginJob implements ShouldBeUnique, ShouldQueue
                 $state = LoginState::LoggedOut;
             }
             $health->recordCheck($agent->key(), $state);
+            $notifier->check($agent->key());
         }
     }
 

@@ -15,6 +15,8 @@ return [
     'google_linked_subject' => 'Konto Google zostało połączone z Twoim kontem FamilyHUB',
     'google_linked_line' => 'Ktoś właśnie zalogował się kontem Google z Twoim adresem e-mail i jest ono teraz połączone z Twoim kontem FamilyHUB.',
     'google_linked_action' => 'Jeśli to Ty, nie musisz nic robić. Jeśli nie, poproś administratora rodziny o sprawdzenie konta i od razu zmień hasło.',
+    'ai_expired_subject' => 'FamilyHUB: logowanie AI wygasło (:agent)',
+    'ai_expired_body' => "Logowanie :agent na serwerze wygasło.\n\nFunkcje AI (import przepisu ze strony internetowej, odczyt dokumentów medycznych) są wstrzymane do czasu odnowienia logowania.\n\nJak to naprawić: osoba zarządzająca serwerem loguje się ponownie w kontenerze ai-worker poleceniem\n\n:command\n\nuruchomionym w katalogu stosu FamilyHUB. Aplikacja zauważy to w ciągu około 5 minut i AI znów działa.\n\nTę wiadomość dostajesz raz przy każdym wygaśnięciu.",
     'salutation' => 'FamilyHUB',
     'shopping_list' => [
         'subject' => ':name — lista zakupów',
