@@ -44,6 +44,7 @@
         "shopping_settings": "Nastavenia, Nákupy",
         "shopping_list_panel": "Panel nastavení nákupného zoznamu",
         "shopping_email": "Dialóg odoslania nákupného zoznamu e-mailom",
+        "shopping_share": "Dialóg zdieľania nákupu",
         "shopping_list": "Stránka nákupného zoznamu",
         "shopping_finish": "Dialóg ukončenia nákupu",
         "recipe_form": "Formulár receptu",
@@ -316,9 +317,13 @@
             "title": "Odoslanie zoznamu e-mailom",
             "text": "Zadajte alebo vložte najviac 5 adries, funguje akákoľvek adresa. E-mail je čistý text s položkami, množstvami, obchodom a zodpovednou osobou a neobsahuje odkaz do aplikácie. Ľudia, ktorí môžu iba zobraziť, odosielať nemôžu. Platia denné limity, zoznam sa teda nedá posielať stále dokola."
         },
+        "shopping.share": {
+            "title": "Zdieľanie zoznamu odkazom",
+            "text": "Odkaz otvorí iba tento zoznam, bez prihlásenia. Kto ho má, môže začať nákup, označovať položky ako Kúpené alebo Nedostupné a nákup ukončiť. Celý odkaz sa zobrazí iba raz, hneď po vytvorení. Odkaz môžete kedykoľvek zrušiť a prestane okamžite fungovať."
+        },
         "shopping.lock": {
             "title": "Uzamknutie zoznamu",
-            "text": "Uzamknutím sa začína nákup: nikto už nemôže pridávať, odstraňovať ani upravovať položky. Zoznam uzamyká a odomyká a každú položku označuje ako Zakúpené alebo Nedostupné iba zodpovedná osoba; ďalším ťuknutím označenie zrušíte. Ostatní vidia označenia po opätovnom načítaní. Odomknutím sa označenia zachovajú."
+            "text": "Uzamknutím sa začína nákup: nikto už nemôže pridávať, odstraňovať ani upravovať položky. Zoznam uzamyká a odomyká a každú položku označuje ako Zakúpené alebo Nedostupné iba zodpovedná osoba; ďalším ťuknutím označenie zrušíte. Ostatní vidia označenia do niekoľkých sekúnd. Odomknutím sa označenia zachovajú."
         },
         "shopping.carry_over": {
             "title": "Položky, ktoré sa nepodarilo zakúpiť",

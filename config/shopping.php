@@ -37,4 +37,16 @@ return [
     'reminder_max_age_hours' => 24,
 
     'archive_per_page' => 20,
+
+    // Public share links (issue 31). The limits are per IP; misses are unknown or revoked tokens.
+    'share' => [
+        'max_active' => 10,
+        'name_max' => 60,
+        'read_per_minute' => 60,
+        'write_per_minute' => 240,
+        'miss_max' => 20,
+        'miss_decay_seconds' => 600,
+        'last_used_resolution_seconds' => 60,
+        'poll_seconds' => 10,
+    ],
 ];

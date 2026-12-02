@@ -23,6 +23,7 @@
           ["Zdravotný záznam jednej osoby", "Členovia s prístupom k Zdraviu a prístupom k tej osobe", "Členovia s Môže meniť pri tej osobe"],
           ["Nedokončená dávka nahrávania a jej dokumenty", "Iba členovia, ktorí môžu meniť zdravotné záznamy tej osoby", "Títo členovia"],
           ["Nákupný zoznam", "Jeho tvorca, zodpovedná osoba a ľudia, ktorí do neho boli pridaní", "Tvorca a zodpovedná osoba (nastavenia), ľudia, ktorí smú pridávať položky (položky)"],
+          ["Nákupný zoznam zdieľaný odkazom", "Ktokoľvek, kto má odkaz, bez prihlásenia: tento jeden zoznam a jeho položky", "Môže začať nákup, označovať položky a ukončiť ho. Odkaz vytvára a ruší tvorca a zodpovedná osoba"],
           ["Recept","Jeho autor; zdieľaný recept: každý s prístupom k Receptáru","Len jeho autor. Správcovia nemajú obchádzku"],
           ["Nastavenia, členovia, oprávnenia, záznam aktivity, nástroje AI", "Správcovia", "Správcovia"],
           ["Tento manuál", "Každý prihlásený člen (príručku pre správcu len správcovia)", "Nikto v aplikácii: je súčasťou aplikácie"]

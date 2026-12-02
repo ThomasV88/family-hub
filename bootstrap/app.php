@@ -4,18 +4,24 @@ use App\Http\Middleware\BlockDisabledSignIn;
 use App\Http\Middleware\EnsureRouteDeclaresAccess;
 use App\Http\Middleware\GuardTwoFactorRoutes;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\HandleSharedLinkInertiaRequests;
+use App\Http\Middleware\NoIndex;
 use App\Http\Middleware\NoReferrer;
 use App\Http\Middleware\NoStoreDynamicResponses;
 use App\Http\Middleware\RequireAccess;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\SetSharedLinkLocale;
 use App\Http\Middleware\ThrottleAuthRoutes;
 use App\Medical\ScrubbedQueryReport;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
@@ -24,6 +30,11 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function (): void {
+            // The public shopping links. They must stay sessionless: under the web group StartSession would write the
+            // plaintext URL (the token) into sessions.payload as `_previous.url`.
+            Route::middleware('shared-link')->group(base_path('routes/shared-link.php'));
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: [
@@ -39,7 +50,18 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo('/');
         $middleware->authenticateSessions();
         $middleware->encryptCookies(except: ['fh_theme']);
-        $middleware->alias(['access' => RequireAccess::class, 'no-referrer' => NoReferrer::class]);
+        $middleware->alias(['access' => RequireAccess::class, 'no-referrer' => NoReferrer::class, 'noindex' => NoIndex::class]);
+        // Deliberately without StartSession, ShareErrorsFromSession, AddQueuedCookiesToResponse, CSRF, AuthenticateSession,
+        // BlockDisabledSignIn and HandleInertiaRequests: no session, no cookie, no signed-in user on /s/ (cookies are only
+        // decrypted to read the `locale` cookie). There is no CSRF cookie to ride, the unguessable token is the credential.
+        $middleware->group('shared-link', [
+            EncryptCookies::class,
+            SubstituteBindings::class,
+            NoStoreDynamicResponses::class,
+            SetSharedLinkLocale::class,
+            HandleSharedLinkInertiaRequests::class,
+            EnsureRouteDeclaresAccess::class,
+        ]);
         // NoStoreDynamicResponses is first so it wraps every later middleware: refusals produced by the access
         // rules (403, 423, redirects) must be no-store as well.
         $middleware->web(append: [

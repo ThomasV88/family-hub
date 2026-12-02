@@ -101,7 +101,7 @@
           "Kým je zoznam uzamknutý, nikto nemôže pridávať, odstraňovať ani upravovať položky.",
           "V obchode zodpovedná osoba pri každej položke stlačí **Zakúpené** alebo **Nedostupné**. Zmena sa zobrazí hneď. Stlačené tlačidlo má aj inú ikonu a hrubý okraj, takže nezávisí od farby. Opätovným stlačením rovnakého tlačidla označenie zrušíte. Môžete ťukať rýchlo na veľa položiek: označenia sa ukladajú jedno po druhom a **Odomknúť zoznam** a **Ukončiť nákup** počkajú, kým sa uložia všetky.",
           "Ak sa označenie nepodarí uložiť, späť sa vráti iba táto položka a zobrazí sa hlásenie **Nepodarilo sa uložiť. Skúste to znova.** Ak zoznam medzitým zmenil niekto iný (napríklad ho odomkol), stránka sa načíta znova a povie to.",
-          "Ostatní vidia označenia a riadok o priebehu až po opätovnom načítaní stránky.",
+          "Ostatní vidia označenia a riadok o priebehu do niekoľkých sekúnd, bez opätovného načítania. Nákup môže spraviť aj osoba bez účtu cez odkaz (pozri [Zdieľanie zoznamu odkazom](shopping#share)).",
           "**Odomknúť zoznam** vráti zoznam do plánovania, napríklad keď ste na niečo zabudli. Označenia ostanú zachované."
         ] },
         { "type": "steps", "title": "Uzamknutie a odomknutie", "items": [
@@ -169,6 +169,29 @@
           "type": "tip",
           "text": "Správa po stlačení Odoslať znamená, že e-maily sa odosielajú. Zvyčajne dorazia do minúty. Protokol auditu zaznamenáva iba počet adries, na ktoré sa zoznam odoslal, nikdy adresy."
         }
+      ]
+    },
+    {
+      "id": "share",
+      "title": "Zdieľanie zoznamu odkazom",
+      "blocks": [
+        { "type": "p", "text": "Nákup môže spraviť aj niekto, kto nemá účet, alebo ktokoľvek, komu zoznam pošlete. Vytvoríte pre neho **odkaz**. Kto ho otvorí, uvidí iba tento jeden zoznam a môže z neho nakupovať bez prihlásenia." },
+        { "type": "steps", "title": "Vytvorenie odkazu", "items": [
+          "Otvorte zoznam a stlačte tlačidlo zdieľania (ikona s tromi spojenými bodmi) vedľa **Uzamknúť zoznam**. Vidí ho tvorca a zodpovedná osoba, kým zoznam nie je ukončený.",
+          "Zadajte **meno** osoby, pre ktorú je odkaz, napríklad „Babka“. Toto meno uvidíte na zozname, keď bude nakupovať.",
+          "Stlačte **Vytvoriť odkaz**. Odkaz sa zobrazí iba raz. Stlačte **Kopírovať odkaz** (ak to prehliadač dovolí, skopíruje sa aj automaticky) a pošlite ho osobe, napríklad v správe."
+        ] },
+        { "type": "warning", "text": "Celý odkaz sa zobrazí **iba raz**. Ak ho stratíte, zrušte ho a vytvorte nový." },
+        { "type": "p", "text": "Pod formulárom okno vypisuje každý odkaz zoznamu s menom, časom vytvorenia, časom posledného použitia a stavom **Aktívny** alebo **Zrušený**. Odkaz vypnete tlačidlom **Zrušiť** a potvrdením: prestane fungovať okamžite, aj na už otvorenej stránke. Zoznam môže mať najviac 10 aktívnych odkazov. Rušiť sa dá v každom stave zoznamu; ukončený zoznam už nové odkazy neprijíma." },
+        { "type": "p", "text": "Čo môže osoba s odkazom:" },
+        { "type": "list", "items": [
+          "Vidieť celý zoznam: názov, obchod, kto ho zdieľa, každú položku s množstvom, jednotkou a poznámkou a priebeh. Stránka sa otvorí v jazyku jej prehliadača. Obrázky sa nezobrazujú.",
+          "Stlačiť **Začať nákup**, čím sa zoznam uzamkne, potom označiť každú položku ako **Zakúpené** alebo **Nedostupné** (opätovným ťuknutím označenie zrušiť) a po označení všetkých položiek stlačiť **Ukončiť nákup**. Ukončený zoznam zostane cez odkaz čitateľný.",
+          "Vidieť zmeny, ktoré spravili iní, do niekoľkých sekúnd, bez opätovného načítania."
+        ] },
+        { "type": "p", "text": "Čo nemôže: pridávať, odstraňovať ani upravovať položky, odomknúť zoznam, meniť nastavenia ani vidieť čokoľvek iné vo FamilyHUB, napríklad iný zoznam, ľudí alebo e-mailové adresy. Ukončenie cez odkaz neponúkne nový zoznam z nedostupných položiek. Zostanú na ukončenom zozname a môžete ho skopírovať cez **Kopírovať zoznam**." },
+        { "type": "p", "text": "Na stránke vášho zoznamu poznámka hovorí **{meno} nakupuje cez odkaz**, kým je zoznam uzamknutý, a **{meno} nakúpil(a) cez odkaz** po ukončení. Priebeh sa obnovuje sám každých pár sekúnd. Odomknutím zoznamu sa nákup preruší a meno sa vymaže." },
+        { "type": "warning", "text": "Kto má odkaz, môže ho používať, kým ho nezrušíte. Pošlite ho iba osobe, pre ktorú je určený, a po nákupe ho zrušte. Odkazy sa nezobrazujú vo vyhľadávačoch. Záznam auditu eviduje iba to, že odkaz bol vytvorený, zrušený alebo ním bol ukončený nákup, nikdy samotný odkaz ani meno." }
       ]
     },
     {

@@ -831,7 +831,10 @@
             "medical_upload_batch_changed_continued": "Finished a document in an upload batch in Health. Decisions: {count}",
             "medical_upload_batch_changed_removed": "Removed a document from an upload batch in Health",
             "medical_upload_batch_changed_deleted": "Deleted an upload batch in Health. Documents: {count}",
-            "medical_upload_batch_changed_expired": "An upload batch in Health expired and was deleted. Documents: {count}"
+            "medical_upload_batch_changed_expired": "An upload batch in Health expired and was deleted. Documents: {count}",
+            "shopping_share_created": "Created a public link to a shopping list",
+            "shopping_share_revoked": "Revoked a public link to a shopping list",
+            "shopping_share_finished": "A link holder finished the shopping"
         },
         "page": "Page {n} of {total}",
         "prev": "Previous",
@@ -2960,7 +2963,9 @@
             "items_limit": "A list can hold at most 500 items.",
             "members_count": "Choose at most 50 people.",
             "list_changed": "The list was changed by someone else. It has been reloaded.",
-            "too_many_requests": "Too many requests. Wait a moment and try again."
+            "too_many_requests": "Too many requests. Wait a moment and try again.",
+            "share_limit": "A list can have at most 10 active links. Revoke one first.",
+            "share_name_invalid": "Enter the name of the person the link is for."
         },
         "overview": {
             "title": "Shopping",
@@ -3030,7 +3035,9 @@
             "locked": "List locked",
             "unlocked": "List unlocked",
             "finished": "Shopping finished",
-            "finished_carry": "Shopping finished. New list created."
+            "finished_carry": "Shopping finished. New list created.",
+            "share_created": "Link created",
+            "share_revoked": "Link revoked"
         },
         "detail": {
             "add_items": "Add items",
@@ -3184,6 +3191,54 @@
             "summary": "Bought {bought} · Unavailable {unavailable} · Left {left}",
             "left": "{n} item left | {n} items left",
             "all_done": "Everything is marked"
+        },
+        "share": {
+            "button": "Share this list by link",
+            "title": "Share by link",
+            "name_label": "Who is it for?",
+            "name_hint": "Their name. You will see it when they shop.",
+            "create": "Create link",
+            "link_label": "Link to copy",
+            "copy": "Copy link",
+            "copied": "Link copied",
+            "once": "This link for {name} is shown only once. If you lose it, revoke it and create a new one.",
+            "done": "Done",
+            "links_heading": "Links to this list",
+            "none": "No links yet.",
+            "created": "Created {date}",
+            "last_used": "Last used {date}",
+            "never": "Never used",
+            "active": "Active",
+            "revoked": "Revoked",
+            "revoke": "Revoke",
+            "revoke_label": "Revoke the link for {name}",
+            "revoke_title": "Revoke the link for {name}?",
+            "revoke_body": "Anyone who has this link loses access at once. You can create a new link later.",
+            "revoke_confirm": "Revoke link",
+            "revoke_cancel": "Keep link",
+            "failed": "We could not do that. Try again.",
+            "shopping_by": "{name} is shopping with a link.",
+            "shopped_by": "Shopped by {name} with a link."
+        },
+        "shared": {
+            "shared_by": "Shared by {name}",
+            "for_name": "For {name}",
+            "start": "Start shopping",
+            "start_title": "Start shopping?",
+            "start_body": "The list is locked while you shop, so nobody can change the items. Then mark each item Bought or Unavailable.",
+            "start_confirm": "Start shopping",
+            "cancel": "Not yet",
+            "finish_title": "Finish shopping?",
+            "finish_body": "The list moves to the archive. Items marked Unavailable stay on the list; the family can copy it into a new one.",
+            "finish_confirm": "Finish shopping",
+            "finished": "This shopping is finished. Thank you!",
+            "open_note": "The shopping has not started. Press Start shopping when you are in the store.",
+            "locked_note": "Mark each item as you shop. Tap a button again to undo.",
+            "pending_hint": "Mark every item to finish.",
+            "empty": "This list has no items yet.",
+            "gone_title": "This link is no longer valid",
+            "gone_body": "The person who shared it may have turned it off. Ask them for a new link.",
+            "failed": "We could not do that. Try again."
         }
     },
     "recipes": {

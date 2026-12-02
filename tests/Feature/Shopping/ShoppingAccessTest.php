@@ -31,18 +31,18 @@ function accessScene(ListStatus $status): array
 /** Expected abilities per role and status: open / locked / done. */
 function expectedAbilities(): array
 {
-    $keys = ['editSettings', 'changeResponsible', 'setReminder', 'manageMembers', 'editItems', 'lock', 'unlock', 'mark', 'finish', 'copy', 'mail', 'delete'];
+    $keys = ['editSettings', 'changeResponsible', 'setReminder', 'manageMembers', 'editItems', 'lock', 'unlock', 'mark', 'finish', 'copy', 'mail', 'share', 'delete'];
     $t = fn (string ...$on) => array_merge(array_fill_keys($keys, false), array_fill_keys($on, true));
 
     return [
         'creator' => [
-            'open' => $t('editSettings', 'changeResponsible', 'setReminder', 'manageMembers', 'editItems', 'copy', 'mail', 'delete'),
-            'locked' => $t('copy', 'mail'),
+            'open' => $t('editSettings', 'changeResponsible', 'setReminder', 'manageMembers', 'editItems', 'copy', 'mail', 'share', 'delete'),
+            'locked' => $t('copy', 'mail', 'share'),
             'done' => $t('copy', 'mail'),
         ],
         'responsible' => [
-            'open' => $t('editSettings', 'changeResponsible', 'setReminder', 'manageMembers', 'editItems', 'lock', 'copy', 'mail', 'delete'),
-            'locked' => $t('changeResponsible', 'setReminder', 'unlock', 'mark', 'finish', 'copy', 'mail'),
+            'open' => $t('editSettings', 'changeResponsible', 'setReminder', 'manageMembers', 'editItems', 'lock', 'copy', 'mail', 'share', 'delete'),
+            'locked' => $t('changeResponsible', 'setReminder', 'unlock', 'mark', 'finish', 'copy', 'mail', 'share'),
             'done' => $t('copy', 'mail'),
         ],
         'contributor' => [

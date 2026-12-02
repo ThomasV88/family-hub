@@ -59,6 +59,17 @@ class ShoppingList extends Model
         return $this->hasMany(ShoppingListMember::class, 'list_id');
     }
 
+    public function shareLinks(): HasMany
+    {
+        return $this->hasMany(ShoppingShareLink::class, 'list_id');
+    }
+
+    /** The link holder who shops (or shopped) this trip; null for a family member or when nobody started. */
+    public function shopperLink(): BelongsTo
+    {
+        return $this->belongsTo(ShoppingShareLink::class, 'shopper_link_id');
+    }
+
     public function memberUsers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'shopping_list_members', 'list_id', 'user_id')

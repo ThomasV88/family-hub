@@ -831,7 +831,10 @@
             "medical_upload_batch_changed_continued": "Dokončený dokument v dávke nahrávania v Zdraví. Rozhodnutia: {count}",
             "medical_upload_batch_changed_removed": "Odstránený dokument z dávky nahrávania v Zdraví",
             "medical_upload_batch_changed_deleted": "Zmazaná dávka nahrávania v Zdraví. Dokumenty: {count}",
-            "medical_upload_batch_changed_expired": "Dávka nahrávania v Zdraví vypršala a bola zmazaná. Dokumenty: {count}"
+            "medical_upload_batch_changed_expired": "Dávka nahrávania v Zdraví vypršala a bola zmazaná. Dokumenty: {count}",
+            "shopping_share_created": "Vytvoril verejný odkaz na nákupný zoznam",
+            "shopping_share_revoked": "Zrušil verejný odkaz na nákupný zoznam",
+            "shopping_share_finished": "Držiteľ odkazu ukončil nákup"
         },
         "page": "Strana {n} z {total}",
         "prev": "Predchádzajúca",
@@ -2960,7 +2963,9 @@
             "items_limit": "Zoznam môže obsahovať najviac 500 položiek.",
             "members_count": "Vyberte najviac 50 ľudí.",
             "list_changed": "Zoznam zmenil niekto iný. Načítal sa znova.",
-            "too_many_requests": "Príliš veľa požiadaviek. Chvíľu počkajte a skúste to znova."
+            "too_many_requests": "Príliš veľa požiadaviek. Chvíľu počkajte a skúste to znova.",
+            "share_limit": "Zoznam môže mať najviac 10 aktívnych odkazov. Najprv jeden zrušte.",
+            "share_name_invalid": "Zadajte meno osoby, pre ktorú je odkaz."
         },
         "overview": {
             "title": "Nákupy",
@@ -3030,7 +3035,9 @@
             "locked": "Zoznam uzamknutý",
             "unlocked": "Zoznam odomknutý",
             "finished": "Nákup ukončený",
-            "finished_carry": "Nákup ukončený. Nový zoznam vytvorený."
+            "finished_carry": "Nákup ukončený. Nový zoznam vytvorený.",
+            "share_created": "Odkaz bol vytvorený",
+            "share_revoked": "Odkaz bol zrušený"
         },
         "detail": {
             "add_items": "Pridať položky",
@@ -3184,6 +3191,54 @@
             "summary": "Zakúpené {bought} · Nedostupné {unavailable} · Zostáva {left}",
             "left": "Zostáva {n} položka | Zostávajú {n} položky | Zostáva {n} položiek",
             "all_done": "Všetko je označené"
+        },
+        "share": {
+            "button": "Zdieľať zoznam odkazom",
+            "title": "Zdieľanie odkazom",
+            "name_label": "Pre koho je odkaz?",
+            "name_hint": "Jeho meno. Uvidíte ho, keď bude nakupovať.",
+            "create": "Vytvoriť odkaz",
+            "link_label": "Odkaz na skopírovanie",
+            "copy": "Kopírovať odkaz",
+            "copied": "Odkaz bol skopírovaný",
+            "once": "Tento odkaz pre {name} sa zobrazí iba raz. Ak ho stratíte, zrušte ho a vytvorte nový.",
+            "done": "Hotovo",
+            "links_heading": "Odkazy na tento zoznam",
+            "none": "Zatiaľ žiadne odkazy.",
+            "created": "Vytvorený {date}",
+            "last_used": "Naposledy použitý {date}",
+            "never": "Nikdy nepoužitý",
+            "active": "Aktívny",
+            "revoked": "Zrušený",
+            "revoke": "Zrušiť",
+            "revoke_label": "Zrušiť odkaz pre {name}",
+            "revoke_title": "Zrušiť odkaz pre {name}?",
+            "revoke_body": "Každý, kto má tento odkaz, o prístup okamžite príde. Neskôr môžete vytvoriť nový odkaz.",
+            "revoke_confirm": "Zrušiť odkaz",
+            "revoke_cancel": "Ponechať odkaz",
+            "failed": "Nepodarilo sa to. Skúste to znova.",
+            "shopping_by": "{name} nakupuje cez odkaz.",
+            "shopped_by": "{name} nakúpil(a) cez odkaz."
+        },
+        "shared": {
+            "shared_by": "Zdieľa {name}",
+            "for_name": "Pre {name}",
+            "start": "Začať nákup",
+            "start_title": "Začať nákup?",
+            "start_body": "Počas nákupu je zoznam zamknutý, takže nikto nemôže meniť položky. Potom označte každú položku ako Zakúpené alebo Nedostupné.",
+            "start_confirm": "Začať nákup",
+            "cancel": "Ešte nie",
+            "finish_title": "Ukončiť nákup?",
+            "finish_body": "Zoznam sa presunie do archívu. Položky označené ako Nedostupné na zozname zostanú, rodina ho môže skopírovať do nového.",
+            "finish_confirm": "Ukončiť nákup",
+            "finished": "Tento nákup je ukončený. Ďakujeme!",
+            "open_note": "Nákup ešte nezačal. Keď budete v obchode, stlačte Začať nákup.",
+            "locked_note": "Označujte položky počas nákupu. Opätovným stlačením tlačidla označenie zrušíte.",
+            "pending_hint": "Na ukončenie označte každú položku.",
+            "empty": "Tento zoznam zatiaľ nemá žiadne položky.",
+            "gone_title": "Tento odkaz už neplatí",
+            "gone_body": "Osoba, ktorá ho zdieľala, ho možno vypla. Požiadajte ju o nový odkaz.",
+            "failed": "Nepodarilo sa to. Skúste to znova."
         }
     },
     "recipes": {

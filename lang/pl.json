@@ -831,7 +831,10 @@
             "medical_upload_batch_changed_continued": "Zakończono dokument w partii wgrywania w Zdrowiu. Decyzje: {count}",
             "medical_upload_batch_changed_removed": "Usunięto dokument z partii wgrywania w Zdrowiu",
             "medical_upload_batch_changed_deleted": "Usunięto partię wgrywania w Zdrowiu. Dokumenty: {count}",
-            "medical_upload_batch_changed_expired": "Partia wgrywania w Zdrowiu wygasła i została usunięta. Dokumenty: {count}"
+            "medical_upload_batch_changed_expired": "Partia wgrywania w Zdrowiu wygasła i została usunięta. Dokumenty: {count}",
+            "shopping_share_created": "Utworzył publiczny link do listy zakupów",
+            "shopping_share_revoked": "Cofnął publiczny link do listy zakupów",
+            "shopping_share_finished": "Posiadacz linku zakończył zakupy"
         },
         "page": "Strona {n} z {total}",
         "prev": "Poprzednia",
@@ -2960,7 +2963,9 @@
             "items_limit": "Lista może zawierać najwyżej 500 produktów.",
             "members_count": "Wybierz najwyżej 50 osób.",
             "list_changed": "Listę zmieniła inna osoba. Została wczytana ponownie.",
-            "too_many_requests": "Zbyt wiele żądań. Poczekaj chwilę i spróbuj ponownie."
+            "too_many_requests": "Zbyt wiele żądań. Poczekaj chwilę i spróbuj ponownie.",
+            "share_limit": "Lista może mieć najwyżej 10 aktywnych linków. Najpierw cofnij jeden.",
+            "share_name_invalid": "Wpisz imię osoby, dla której jest link."
         },
         "overview": {
             "title": "Zakupy",
@@ -3030,7 +3035,9 @@
             "locked": "Lista zablokowana",
             "unlocked": "Lista odblokowana",
             "finished": "Zakupy zakończone",
-            "finished_carry": "Zakupy zakończone. Nowa lista utworzona."
+            "finished_carry": "Zakupy zakończone. Nowa lista utworzona.",
+            "share_created": "Link został utworzony",
+            "share_revoked": "Link został cofnięty"
         },
         "detail": {
             "add_items": "Dodaj produkty",
@@ -3184,6 +3191,54 @@
             "summary": "Kupione {bought} · Niedostępne {unavailable} · Zostało {left}",
             "left": "Został {n} produkt | Zostały {n} produkty | Zostało {n} produktów",
             "all_done": "Wszystko jest oznaczone"
+        },
+        "share": {
+            "button": "Udostępnij listę linkiem",
+            "title": "Udostępnianie linkiem",
+            "name_label": "Dla kogo jest link?",
+            "name_hint": "Imię tej osoby. Zobaczysz je, gdy będzie robić zakupy.",
+            "create": "Utwórz link",
+            "link_label": "Link do skopiowania",
+            "copy": "Kopiuj link",
+            "copied": "Link skopiowany",
+            "once": "Ten link dla {name} jest pokazany tylko raz. Jeśli go zgubisz, cofnij go i utwórz nowy.",
+            "done": "Gotowe",
+            "links_heading": "Linki do tej listy",
+            "none": "Na razie brak linków.",
+            "created": "Utworzony {date}",
+            "last_used": "Ostatnio użyty {date}",
+            "never": "Nigdy nie użyty",
+            "active": "Aktywny",
+            "revoked": "Cofnięty",
+            "revoke": "Cofnij",
+            "revoke_label": "Cofnij link dla {name}",
+            "revoke_title": "Cofnąć link dla {name}?",
+            "revoke_body": "Każdy, kto ma ten link, od razu straci dostęp. Później możesz utworzyć nowy link.",
+            "revoke_confirm": "Cofnij link",
+            "revoke_cancel": "Zostaw link",
+            "failed": "Nie udało się. Spróbuj ponownie.",
+            "shopping_by": "{name} robi zakupy przez link.",
+            "shopped_by": "{name} zrobił(a) zakupy przez link."
+        },
+        "shared": {
+            "shared_by": "Udostępnia {name}",
+            "for_name": "Dla {name}",
+            "start": "Zacznij zakupy",
+            "start_title": "Zacząć zakupy?",
+            "start_body": "Na czas zakupów lista jest zablokowana, więc nikt nie zmieni pozycji. Potem oznacz każdą pozycję jako Kupione lub Niedostępne.",
+            "start_confirm": "Zacznij zakupy",
+            "cancel": "Jeszcze nie",
+            "finish_title": "Zakończyć zakupy?",
+            "finish_body": "Lista trafi do archiwum. Pozycje oznaczone jako Niedostępne zostają na liście, rodzina może ją skopiować do nowej.",
+            "finish_confirm": "Zakończ zakupy",
+            "finished": "Te zakupy są zakończone. Dziękujemy!",
+            "open_note": "Zakupy jeszcze się nie zaczęły. Gdy będziesz w sklepie, naciśnij Zacznij zakupy.",
+            "locked_note": "Oznaczaj pozycje w trakcie zakupów. Ponowne naciśnięcie przycisku cofa oznaczenie.",
+            "pending_hint": "Aby zakończyć, oznacz każdą pozycję.",
+            "empty": "Ta lista nie ma jeszcze pozycji.",
+            "gone_title": "Ten link już nie działa",
+            "gone_body": "Osoba, która go udostępniła, mogła go wyłączyć. Poproś ją o nowy link.",
+            "failed": "Nie udało się. Spróbuj ponownie."
         }
     },
     "recipes": {

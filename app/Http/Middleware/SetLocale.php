@@ -21,6 +21,12 @@ class SetLocale
         return $next($request);
     }
 
+    /** The signed-in member's saved language; overridden where the user must not be resolved. */
+    protected function storedLocale(Request $request): ?string
+    {
+        return $request->user()?->locale;
+    }
+
     private function resolve(Request $request): string
     {
         $cookie = $request->cookie('locale');
@@ -30,7 +36,7 @@ class SetLocale
 
         // getPreferredLanguage returns the first supported entry when nothing matches,
         // so only trust it when the browser actually listed one of our languages.
-        $stored = $request->user()?->locale;
+        $stored = $this->storedLocale($request);
         if (is_string($stored) && in_array($stored, self::SUPPORTED, true)) {
             return $stored;
         }

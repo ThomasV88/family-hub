@@ -81,6 +81,8 @@ class StagingAudit extends Command
             ['shopping_lists', "(creator_id not in {$synthetic}) or (responsible_id is not null and responsible_id not in {$synthetic})"],
             ['shopping_list_members', "(user_id not in {$synthetic})"],
             ['shopping_items', "(created_by is null or created_by not in {$synthetic}) or (state_changed_by is not null and state_changed_by not in {$synthetic})"],
+            // Issue 31: a public share link carries the name a real member typed for someone and its creator; same rule as stores.
+            ['shopping_share_links', "(created_by is null or created_by not in {$synthetic})"],
             ['shopping_catalog_items', "(created_by is null or created_by not in {$synthetic})"],
             ['shopping_stores', "(created_by is null or created_by not in {$synthetic})"],
             ['shopping_units', "(key is null and (created_by is null or created_by not in {$synthetic})) or (key is not null and created_by is not null and created_by not in {$synthetic})"],
