@@ -20,6 +20,8 @@ beforeEach(function () {
     config(['ai.work_dir' => $this->root, 'ai.codex.home' => $this->root.'-home', 'ai.codex.model' => null]);
     $this->health = new AgentHealth;
     $this->health->recordCheck('codex', LoginState::LoggedIn);
+    // The last check was a while ago, so an auth failure now is strictly later than it.
+    AiAgentStatus::query()->toBase()->where('agent', 'codex')->update(['checked_at' => now()->subMinutes(2)]);
     $this->run = function (string $script) {
         $this->scripts[] = $script;
         config(['ai.codex.binary' => $script]);
