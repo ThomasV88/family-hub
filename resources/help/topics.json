@@ -404,6 +404,12 @@
             "field": "addresses"
         },
         {
+            "key": "shopping.share",
+            "area": "shopping",
+            "screen": "shopping_share",
+            "field": "name"
+        },
+        {
             "key": "shopping.lock",
             "area": "shopping",
             "screen": "shopping_list",

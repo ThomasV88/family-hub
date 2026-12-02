@@ -100,6 +100,23 @@ describe('Audit page', () => {
         expect(current.text()).toContain('na 1 adres');
     });
 
+    it('describes the three shopping share link events in every language, without any name or token', () => {
+        const entries = ['shopping_share_created', 'shopping_share_revoked', 'shopping_share_finished'].map((event, i) => (
+            { id: 30 + i, occurredAt: '2026-05-12T10:00:00+00:00', actorLabel: event === 'shopping_share_finished' ? null : 'Anna', event, group: 'account', module: null, targetLabel: null, meta: { list: 4, link: 9 }, ip: null }
+        ));
+        const expected = {
+            en: ['Created a public link to a shopping list', 'Revoked a public link to a shopping list', 'A link holder finished the shopping'],
+            sk: ['Vytvoril verejný odkaz na nákupný zoznam', 'Zrušil verejný odkaz na nákupný zoznam', 'Držiteľ odkazu ukončil nákup'],
+            pl: ['Utworzył publiczny link do listy zakupów', 'Cofnął publiczny link do listy zakupów', 'Posiadacz linku zakończył zakupy'],
+        };
+        for (const [locale, lines] of Object.entries(expected)) {
+            mountPage({ locale, entries });
+            lines.forEach((line) => expect(current.text()).toContain(line));
+            expect(current.text()).not.toContain('audit.detail');
+            current.unmount();
+        }
+    });
+
     it('shows heading, intro, hidden caption, scoped headers and composed details', () => {
         mountPage();
         expect(current.find('h1').text()).toBe('Audit log');

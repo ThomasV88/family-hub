@@ -44,6 +44,7 @@
         "shopping_settings": "Ustawienia, Zakupy",
         "shopping_list_panel": "Panel ustawień listy zakupów",
         "shopping_email": "Okno wysyłania listy zakupów e-mailem",
+        "shopping_share": "Okno udostępniania zakupów",
         "shopping_list": "Strona listy zakupów",
         "shopping_finish": "Okno kończenia zakupów",
         "recipe_form": "Formularz przepisu",
@@ -316,9 +317,13 @@
             "title": "Wysyłanie listy e-mailem",
             "text": "Wpisz lub wklej do 5 adresów, działa każdy adres. E-mail to zwykły tekst z produktami, ilościami, sklepem i osobą odpowiedzialną, bez linku do aplikacji. Osoby, które mogą tylko przeglądać, nie mogą wysyłać. Obowiązują dzienne limity, więc listy nie da się wysyłać bez końca."
         },
+        "shopping.share": {
+            "title": "Udostępnianie listy linkiem",
+            "text": "Link otwiera tylko tę listę, bez logowania. Kto go ma, może zacząć zakupy, oznaczać pozycje jako Kupione lub Niedostępne i je zakończyć. Cały link jest pokazany tylko raz, zaraz po utworzeniu. Link można w każdej chwili cofnąć i przestaje działać od razu."
+        },
         "shopping.lock": {
             "title": "Blokowanie listy",
-            "text": "Zablokowanie listy rozpoczyna zakupy: nikt nie może już dodawać, usuwać ani edytować produktów. Tylko osoba odpowiedzialna blokuje i odblokowuje listę oraz oznacza każdy produkt jako Kupione lub Niedostępne; kolejne dotknięcie cofa oznaczenie. Inni widzą oznaczenia po odświeżeniu strony. Odblokowanie zachowuje oznaczenia."
+            "text": "Zablokowanie listy rozpoczyna zakupy: nikt nie może już dodawać, usuwać ani edytować produktów. Tylko osoba odpowiedzialna blokuje i odblokowuje listę oraz oznacza każdy produkt jako Kupione lub Niedostępne; kolejne dotknięcie cofa oznaczenie. Inni widzą oznaczenia w ciągu kilku sekund. Odblokowanie zachowuje oznaczenia."
         },
         "shopping.carry_over": {
             "title": "Produkty, których nie udało się kupić",

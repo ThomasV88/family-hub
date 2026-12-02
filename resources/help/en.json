@@ -44,6 +44,7 @@
         "shopping_settings": "Settings, Shopping",
         "shopping_list_panel": "Shopping list settings panel",
         "shopping_email": "Shopping e-mail dialog",
+        "shopping_share": "Shopping share dialog",
         "shopping_list": "Shopping list page",
         "shopping_finish": "Finish shopping dialog",
         "recipe_form": "Recipe form",
@@ -316,9 +317,13 @@
             "title": "Sending a list by e-mail",
             "text": "Type or paste up to 5 addresses; any address works. The e-mail is plain text with the items, quantities, store and responsible person, and has no link to the app. People who can only view cannot send. Daily limits apply, so a list cannot be sent over and over."
         },
+        "shopping.share": {
+            "title": "Sharing a list by link",
+            "text": "The link opens only this list, without signing in. Whoever has it can start the shopping, mark items Bought or Unavailable and finish. The full link is shown only once, right after you create it. Revoke a link at any time and it stops working at once."
+        },
         "shopping.lock": {
             "title": "Locking a list",
-            "text": "Locking a list starts the shopping: nobody can add, remove or edit items any more. Only the responsible person locks and unlocks it and marks each item Bought or Unavailable; tap a button again to clear it. Others see the marks after they reload. Unlocking keeps the marks."
+            "text": "Locking a list starts the shopping: nobody can add, remove or edit items any more. Only the responsible person locks and unlocks it and marks each item Bought or Unavailable; tap a button again to clear it. Others see the marks within a few seconds. Unlocking keeps the marks."
         },
         "shopping.carry_over": {
             "title": "Items that could not be bought",

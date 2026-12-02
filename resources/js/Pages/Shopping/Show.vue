@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { Head, router, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
-import { CircleCheck, Copy, Ellipsis, ListPlus, Lock, LockOpen, Mail, Plus, Settings, Trash2 } from '@lucide/vue';
+import { CircleCheck, Copy, Ellipsis, ListPlus, Lock, LockOpen, Mail, Plus, Settings, Share2, Trash2 } from '@lucide/vue';
 import AppShell from '../../Layouts/AppShell.vue';
 import UiAlert from '../../Components/ui/UiAlert.vue';
 import UiButton from '../../Components/ui/UiButton.vue';
@@ -20,10 +20,12 @@ import ItemEditDialog from '../../Shopping/ItemEditDialog.vue';
 import ItemPickerDialog from '../../Shopping/ItemPickerDialog.vue';
 import ListHeader from '../../Shopping/ListHeader.vue';
 import ListSettingsPanel from '../../Shopping/ListSettingsPanel.vue';
+import ShareListDialog from '../../Shopping/ShareListDialog.vue';
 import ShoppingItemRow from '../../Shopping/ShoppingItemRow.vue';
 import ShoppingProgress from '../../Shopping/ShoppingProgress.vue';
 import StickyActionBar from '../../Shopping/StickyActionBar.vue';
 import { failureKey, httpHandlers, reconcile } from '../../Shopping/failure.js';
+import { useListPolling } from '../../Shopping/useListPolling.js';
 import { useMarkQueue } from '../../Shopping/useMarkQueue.js';
 
 // List detail. The server decides what a person may do (`abilities`); the page only renders controls that are allowed.
@@ -39,6 +41,9 @@ const props = defineProps({
     catalog: { type: Array, default: null },
     candidates: { type: Object, default: null },
     responsiblePushEnabled: { type: Boolean, default: null },
+    shareLinks: { type: Array, default: () => [] },
+    // Seconds between refreshes of the progress while the list is locked.
+    pollSeconds: { type: Number, default: 10 },
 });
 const { t, te } = useI18n();
 const page = usePage();
@@ -57,6 +62,7 @@ const deleteOpen = ref(false);
 const settingsOpen = ref(false);
 const mailOpen = ref(false);
 const finishOpen = ref(false);
+const shareOpen = ref(false);
 
 // Shopping mode. Marks are shown at once (an override per item) and sent as an absolute target state, one request at a time in
 // tap order (see useMarkQueue: a second tap must never abort the first). An item shows its mark until its own request settles; a
@@ -73,6 +79,8 @@ const bought = computed(() => count('bought'));
 const unavailable = computed(() => count('unavailable'));
 const left = computed(() => count('pending'));
 const unavailableItems = computed(() => shownItems.value.filter((i) => i.state === 'unavailable'));
+// A finished list cannot get new links, but its owner can still open the dialog to revoke one that is active.
+const shareButton = computed(() => props.abilities.share === true || props.shareLinks.some((l) => !l.revoked));
 const markable = computed(() => locked.value && props.abilities.mark === true);
 const canFinish = computed(() => locked.value && props.abilities.finish === true);
 const hasBar = computed(() => canFinish.value && shownItems.value.length > 0);
@@ -83,6 +91,17 @@ const allDone = computed(() => markable.value && shownItems.value.length > 0 && 
 function mark(item, target) {
     marks.mark(item.id, target);
 }
+
+// Live progress: while the list is locked somebody else (or a link holder) may be marking items, so the list and its items are
+// reloaded every few seconds. A tick is skipped while a mark is queued or any dialog is open, and polling ends for good on 403
+// or 404 (the list is gone or no longer visible).
+const dialogOpen = computed(() => [pickerOpen, editOpen, copyOpen, deleteOpen, settingsOpen, mailOpen, finishOpen, shareOpen].some((r) => r.value) || lockDialog.value !== null);
+useListPolling({
+    active: locked,
+    skip: () => marks.busy.value || dialogOpen.value,
+    seconds: props.pollSeconds,
+    stopOn: (status) => status === 403 || status === 404,
+});
 
 // Lock and unlock, each behind a confirmation (not destructive, so the accent button).
 const lockDialog = ref(null);
@@ -162,6 +181,7 @@ function deleteList() {
                 <UiButton v-if="canEdit" variant="primary" :icon="Plus" data-testid="add-items" @click="pickerOpen = true">{{ t('shopping.detail.add_items') }}</UiButton>
                 <UiButton v-if="abilities.lock" variant="secondary" :icon="Lock" :disabled="items.length === 0" :aria-describedby="lockHint ? 'lock-hint' : undefined" data-testid="lock-list" @click="askLock('lock')">{{ t('shopping.lock.button') }}</UiButton>
                 <UiButton v-if="abilities.unlock" variant="secondary" :icon="LockOpen" :disabled="marking" data-testid="unlock-list" @click="askLock('unlock')">{{ t('shopping.lock.unlock_button') }}</UiButton>
+                <UiButton v-if="shareButton" variant="secondary" icon-only :icon="Share2" :label="t('shopping.share.button')" data-testid="share-list" @click="shareOpen = true" />
                 <UiMenu v-if="menuItems.length > 0" :label="t('shopping.detail.more')" :icon="Ellipsis" :items="menuItems" @select="onMenu" />
             </ListHeader>
 
@@ -180,6 +200,8 @@ function deleteList() {
             <UiAlert v-if="list.responsibleFallback" variant="info" data-testid="takeover-alert">{{ takeover }}</UiAlert>
             <UiAlert v-if="archived" variant="info" data-testid="archived-banner">{{ t('shopping.archived.banner') }}</UiAlert>
             <UiAlert v-else-if="locked" variant="info" data-testid="locked-banner">{{ t('shopping.detail.locked_note') }}</UiAlert>
+            <UiAlert v-if="list.shopper && locked" variant="info" data-testid="shopper-banner">{{ t('shopping.share.shopping_by', { name: list.shopper.name }) }}</UiAlert>
+            <UiAlert v-else-if="list.shopper && archived" variant="info" data-testid="shopper-banner">{{ t('shopping.share.shopped_by', { name: list.shopper.name }) }}</UiAlert>
 
             <ShoppingProgress v-if="locked && items.length > 0" :bought="bought" :unavailable="unavailable" :left="left" />
             <p v-if="markable" class="visually-hidden" role="status" aria-live="polite" data-testid="all-done-live">{{ allDone ? t('shopping.progress.all_done') : '' }}</p>
@@ -214,6 +236,7 @@ function deleteList() {
         <ItemEditDialog v-if="canEdit" v-model:open="editOpen" :list-id="list.id" :item="editTarget" :units="units" />
         <ListSettingsPanel v-model:open="settingsOpen" :list="list" :abilities="abilities" :members="members" :stores="stores" :candidates="candidates" :responsible-push-enabled="responsiblePushEnabled" />
         <EmailListDialog v-if="abilities.mail" v-model:open="mailOpen" :list="{ id: list.id, name: list.name }" />
+        <ShareListDialog v-if="shareButton" v-model:open="shareOpen" :list="{ id: list.id, name: list.name }" :links="shareLinks" :can-create="abilities.share === true" />
         <CopyListDialog v-if="abilities.copy" v-model:open="copyOpen" :list="{ id: list.id, name: list.name }" />
         <UiConfirmDialog
             v-if="abilities.delete"
