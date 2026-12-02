@@ -55,6 +55,15 @@ const unavailable = computed(() => props.item.state === 'unavailable');
 .shop-item--done .shop-item__name { color: var(--color-text-muted); }
 .shop-item--markable :deep(.ui-row__trailing) { justify-content: flex-end; }
 .shop-item--markable { min-height: 64px; }
+/* Phone: the name and picture take the first line, quantity and the two mark buttons a full-width second line, so the
+   name is never squeezed to a single character column by the buttons. */
+@media (max-width: 599px) {
+    .shop-item--markable { flex-wrap: wrap; row-gap: 0; padding-bottom: var(--space-2); }
+    .shop-item--markable :deep(.ui-row__main) { flex: 1 1 0; min-width: 0; }
+    .shop-item--markable :deep(.ui-row__trailing) { flex: 1 1 100%; flex-wrap: nowrap; justify-content: space-between; }
+    .shop-item--markable :deep(.mark) { flex: 1; margin-inline-start: var(--space-2); }
+    .shop-item--markable :deep(.mark__btn) { flex: 1; min-height: 48px; }
+}
 .shop-item__quantity { font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
 .shop-item__bought { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-primary); font-size: var(--text-sm); font-weight: 600; }
 .shop-item__note { overflow-wrap: anywhere; }
