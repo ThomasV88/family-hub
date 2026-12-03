@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Recipes\RecipeIndexRequest;
 use App\Http\Requests\Recipes\StoreRecipeRequest;
 use App\Http\Requests\Recipes\UpdateRecipeRequest;
-use App\Models\RecipeImport;
 use App\Recipes\Import\ImportPrefill;
 use App\Recipes\Import\ImportUrl;
+use App\Recipes\Queries\RecipeImportQuery;
 use App\Recipes\Queries\RecipePayload;
 use App\Recipes\Queries\RecipeQuery;
 use App\Recipes\RecipeAccess;
@@ -16,7 +16,6 @@ use App\Recipes\RecipeService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -28,10 +27,10 @@ class RecipeController extends Controller
         return Inertia::render('Recipes/Index', $payload->index($request->user(), $request->filters(), $request->page()));
     }
 
-    public function create(Request $request, RecipePayload $payload): Response
+    public function create(Request $request, RecipePayload $payload, RecipeImportQuery $imports): Response
     {
         $props = $payload->form($request->user(), null);
-        $prefill = $this->prefill($request);
+        $prefill = $this->prefill($request, $imports);
         if ($prefill !== null) {
             $props['prefill'] = $prefill;
         }
@@ -93,11 +92,11 @@ class RecipeController extends Controller
      *
      * @return array<string, mixed>|null
      */
-    private function prefill(Request $request): ?array
+    private function prefill(Request $request, RecipeImportQuery $imports): ?array
     {
         $id = $request->query('import');
         if ($id !== null) {
-            $row = is_string($id) && Str::isUuid($id) ? RecipeImport::query()->whereKey($id)->where('user_id', $request->user()->id)->first() : null;
+            $row = is_string($id) ? $imports->findOwn($request->user(), $id) : null;
             abort_if($row === null, 404);
 
             return $row->status === 'ready' ? ImportPrefill::fromPayload($row) : null;
