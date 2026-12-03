@@ -29,25 +29,37 @@ final class TaskQuery
             ->get();
 
         return [
-            'tasks' => $tasks->map(fn (Task $t) => [
-                'id' => $t->id,
-                'title' => $t->title,
-                'notes' => $t->notes,
-                'status' => $t->status->value,
-                'visibility' => $t->visibility->value,
-                'creatorId' => $t->creator_id,
-                'assigneeId' => $t->assignee_id,
-                'dueDate' => $t->due_date?->format('Y-m-d'),
-                'dueTime' => $t->due_time ? substr((string) $t->due_time, 0, 5) : null,
-                'isRecurring' => $t->isRecurring(),
-                'recurrence' => TaskRecurrence::stored($t->recurrence_rule)?->toArray(),
-                'recurrenceMode' => $t->recurrence_mode,
-                'remindBefore' => $t->remind_before_minutes,
-                'completedAt' => $t->completed_at?->toIso8601String(),
-                'memberIds' => $t->members->pluck('id')->values()->all(),
-                'abilities' => $this->access->abilities($user, $t),
-            ])->values(),
+            'tasks' => $tasks->map(fn (Task $t) => $this->present($user, $t))->values(),
             'members' => $this->assignableMembers(),
+        ];
+    }
+
+    /**
+     * One task as a board row with the viewer's abilities. The caller has already checked that the viewer may see it.
+     *
+     * @return array<string, mixed>
+     */
+    public function present(User $user, Task $t): array
+    {
+        $t->loadMissing('members:id');
+
+        return [
+            'id' => $t->id,
+            'title' => $t->title,
+            'notes' => $t->notes,
+            'status' => $t->status->value,
+            'visibility' => $t->visibility->value,
+            'creatorId' => $t->creator_id,
+            'assigneeId' => $t->assignee_id,
+            'dueDate' => $t->due_date?->format('Y-m-d'),
+            'dueTime' => $t->due_time ? substr((string) $t->due_time, 0, 5) : null,
+            'isRecurring' => $t->isRecurring(),
+            'recurrence' => TaskRecurrence::stored($t->recurrence_rule)?->toArray(),
+            'recurrenceMode' => $t->recurrence_mode,
+            'remindBefore' => $t->remind_before_minutes,
+            'completedAt' => $t->completed_at?->toIso8601String(),
+            'memberIds' => $t->members->pluck('id')->values()->all(),
+            'abilities' => $this->access->abilities($user, $t),
         ];
     }
 
