@@ -834,7 +834,10 @@
             "medical_upload_batch_changed_expired": "Partia wgrywania w Zdrowiu wygasła i została usunięta. Dokumenty: {count}",
             "shopping_share_created": "Utworzył publiczny link do listy zakupów",
             "shopping_share_revoked": "Cofnął publiczny link do listy zakupów",
-            "shopping_share_finished": "Posiadacz linku zakończył zakupy"
+            "shopping_share_finished": "Posiadacz linku zakończył zakupy",
+            "api_token_created": "Utworzenie tokenu API",
+            "api_token_revoked": "Unieważnienie tokenu API",
+            "api_tokens_revoked_all": "Unieważnienie wszystkich tokenów API"
         },
         "page": "Strona {n} z {total}",
         "prev": "Poprzednia",
@@ -3621,6 +3624,15 @@
             "discard_yes": "Odrzuć szkic",
             "discard_no": "Zachowaj szkic",
             "discard_failed": "Nie udało się odrzucić szkicu. Spróbuj ponownie."
+        }
+    },
+    "api": {
+        "tokens": {
+            "error": {
+                "scopes_invalid": "Wybierz co najmniej jeden prawidłowy dostęp.",
+                "name": "Podaj nazwę tokenu do 60 znaków.",
+                "delete_needs_write": "Usuwanie wymaga co najmniej jednego dostępu do zapisu."
+            }
         }
     }
 }

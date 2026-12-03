@@ -834,7 +834,10 @@
             "medical_upload_batch_changed_expired": "An upload batch in Health expired and was deleted. Documents: {count}",
             "shopping_share_created": "Created a public link to a shopping list",
             "shopping_share_revoked": "Revoked a public link to a shopping list",
-            "shopping_share_finished": "A link holder finished the shopping"
+            "shopping_share_finished": "A link holder finished the shopping",
+            "api_token_created": "Created an API token",
+            "api_token_revoked": "Revoked an API token",
+            "api_tokens_revoked_all": "Revoked all API tokens"
         },
         "page": "Page {n} of {total}",
         "prev": "Previous",
@@ -3621,6 +3624,15 @@
             "discard_yes": "Discard draft",
             "discard_no": "Keep draft",
             "discard_failed": "We could not discard the draft. Try again."
+        }
+    },
+    "api": {
+        "tokens": {
+            "error": {
+                "scopes_invalid": "Choose at least one valid access.",
+                "name": "Give the token a name of up to 60 characters.",
+                "delete_needs_write": "Deleting needs at least one write access."
+            }
         }
     }
 }

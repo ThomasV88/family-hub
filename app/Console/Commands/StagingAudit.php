@@ -99,6 +99,9 @@ class StagingAudit extends Command
             // and the person who added them may only be synthetic (added_by may be null after a deletion).
             ['wishlist_groups', "(created_by_id is null or created_by_id not in {$synthetic})"],
             ['wishlist_group_members', "(user_id not in {$synthetic}) or (added_by_id is not null and added_by_id not in {$synthetic})"],
+            // Phase 17: API tokens. A token needs a synthetic holder and creator; Passport's own rows need a synthetic user.
+            ['api_grants', "(user_id not in {$synthetic}) or (created_by_id is not null and created_by_id not in {$synthetic})"],
+            ['oauth_access_tokens', "(user_id is not null and user_id not in {$synthetic})"],
         ];
     }
 

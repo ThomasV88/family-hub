@@ -834,7 +834,10 @@
             "medical_upload_batch_changed_expired": "Dávka nahrávania v Zdraví vypršala a bola zmazaná. Dokumenty: {count}",
             "shopping_share_created": "Vytvoril verejný odkaz na nákupný zoznam",
             "shopping_share_revoked": "Zrušil verejný odkaz na nákupný zoznam",
-            "shopping_share_finished": "Držiteľ odkazu ukončil nákup"
+            "shopping_share_finished": "Držiteľ odkazu ukončil nákup",
+            "api_token_created": "Vytvorenie API tokenu",
+            "api_token_revoked": "Zrušenie API tokenu",
+            "api_tokens_revoked_all": "Zrušenie všetkých API tokenov"
         },
         "page": "Strana {n} z {total}",
         "prev": "Predchádzajúca",
@@ -3621,6 +3624,15 @@
             "discard_yes": "Zahodiť návrh",
             "discard_no": "Ponechať návrh",
             "discard_failed": "Návrh sa nepodarilo zahodiť. Skúste to znova."
+        }
+    },
+    "api": {
+        "tokens": {
+            "error": {
+                "scopes_invalid": "Vyberte aspoň jeden platný prístup.",
+                "name": "Zadajte názov tokenu s najviac 60 znakmi.",
+                "delete_needs_write": "Mazanie vyžaduje aspoň jeden prístup na zápis."
+            }
         }
     }
 }
