@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Access\AccessGate;
+use App\Api\ApiScopes;
 use App\Medical\Ai\Agents\AgentRegistry;
 use App\Models\Task;
 use App\Observers\TaskReminderObserver;
@@ -12,6 +13,7 @@ use App\Recurrence\RecurrenceEngine;
 use App\Recurrence\RRuleRecurrenceEngine;
 use App\Shopping\Mail\ShoppingListMailer;
 use App\Support\RequestInput;
+use Carbon\CarbonInterval;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -19,6 +21,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Passport\Passport;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,6 +34,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(RecurrenceEngine::class, RRuleRecurrenceEngine::class);
         $this->app->singleton(AgentRegistry::class);
         $this->app->bind(PushSender::class, WebPushSender::class);
+
+        // The API is Bearer-token only and mounts its own routes (Phase 17); Passport's OAuth routes stay off.
+        Passport::ignoreRoutes();
     }
 
     /**
@@ -46,10 +52,21 @@ class AppServiceProvider extends ServiceProvider
 
         Task::observe(TaskReminderObserver::class);
 
+        $this->configurePassport();
         $this->configureRememberDuration();
         $this->configureLoginLimiter();
         $this->configureShoppingMailLimiter();
         $this->configureShoppingShareLimiters();
+    }
+
+    /** Signing keys, scope vocabulary and token lifetimes (the 1-year Passport defaults are overridden, T-17-04). */
+    private function configurePassport(): void
+    {
+        Passport::loadKeysFrom((string) config('api.keys_path'));
+        Passport::tokensCan(ApiScopes::descriptions());
+        Passport::tokensExpireIn(CarbonInterval::minutes((int) config('api.access_token_minutes')));
+        Passport::refreshTokensExpireIn(CarbonInterval::days((int) config('api.refresh_token_days')));
+        Passport::personalAccessTokensExpireIn(CarbonInterval::days((int) config('api.personal_default_days')));
     }
 
     /** Remember cookie lives 30 days (the framework default is 400 days). */
