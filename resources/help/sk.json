@@ -54,7 +54,8 @@
         "document_search": "Hľadanie v dokumentoch",
         "document_text": "Rozpoznaný text dokumentu",
         "upload_batch": "Hromadné nahrávanie",
-        "group_panel": "Panel spoločného zoznamu"
+        "group_panel": "Panel spoločného zoznamu",
+        "api_access": "API prístup"
     },
     "topics": {
         "tasks.visibility": {
@@ -388,6 +389,34 @@
         "wishlist.group_members": {
             "title": "Členovia spoločného zoznamu",
             "text": "Členovia sú členovia rodiny s oprávnením upravovať Zoznam želaní. Každý člen môže pridávať želania a spravovať zoznam. Člen odstránený zo zoznamu Darčeky od ostatných potom vidí jeho rezervácie ako každý iný darca."
+        },
+        "api.token_name": {
+            "title": "Názov tokenu",
+            "text": "Označenie, ktoré vidíte len vy, aby ste tokeny neskôr rozlíšili, napríklad podľa programu, ktorý ho používa. Neovplyvňuje, čo token smie."
+        },
+        "api.scopes": {
+            "title": "Čo smie token robiť",
+            "text": "Čítanie umožní programu vidieť dáta, zápis umožní dáta vytvárať a meniť. Token môže používať len moduly, ku ktorým máte prístup vy sami; rola správcu sama o sebe prístup k modulom nedáva. Pri každom module vidíte svoju úroveň."
+        },
+        "api.sensitive_scopes": {
+            "title": "Citlivé údaje",
+            "text": "Zdravie a financie obsahujú súkromné údaje a sú predvolene nezaškrtnuté. Zaškrtnite ich, len ak ich program naozaj potrebuje. Zdravie má osobitný prístup Dokumenty pre súbory a vyčítaný text."
+        },
+        "api.lifetime": {
+            "title": "Platnosť",
+            "text": "Ako dlho token funguje: 30 dní, 90 dní, 1 rok alebo bez obmedzenia. Potom prestane fungovať a vytvoríte nový. Kratšia platnosť je bezpečnejšia, najmä pri zdraví a financiách."
+        },
+        "api.delete_grant": {
+            "title": "Povoliť mazanie",
+            "text": "Bez tohto token nikdy nič nezmaže. S ním môže mazať dáta v moduloch, do ktorých smie zapisovať. Vyžaduje aspoň jeden prístup na zápis."
+        },
+        "api.kill_switch": {
+            "title": "API prístup zapnutý alebo vypnutý",
+            "text": "Zapnuté: fungujú všetky tokeny. Zdravie a financie vypnuté: tokeny fungujú ďalej, ale pre tieto dva moduly sú odmietnuté. Vypnuté: nefunguje žiadny token. Prejaví sa pri najbližšom volaní a vyžaduje nedávne potvrdenie."
+        },
+        "api.disconnect_all": {
+            "title": "Odpojiť všetko",
+            "text": "Zruší všetky tokeny naraz, napríklad ak si myslíte, že nejaký unikol. Programy, ktoré ich používajú, prestanú fungovať pri najbližšom volaní. Potom môžete vytvoriť nové tokeny."
         }
     }
 }

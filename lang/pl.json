@@ -325,7 +325,8 @@
             "ai_calls": "Wywołania AI",
             "ai_agents": "Agenci AI",
             "help": "Pomoc kontekstowa",
-            "shopping": "Zakupy"
+            "shopping": "Zakupy",
+            "api_access": "Dostęp do API"
         },
         "back": "Wróć do ustawień",
         "members": {
@@ -634,6 +635,108 @@
             "load_failed": "Nie udało się wczytać listy znaków zapytania.",
             "orphans_title": "Nieużywane klucze",
             "orphans_body": "Te klucze są nadal zapisane, ale aplikacja już ich nie używa. Zostają zachowane, nic nie ginie; nigdzie się nie wyświetlają."
+        },
+        "api": {
+            "intro": "Osobiste tokeny API pozwalają skryptowi lub innemu programowi korzystać z family hub w Twoim imieniu. Token może używać tylko modułów, do których Ty sam masz dostęp. Pokazuje się raz, więc przechowuj go jak hasło.",
+            "create_title": "Utwórz token",
+            "create_intro": "Wybierz nazwę, co token może robić i jak długo ważny.",
+            "name_label": "Nazwa tokenu",
+            "name_hint": "Na przykład „Domowy skrypt”. Maksymalnie 60 znaków.",
+            "scopes_legend": "Co token może robić",
+            "scopes_intro": "Odczyt pozwala widzieć dane, zapis pozwala je tworzyć i zmieniać.",
+            "module": {
+                "todo": "Zadania",
+                "shopping": "Zakupy",
+                "recipes": "Przepisy",
+                "wishlist": "Lista życzeń",
+                "finance": "Finanse",
+                "health": "Zdrowie"
+            },
+            "read": "Odczyt",
+            "write": "Zapis",
+            "documents": "Dokumenty",
+            "sensitive_title": "Dane wrażliwe",
+            "sensitive_intro": "Finanse i zdrowie są prywatne. Zaznacz je tylko wtedy, gdy token naprawdę ich potrzebuje.",
+            "your_access": "Twój dostęp: {level}",
+            "level": {
+                "none": "brak",
+                "view": "podgląd",
+                "edit": "edycja"
+            },
+            "hint": {
+                "none": "Nie masz tu dostępu, więc token nie może z tego korzystać.",
+                "view_only": "Ten moduł możesz tylko przeglądać, więc token nie może go zmieniać."
+            },
+            "delete_label": "Zezwól na usuwanie",
+            "delete_hint": "Token może usuwać dane w modułach, do których może zapisywać. Wymaga zapisu.",
+            "lifetime_label": "Ważność",
+            "lifetime": {
+                "d30": "30 dni",
+                "d90": "90 dni",
+                "y1": "1 rok",
+                "unlimited": "Bez ograniczenia"
+            },
+            "unlimited_warning": "Ten token nigdy nie wygasa i może sięgać do danych zdrowotnych lub finansowych. Lepiej wybierz krótszą ważność.",
+            "create": "Utwórz token",
+            "create_error": "Nie udało się utworzyć tokenu. Spróbuj ponownie.",
+            "token_title": "Twój nowy token",
+            "token_body": "To jest token „{name}”. Widać go tylko teraz i nie można go pokazać ponownie. Skopiuj go i zapisz w bezpiecznym miejscu.",
+            "token_copy": "Kopiuj token",
+            "token_copied": "Skopiowano",
+            "token_done": "Zapisałem go",
+            "list_title": "Tokeny",
+            "list_label": "Tokeny API",
+            "empty_heading": "Brak tokenów",
+            "empty_body": "Utworzone tokeny pojawią się tutaj.",
+            "col_holder": "Właściciel",
+            "col_scopes": "Dostęp",
+            "col_lifetime": "Ważność",
+            "col_created": "Utworzony",
+            "col_last_used": "Ostatnio użyty",
+            "col_expires": "Wygasa",
+            "never": "nigdy",
+            "expired": "Wygasł",
+            "revoked_on": "Unieważniony {date}",
+            "revoke": "Unieważnij",
+            "revoke_aria": "Unieważnij token {name}",
+            "revoke_title": "Unieważnij token",
+            "revoke_body": "Unieważnić token „{name}”? Programy, które go używają, natychmiast przestaną działać.",
+            "revoke_confirm": "Unieważnij token",
+            "revoke_keep": "Zachowaj token",
+            "mode_title": "Dostęp do API",
+            "mode_intro": "Włącz lub wyłącz całe API. Działa od następnego wywołania.",
+            "mode": {
+                "on": "Włączone",
+                "sensitive_off": "Zdrowie i finanse wyłączone",
+                "off": "Wyłączone"
+            },
+            "mode_hint": {
+                "on": "Tokeny działają tak, jak zostały utworzone.",
+                "sensitive_off": "Tokeny działają dalej, ale nie dla zdrowia i finansów.",
+                "off": "Żaden token nie działa, dopóki go ponownie nie włączysz."
+            },
+            "mode_save": "Zapisz",
+            "mode_confirm_title": "Zmień dostęp do API",
+            "mode_confirm": {
+                "on": "Włączyć dostęp do API dla wszystkich tokenów?",
+                "sensitive_off": "Zablokować zdrowie i finanse dla wszystkich tokenów?",
+                "off": "Wyłączyć całe API? Żaden token nie będzie działał, dopóki go ponownie nie włączysz."
+            },
+            "mode_confirm_label": "Zmień dostęp do API",
+            "mode_keep": "Zostaw bez zmian",
+            "disconnect_title": "Odłącz wszystko",
+            "disconnect_intro": "Unieważnia wszystkie tokeny naraz. Użyj tego, gdy podejrzewasz wyciek tokenu.",
+            "disconnect_all": "Odłącz wszystko",
+            "disconnect_confirm_title": "Odłącz wszystko",
+            "disconnect_confirm_body": "Unieważnić wszystkie tokeny? Programy, które ich używają, natychmiast przestaną działać.",
+            "disconnect_confirm": "Unieważnij wszystkie tokeny",
+            "disconnect_keep": "Zachowaj tokeny",
+            "action_error": "Nie udało się. Spróbuj ponownie.",
+            "toast": {
+                "revoked": "Token unieważniony",
+                "revoked_all": "Unieważnione tokeny: {count}",
+                "mode_saved": "Dostęp do API zmieniony"
+            }
         }
     },
     "permissions": {

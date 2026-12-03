@@ -498,6 +498,48 @@
             "area": "health",
             "screen": "upload_batch",
             "field": "rescan"
+        },
+        {
+            "key": "api.token_name",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "token_name"
+        },
+        {
+            "key": "api.scopes",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "scopes"
+        },
+        {
+            "key": "api.sensitive_scopes",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "sensitive_scopes"
+        },
+        {
+            "key": "api.lifetime",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "lifetime"
+        },
+        {
+            "key": "api.delete_grant",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "delete_grant"
+        },
+        {
+            "key": "api.kill_switch",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "kill_switch"
+        },
+        {
+            "key": "api.disconnect_all",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "disconnect_all"
         }
     ]
 }

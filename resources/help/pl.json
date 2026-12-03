@@ -54,7 +54,8 @@
         "document_search": "Wyszukiwanie w dokumentach",
         "document_text": "Rozpoznany tekst dokumentu",
         "upload_batch": "Wysyłanie wielu dokumentów",
-        "group_panel": "Panel listy wspólnej"
+        "group_panel": "Panel listy wspólnej",
+        "api_access": "Dostęp do API"
     },
     "topics": {
         "tasks.visibility": {
@@ -388,6 +389,34 @@
         "wishlist.group_members": {
             "title": "Członkowie listy wspólnej",
             "text": "Członkowie to członkowie rodziny z uprawnieniem do edycji Listy życzeń. Każdy członek może dodawać życzenia i zarządzać listą. Członek usunięty z listy Prezenty od innych widzi potem jej rezerwacje jak każdy inny darczyńca."
+        },
+        "api.token_name": {
+            "title": "Nazwa tokenu",
+            "text": "Etykieta widoczna tylko dla Ciebie, aby później odróżnić tokeny, na przykład po programie, który go używa. Nie wpływa na to, co token może robić."
+        },
+        "api.scopes": {
+            "title": "Co token może robić",
+            "text": "Odczyt pozwala programowi widzieć dane, zapis pozwala je tworzyć i zmieniać. Token może używać tylko modułów, do których Ty sam masz dostęp; sama rola administratora nie daje dostępu do modułów. Przy każdym module widzisz swój poziom."
+        },
+        "api.sensitive_scopes": {
+            "title": "Dane wrażliwe",
+            "text": "Zdrowie i finanse zawierają prywatne dane i są domyślnie niezaznaczone. Zaznacz je tylko wtedy, gdy program naprawdę ich potrzebuje. Zdrowie ma osobny dostęp Dokumenty do plików i rozpoznanego tekstu."
+        },
+        "api.lifetime": {
+            "title": "Ważność",
+            "text": "Jak długo token działa: 30 dni, 90 dni, 1 rok lub bez ograniczenia. Potem przestaje działać i tworzysz nowy. Krótsza ważność jest bezpieczniejsza, zwłaszcza dla zdrowia i finansów."
+        },
+        "api.delete_grant": {
+            "title": "Zezwól na usuwanie",
+            "text": "Bez tego token nigdy niczego nie usunie. Z tym może usuwać dane w modułach, do których może zapisywać. Wymaga co najmniej jednego dostępu do zapisu."
+        },
+        "api.kill_switch": {
+            "title": "Dostęp do API włączony lub wyłączony",
+            "text": "Włączone: działają wszystkie tokeny. Zdrowie i finanse wyłączone: tokeny działają dalej, ale dla tych dwóch modułów są odrzucane. Wyłączone: żaden token nie działa. Działa od następnego wywołania i wymaga niedawnego potwierdzenia."
+        },
+        "api.disconnect_all": {
+            "title": "Odłącz wszystko",
+            "text": "Unieważnia wszystkie tokeny naraz, na przykład gdy sądzisz, że któryś wyciekł. Programy, które ich używają, przestaną działać przy następnym wywołaniu. Potem możesz utworzyć nowe tokeny."
         }
     }
 }

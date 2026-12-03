@@ -325,7 +325,8 @@
             "ai_calls": "Volania AI",
             "ai_agents": "Agenti AI",
             "help": "Kontextová nápoveda",
-            "shopping": "Nákupy"
+            "shopping": "Nákupy",
+            "api_access": "API prístup"
         },
         "back": "Späť do nastavení",
         "members": {
@@ -634,6 +635,108 @@
             "load_failed": "Zoznam otáznikov sa nepodarilo načítať.",
             "orphans_title": "Nepoužívané kľúče",
             "orphans_body": "Tieto kľúče sú stále uložené, ale aplikácia ich už nepoužíva. Ostávajú zachované, nič sa nestráca; nikde sa nezobrazujú."
+        },
+        "api": {
+            "intro": "Osobné API tokeny umožňujú skriptu alebo inému programu používať rodinný hub vo vašom mene. Token môže používať len moduly, ku ktorým máte prístup vy sami. Zobrazí sa raz, preto ho uchovajte ako heslo.",
+            "create_title": "Vytvoriť token",
+            "create_intro": "Vyberte názov, čo smie token robiť a ako dlho platí.",
+            "name_label": "Názov tokenu",
+            "name_hint": "Napríklad „Domáci skript“. Najviac 60 znakov.",
+            "scopes_legend": "Čo smie token robiť",
+            "scopes_intro": "Čítanie umožní vidieť dáta, zápis umožní dáta vytvárať a meniť.",
+            "module": {
+                "todo": "Úlohy",
+                "shopping": "Nákupy",
+                "recipes": "Recepty",
+                "wishlist": "Zoznam želaní",
+                "finance": "Financie",
+                "health": "Zdravie"
+            },
+            "read": "Čítanie",
+            "write": "Zápis",
+            "documents": "Dokumenty",
+            "sensitive_title": "Citlivé údaje",
+            "sensitive_intro": "Financie a zdravie sú súkromné. Zaškrtnite ich, len ak ich token naozaj potrebuje.",
+            "your_access": "Váš prístup: {level}",
+            "level": {
+                "none": "žiadny",
+                "view": "zobrazenie",
+                "edit": "úpravy"
+            },
+            "hint": {
+                "none": "Tu nemáte prístup, takže ho token nemôže použiť.",
+                "view_only": "Tento modul môžete len zobraziť, takže ho token nemôže meniť."
+            },
+            "delete_label": "Povoliť mazanie",
+            "delete_hint": "Token môže mazať dáta v moduloch, do ktorých smie zapisovať. Vyžaduje zápis.",
+            "lifetime_label": "Platnosť",
+            "lifetime": {
+                "d30": "30 dní",
+                "d90": "90 dní",
+                "y1": "1 rok",
+                "unlimited": "Bez obmedzenia"
+            },
+            "unlimited_warning": "Tento token nikdy nevyprší a môže sa dostať k zdravotným alebo finančným údajom. Radšej zvoľte kratšiu platnosť.",
+            "create": "Vytvoriť token",
+            "create_error": "Token sa nepodarilo vytvoriť. Skúste to znova.",
+            "token_title": "Váš nový token",
+            "token_body": "Toto je token „{name}“. Zobrazuje sa len teraz a už sa nedá znova zobraziť. Skopírujte si ho a uložte na bezpečné miesto.",
+            "token_copy": "Kopírovať token",
+            "token_copied": "Skopírované",
+            "token_done": "Uložil som ho",
+            "list_title": "Tokeny",
+            "list_label": "API tokeny",
+            "empty_heading": "Zatiaľ žiadne tokeny",
+            "empty_body": "Tokeny, ktoré vytvoríte, sa zobrazia tu.",
+            "col_holder": "Držiteľ",
+            "col_scopes": "Prístup",
+            "col_lifetime": "Platnosť",
+            "col_created": "Vytvorený",
+            "col_last_used": "Naposledy použitý",
+            "col_expires": "Vyprší",
+            "never": "nikdy",
+            "expired": "Vypršal",
+            "revoked_on": "Zrušený {date}",
+            "revoke": "Zrušiť",
+            "revoke_aria": "Zrušiť token {name}",
+            "revoke_title": "Zrušiť token",
+            "revoke_body": "Zrušiť token „{name}“? Programy, ktoré ho používajú, hneď prestanú fungovať.",
+            "revoke_confirm": "Zrušiť token",
+            "revoke_keep": "Ponechať token",
+            "mode_title": "API prístup",
+            "mode_intro": "Zapnite alebo vypnite celé API. Prejaví sa pri najbližšom volaní.",
+            "mode": {
+                "on": "Zapnuté",
+                "sensitive_off": "Zdravie a financie vypnuté",
+                "off": "Vypnuté"
+            },
+            "mode_hint": {
+                "on": "Tokeny fungujú tak, ako boli vytvorené.",
+                "sensitive_off": "Tokeny fungujú ďalej, ale nie pre zdravie a financie.",
+                "off": "Žiadny token nefunguje, kým ho znova nezapnete."
+            },
+            "mode_save": "Uložiť",
+            "mode_confirm_title": "Zmeniť API prístup",
+            "mode_confirm": {
+                "on": "Zapnúť API prístup pre všetky tokeny?",
+                "sensitive_off": "Zablokovať zdravie a financie pre všetky tokeny?",
+                "off": "Vypnúť celé API? Žiadny token nebude fungovať, kým ho znova nezapnete."
+            },
+            "mode_confirm_label": "Zmeniť API prístup",
+            "mode_keep": "Nechať tak",
+            "disconnect_title": "Odpojiť všetko",
+            "disconnect_intro": "Zruší všetky tokeny naraz. Použite to, ak máte podozrenie, že token unikol.",
+            "disconnect_all": "Odpojiť všetko",
+            "disconnect_confirm_title": "Odpojiť všetko",
+            "disconnect_confirm_body": "Zrušiť všetky tokeny? Programy, ktoré ich používajú, hneď prestanú fungovať.",
+            "disconnect_confirm": "Zrušiť všetky tokeny",
+            "disconnect_keep": "Ponechať tokeny",
+            "action_error": "Nepodarilo sa. Skúste to znova.",
+            "toast": {
+                "revoked": "Token zrušený",
+                "revoked_all": "Zrušené tokeny: {count}",
+                "mode_saved": "API prístup zmenený"
+            }
         }
     },
     "permissions": {
