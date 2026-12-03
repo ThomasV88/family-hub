@@ -283,12 +283,43 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WLG-04 | Phase 16 | Pending |
 | WLG-05 | Phase 16 | Pending |
 | WLG-06 | Phase 16 | Pending |
+| CAP-01 | Phase 17 | Pending |
+| CAP-02 | Phase 17 | Pending |
+| CAP-03 | Phase 17 | Pending |
+| CAP-04 | Phase 17 | Pending |
+| TOK-01 | Phase 17 | Pending |
+| TOK-02 | Phase 17 | Pending |
+| TOK-03 | Phase 17 | Pending |
+| TOK-04 | Phase 17 | Pending |
+| TOK-05 | Phase 17 | Pending |
+| TOK-06 | Phase 17 | Pending |
+| API-01 | Phase 17 | Pending |
+| API-02 | Phase 17 | Pending |
+| API-03 | Phase 17 | Pending |
+| API-04 | Phase 17 | Pending |
+| API-05 | Phase 17 | Pending |
+| API-06 | Phase 17 | Pending |
+| OAUTH-01 | Phase 18 | Pending |
+| OAUTH-02 | Phase 18 | Pending |
+| OAUTH-03 | Phase 18 | Pending |
+| OAUTH-04 | Phase 18 | Pending |
+| OAUTH-05 | Phase 18 | Pending |
+| MCP-01 | Phase 18 | Pending |
+| MCP-02 | Phase 18 | Pending |
+| MCP-03 | Phase 18 | Pending |
+| MCP-04 | Phase 18 | Pending |
+| OPS-01 | Phase 18 | Pending |
+| ACC-01 | Phase 19 | Pending |
+| ACC-02 | Phase 19 | Pending |
+| ACC-03 | Phase 19 | Pending |
+| ACC-04 | Phase 19 | Pending |
 
 **Coverage:**
 - v1 requirements: 54 total (v1.1: 13 more, all mapped to phases 14-15)
-- Mapped to phases: 54
+- v1.2 requirements: 30, all mapped to phases 17-19 (17: 16, 18: 10, 19: 4)
+- Mapped to phases: 54 (v1) + 30 (v1.2)
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-11-12*
-*Last updated: 2026-11-18 after defining milestone v1.1*
+*Last updated: 2026-12-03 after roadmapping milestone v1.2*
