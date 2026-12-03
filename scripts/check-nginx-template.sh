@@ -48,4 +48,12 @@ diff <(grep '^add_header' "$SH_DIR/security-headers.conf" | grep -v 'Referrer-Po
 grep -q 'Referrer-Policy "no-referrer"' "$SH_DIR/security-headers-shared-link.conf" \
   || { echo "FAIL: the shared-link headers must set Referrer-Policy no-referrer" >&2; exit 1; }
 
+# API tokens travel in the Authorization header and bodies carry data: nginx must log neither.
+if grep -rqiE 'http_authorization' docker/nginx; then
+  echo "FAIL: an nginx template or snippet references \$http_authorization (the bearer token would reach logs)" >&2; exit 1
+fi
+if grep -rn 'log_format' docker/nginx | grep -q 'request_body'; then
+  echo "FAIL: a log_format contains \$request_body" >&2; exit 1
+fi
+
 echo "CHECK-NGINX OK"
