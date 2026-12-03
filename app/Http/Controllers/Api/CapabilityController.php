@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Middleware\Api\EnsureCapabilityBound;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Response;
 
 /** The one controller behind every generated API route: it hands the call to the fail-closed CapabilityRunner. */
@@ -26,12 +27,14 @@ class CapabilityController extends Controller
 
         if ($result['file'] !== null) {
             $file = $result['file'];
+            $headers = ['Content-Type' => $file->mime, 'Cache-Control' => 'no-store, private', 'X-Content-Type-Options' => 'nosniff'];
+            if ($file->bytes !== null) {
+                return response($file->bytes, 200, $headers + [
+                    'Content-Disposition' => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $file->downloadName, 'download'),
+                ]);
+            }
 
-            return Storage::disk($file->disk)->response($file->path, $file->downloadName, [
-                'Content-Type' => $file->mime,
-                'Cache-Control' => 'no-store, private',
-                'X-Content-Type-Options' => 'nosniff',
-            ], 'attachment');
+            return Storage::disk($file->disk)->response($file->path, $file->downloadName, $headers, 'attachment');
         }
 
         if ($result['status'] === 204) {

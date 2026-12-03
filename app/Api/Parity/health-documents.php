@@ -4,6 +4,7 @@
  * Health documents, search, exports and AI (plan 17-17).
  * Module plans edit only their own file: move a route from 'pending' to a capability's covers, or to
  * 'excluded' with a reason of at least 15 characters (and list it in their SUMMARY). 'pending' disappears in 17-19.
+ * Plan 17-17 emptied the list: upload batches stay excluded; the AI consent routes live in health-records.php.
  */
 return [
     'excluded' => [
@@ -18,25 +19,5 @@ return [
         'health.batches.items.destroy' => 'Multi-file upload wizard; the same outcome is one file per health_upload_document call',
         'health.batches.destroy' => 'Multi-file upload wizard; the same outcome is one file per health_upload_document call',
     ],
-    'pending' => [
-        'health.people.ai.status',
-        'health.documents.ai.run',
-        'health.ai.cancel',
-        'health.documents.ai.review',
-        'health.ai.entries.accept',
-        'health.ai.entries.reject',
-        'health.ai.entries.undo',
-        'health.documents.store',
-        'health.documents.preview',
-        'health.documents.file',
-        'health.documents.page',
-        'health.documents.update',
-        'health.documents.destroy',
-        'health.exports.show',
-        'health.exports.print',
-        'health.exports.download',
-        'health.search',
-        'health.documents.text',
-        'health.documents.text.destroy',
-    ],
+    'pending' => [],
 ];

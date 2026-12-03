@@ -53,9 +53,18 @@ final class HealthForm
     /** Field plus message key (for example "visited_on.visit.err_date"); anything that is not a plain key becomes "invalid". @return list<string> */
     private static function keys(ValidationException $e): array
     {
+        return self::errorKeys($e->errors());
+    }
+
+    /**
+     * @param  array<string, list<string>>  $errors  field => messages
+     * @return list<string>
+     */
+    public static function errorKeys(array $errors): array
+    {
         $keys = [];
-        foreach ($e->errors() as $field => $messages) {
-            foreach ($messages as $message) {
+        foreach ($errors as $field => $messages) {
+            foreach ((array) $messages as $message) {
                 $keys[] = $field.'.'.(preg_match('/^[a-z_]+(\.[a-z_]+)+$/', (string) $message) === 1 ? preg_replace('/^health\./', '', (string) $message) : 'invalid');
             }
         }
