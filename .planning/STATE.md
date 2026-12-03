@@ -1,16 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.1
-milestone_name: Rebranding and bulk document upload
-status: completed
-last_updated: "2026-11-19T23:14:39.005Z"
-last_activity: 2026-11-18 — Milestone v1.1 started
+milestone: v1.2
+milestone_name: API + MCP server
+status: planning
+last_updated: "2026-12-03T09:37:46.519Z"
+last_activity: 2026-12-03
 progress:
-  total_phases: 17
-  completed_phases: 7
-  total_plans: 215
-  completed_plans: 205
-  percent: 41
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
@@ -26,8 +26,8 @@ See: .planning/PROJECT.md (updated 2026-11-12)
 
 Phase: Not started (defining requirements)
 Plan: —
-Status: Phases 14 and 15 done on develop (staging), awaiting owner review and PR to main
-Last activity: 2026-11-18 — Milestone v1.1 started
+Status: Defining requirements
+Last activity: 2026-12-03 — Milestone v1.2 started
 
 ## Performance Metrics
 
