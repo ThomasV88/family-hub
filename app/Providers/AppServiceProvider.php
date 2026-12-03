@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Access\AccessGate;
 use App\Api\ApiAccess;
+use App\Api\ApiContext;
 use App\Api\ApiScopes;
 use App\Medical\Ai\Agents\AgentRegistry;
 use App\Models\Task;
@@ -33,6 +34,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped(AccessGate::class);
         $this->app->scoped(ApiAccess::class);
+        $this->app->scoped(ApiContext::class, fn () => ApiContext::unbound());
         $this->app->singleton(RecurrenceEngine::class, RRuleRecurrenceEngine::class);
         $this->app->singleton(AgentRegistry::class);
         $this->app->bind(PushSender::class, WebPushSender::class);
