@@ -5,6 +5,7 @@ use App\Access\Preset;
 use App\Api\ApiAccess;
 use App\Api\ApiAccessMode;
 use App\Api\ApiParity;
+use App\Api\Capabilities\Health\HealthDocumentCapabilities;
 use App\Api\CapabilityRegistry;
 use App\Models\AuditEntry;
 use App\Models\MedicalAllergy;
@@ -221,10 +222,11 @@ test('tokens with only other module scopes are refused on every health capabilit
     $h = ApiActor::headers($user, ['finance:read', 'finance:write', 'todo:read', 'todo:write', 'delete']);
     $cap = collect(app(CapabilityRegistry::class)->all())->filter(fn ($c) => $c->module?->value === 'health');
 
-    expect($cap)->toHaveCount(25);
+    expect($cap)->toHaveCount(45); // 25 records (17-16) + 20 documents and AI (17-17)
     foreach ($cap as $c) {
         hrapiNext();
-        $uri = preg_replace('/\{[a-z_]+\}/', (string) Str::uuid7(), $c->uri);
+        $uri = str_replace('{page}', '1', $c->uri);
+        $uri = preg_replace('/\{[a-z_]+\}/', (string) Str::uuid7(), $uri);
         $uri = str_replace('{person}', $person->id, $uri);
         $r = $this->json($c->method, '/api/v1/'.$uri, [], $h);
         expect($r->getStatusCode())->toBe(403, $c->name)->and($r->json('error.code'))->toBe('insufficient_scope', $c->name);
@@ -320,5 +322,5 @@ test('the health records parity list has nothing pending and every covered route
 
     expect((require base_path('app/Api/Parity/health-records.php'))['pending'])->toBe([])
         ->and(array_diff($routes, $covered))->toBe([])
-        ->and($registry)->toHaveCount(25);
+        ->and($registry->filter(fn ($c) => ! in_array($c->name, array_map(fn ($x) => $x->name, HealthDocumentCapabilities::all()), true)))->toHaveCount(25);
 });

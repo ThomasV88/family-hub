@@ -6,6 +6,7 @@ use App\Models\MedicalVisit;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\ApiActor;
 use Tests\Support\MedicalApiPrivacy;
+use Tests\Support\MedicalApiPrivacyDocuments;
 use Tests\Support\MedicalPrivacy;
 
 /*
@@ -13,6 +14,8 @@ use Tests\Support\MedicalPrivacy;
  * hidden people and their records never show in an API read, a hidden id is the same 404 as a random one on every
  * Health capability that takes an id, and every SELECT and write carries the membership scope.
  */
+
+MedicalApiPrivacyDocuments::register();
 
 /** @return array<string, mixed> */
 function hlApiScenario(): array
@@ -37,14 +40,17 @@ it('shows nothing of the hidden people in any API read: no canary, no hidden id,
     $ctx = MedicalPrivacy::scenario();
     MedicalPrivacy::seedVisible($ctx);
 
-    $before = MedicalApiPrivacy::capture($this, $ctx['viewer'], $ctx);
+    $before = MedicalApiPrivacy::capture($this, $ctx['viewer'], $ctx, MedicalApiPrivacy::ALL_SCOPES);
     MedicalPrivacy::seedHidden($ctx);
-    $after = MedicalApiPrivacy::capture($this, $ctx['viewer'], $ctx);
+    $after = MedicalApiPrivacy::capture($this, $ctx['viewer'], $ctx, MedicalApiPrivacy::ALL_SCOPES);
 
     expect($after)->not->toBeEmpty()->and($after)->toEqual($before);
     $hiddenIds = array_values(array_map('strval', array_filter($ctx['hidden'], fn ($v) => ! is_array($v))));
     foreach ($after as $key => $body) {
-        expect(str_starts_with($body, "200\n"))->toBeTrue("$key did not answer 200");
+        // The seeded visible PDF is a stub poppler cannot render and the preview needs an image: those two answer 404 here
+        // (the content proof is HealthDocumentsApiTest); everything else must answer 200.
+        $renders = str_contains($key, '/preview') || str_contains($key, '/pages/');
+        expect(str_starts_with($body, "200\n") || ($renders && str_starts_with($body, "404\n")))->toBeTrue("$key did not answer 200");
         $text = MedicalPrivacy::scannable($body);
         foreach ([...MedicalPrivacy::CANARY_NEEDLES, ...$hiddenIds] as $needle) {
             expect(str_contains($text, (string) $needle))->toBeFalse("'$needle' in $key");
@@ -82,7 +88,7 @@ it('issues only membership-scoped SELECTs from every health read capability', fu
     DB::listen(function ($query) use (&$statements) {
         $statements[] = $query->sql;
     });
-    $captured = MedicalApiPrivacy::capture($this, $ctx['viewer'], $ctx);
+    $captured = MedicalApiPrivacy::capture($this, $ctx['viewer'], $ctx, MedicalApiPrivacy::ALL_SCOPES);
 
     $medical = array_filter($statements, fn (string $s) => preg_match('/\bmedical_(subjects|visits|allergies|medications|vaccinations|contacts)\b/', $s) === 1);
     expect($captured)->not->toBeEmpty()->and($medical)->not->toBeEmpty()

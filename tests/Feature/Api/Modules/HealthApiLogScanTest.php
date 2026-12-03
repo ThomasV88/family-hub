@@ -3,11 +3,16 @@
 use App\Access\AccessLevel;
 use App\Access\Preset;
 use App\Models\AuditEntry;
+use App\Models\MedicalDocument;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Tests\Support\ApiActor;
+use Tests\Support\DocumentTextFixtures;
 use Tests\Support\MedicalApiPrivacy;
+use Tests\Support\MedicalFileFixtures;
 use Tests\Support\MedicalFixtures;
 
 /*
@@ -99,4 +104,33 @@ it('does not echo the marker when a too long field is refused with 422', functio
         expect(json_encode($row->toArray()))->not->toContain($marker);
     }
     expect(DB::table('medical_visits')->count())->toBe(0);
+});
+
+it('keeps a marker in a document title, recognised text, search query and refused upload out of every log file and audit row (17-17)', function () {
+    $marker = 'ZxLogMarker'.bin2hex(random_bytes(6));
+    Storage::fake('medical');
+    $user = User::factory()->withPreset(Preset::Parent)->create();
+    MedicalFixtures::grantHealth($user, AccessLevel::Edit);
+    $person = MedicalFixtures::subject([], [[$user, AccessLevel::Edit]]);
+    $scopes = ['health:read', 'health:write', 'health:documents'];
+    $base = "/api/v1/health/people/{$person->id}";
+    $before = hlsOffsets();
+    $headers = fn () => (MedicalApiPrivacy::fresh() ?? true) ? ApiActor::headers($user, $scopes) : [];
+
+    $doc = $this->post("$base/documents", ['file' => UploadedFile::fake()->createWithContent("{$marker}.pdf", MedicalFileFixtures::pdf()), 'title' => "{$marker}-title"], $headers())->assertCreated()->json();
+    DocumentTextFixtures::save(MedicalDocument::query()->findOrFail($doc['id']), ["{$marker}-recognised text"]);
+    $this->getJson("$base/documents/{$doc['id']}/text", $headers())->assertOk()->assertJsonFragment(['text' => "{$marker}-recognised text"]);
+    $this->getJson('/api/v1/health/search?q='.$marker.'-recognised', $headers())->assertOk();
+    $this->patchJson("$base/documents/{$doc['id']}", ['title' => "{$marker}-renamed"], $headers())->assertOk();
+    $this->get("$base/documents/{$doc['id']}/file", $headers())->assertOk();
+    $refused = $this->post("$base/documents", ['file' => UploadedFile::fake()->createWithContent("{$marker}.pdf", "MZ {$marker}")], $headers())->assertStatus(422);
+    $this->patchJson("$base/documents/{$doc['id']}", ['title' => $marker.str_repeat('x', 300)], $headers())->assertStatus(422);
+
+    expect(DB::table('medical_documents')->where('id', $doc['id'])->value('title'))->toBe("{$marker}-renamed")
+        ->and($refused->getContent())->not->toContain($marker)
+        ->and(hlsGrowth($before))->not->toContain($marker)
+        ->and(File::exists($this->logFile) ? File::get($this->logFile) : '')->not->toContain($marker);
+    foreach (AuditEntry::all() as $row) {
+        expect(json_encode($row->toArray()))->not->toContain($marker);
+    }
 });

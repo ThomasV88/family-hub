@@ -47,11 +47,12 @@ return [
         'entry' => fn (array $ctx): string => 'visit-0',
     ],
 
+    // The entry key is a body field in the API (route parameters are uuid or int only); the web routes ignore it.
     'payloads' => [
         'health.documents.ai.run' => fn (array $ctx): array => ['acknowledged' => true, 'providers' => ['codex']],
         'health.ai.cancel' => fn (array $ctx): array => [],
-        'health.ai.entries.accept' => fn (array $ctx): array => [],
-        'health.ai.entries.reject' => fn (array $ctx): array => [],
-        'health.ai.entries.undo' => fn (array $ctx): array => [],
+        'health.ai.entries.accept' => fn (array $ctx): array => ['entry' => 'visit-0'],
+        'health.ai.entries.reject' => fn (array $ctx): array => ['entry' => 'visit-0'],
+        'health.ai.entries.undo' => fn (array $ctx): array => ['entry' => 'visit-0'],
     ],
 ];
