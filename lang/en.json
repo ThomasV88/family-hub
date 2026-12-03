@@ -837,7 +837,9 @@
             "shopping_share_finished": "A link holder finished the shopping",
             "api_token_created": "Created an API token",
             "api_token_revoked": "Revoked an API token",
-            "api_tokens_revoked_all": "Revoked all API tokens"
+            "api_tokens_revoked_all": "Revoked all API tokens",
+            "api_call": "Used the API",
+            "api_access_changed": "Changed API access"
         },
         "page": "Page {n} of {total}",
         "prev": "Previous",

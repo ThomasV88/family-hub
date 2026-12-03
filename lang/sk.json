@@ -837,7 +837,9 @@
             "shopping_share_finished": "Držiteľ odkazu ukončil nákup",
             "api_token_created": "Vytvorenie API tokenu",
             "api_token_revoked": "Zrušenie API tokenu",
-            "api_tokens_revoked_all": "Zrušenie všetkých API tokenov"
+            "api_tokens_revoked_all": "Zrušenie všetkých API tokenov",
+            "api_call": "Použitie API",
+            "api_access_changed": "Zmena prístupu cez API"
         },
         "page": "Strana {n} z {total}",
         "prev": "Predchádzajúca",

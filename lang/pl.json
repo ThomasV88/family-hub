@@ -837,7 +837,9 @@
             "shopping_share_finished": "Posiadacz linku zakończył zakupy",
             "api_token_created": "Utworzenie tokenu API",
             "api_token_revoked": "Unieważnienie tokenu API",
-            "api_tokens_revoked_all": "Unieważnienie wszystkich tokenów API"
+            "api_tokens_revoked_all": "Unieważnienie wszystkich tokenów API",
+            "api_call": "Użycie API",
+            "api_access_changed": "Zmiana dostępu przez API"
         },
         "page": "Strona {n} z {total}",
         "prev": "Poprzednia",

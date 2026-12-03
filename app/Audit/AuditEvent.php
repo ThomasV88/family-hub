@@ -64,6 +64,8 @@ enum AuditEvent: string
     case ApiTokenCreated = 'api_token_created';
     case ApiTokenRevoked = 'api_token_revoked';
     case ApiTokensRevokedAll = 'api_tokens_revoked_all';
+    case ApiCall = 'api_call';
+    case ApiAccessChanged = 'api_access_changed';
 
     /** UI filter groups, in display order. */
     public const GROUPS = ['login', 'login_failed', 'invite', 'permission', 'session_revoked', 'health', 'finance', 'account', 'security'];
@@ -119,6 +121,9 @@ enum AuditEvent: string
             self::ApiTokenCreated => ['grant', 'holder', 'lifetime', 'scopes', 'sensitive'],
             self::ApiTokenRevoked => ['grant', 'holder'],
             self::ApiTokensRevokedAll => ['count'],
+            // Ids and outcome only: never a payload, a token or a name. `via` is rest (phase 18 adds mcp).
+            self::ApiCall => ['via', 'token', 'client', 'capability', 'outcome', 'record', 'subject', 'document'],
+            self::ApiAccessChanged => ['from', 'to'],
             default => [],
         };
     }
@@ -145,7 +150,12 @@ enum AuditEvent: string
             self::TwoFactorEnabled, self::TwoFactorDisabled, self::RecoveryCodesRegenerated, self::RecoveryCodeUsed,
             self::PasskeyAdded, self::PasskeyRenamed, self::PasskeyRemoved, self::SecondFactorFailed,
             self::ReauthConfirmed, self::SecondFactorReset, self::SecurityPolicyChanged,
-            self::ApiTokenCreated, self::ApiTokenRevoked, self::ApiTokensRevokedAll => 'security',
+            self::ApiTokenCreated, self::ApiTokenRevoked, self::ApiTokensRevokedAll, self::ApiAccessChanged => 'security',
+            self::ApiCall => match ($module) {
+                'health' => 'health',
+                'finance' => 'finance',
+                default => 'security',
+            },
         };
     }
 
