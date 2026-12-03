@@ -9,6 +9,7 @@ use App\Api\Tokens\Lifetime;
 use App\Models\ApiGrant;
 use App\Models\ModulePermission;
 use App\Models\User;
+use App\Support\SettingsSections;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -143,4 +144,17 @@ it('schedules passport:purge daily', function () {
 
     expect($events['passport-purge']->expression)->toBe('0 0 * * *')
         ->and($events['passport-purge']->command)->toContain('passport:purge --hours=168');
+});
+
+it('lists API access in Settings for the administrator only', function () {
+    $keys = fn (User $u) => array_column(SettingsSections::for($u), 'key');
+
+    expect($keys(aapAdmin()))->toContain('api_access');
+    foreach (['parent', 'child', 'noGrants'] as $role) {
+        $user = Roles::make()[$role] ?? null;
+        if ($user) {
+            expect($keys($user))->not->toContain('api_access');
+        }
+    }
+    expect($keys(User::factory()->create()))->not->toContain('api_access');
 });

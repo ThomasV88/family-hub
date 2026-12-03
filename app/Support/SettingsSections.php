@@ -31,6 +31,9 @@ class SettingsSections
         if ($user->is_admin && Route::has('settings.ai_agents')) {
             $sections[] = ['key' => 'ai_agents', 'href' => route('settings.ai_agents', absolute: false), 'labelKey' => 'settings.section.ai_agents', 'icon' => 'bot'];
         }
+        if ($user->is_admin && Route::has('settings.api_access')) {
+            $sections[] = ['key' => 'api_access', 'href' => route('settings.api_access', absolute: false), 'labelKey' => 'settings.section.api_access', 'icon' => 'key-round'];
+        }
         if ($user->is_admin && Route::has('settings.help')) {
             $sections[] = ['key' => 'help', 'href' => route('settings.help', absolute: false), 'labelKey' => 'settings.section.help', 'icon' => 'circle-help'];
         }

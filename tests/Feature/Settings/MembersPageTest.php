@@ -27,7 +27,7 @@ it('lists members sorted by name with access levels and the presets from the ser
         ->where('presets.parent', ['todo' => 'edit', 'wishlist' => 'edit', 'finance' => 'edit', 'health' => 'none', 'shopping' => 'edit', 'recipes' => 'edit'])
         ->has('presets', 4)
         ->where('openMember', null)
-        ->has('sections', 9));
+        ->has('sections', 10));
 });
 
 it('opens a member panel from the query and ignores unknown ids', function () {
