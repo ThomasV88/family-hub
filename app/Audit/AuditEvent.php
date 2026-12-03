@@ -61,6 +61,9 @@ enum AuditEvent: string
     case ShoppingShareCreated = 'shopping_share_created';
     case ShoppingShareRevoked = 'shopping_share_revoked';
     case ShoppingShareFinished = 'shopping_share_finished';
+    case ApiTokenCreated = 'api_token_created';
+    case ApiTokenRevoked = 'api_token_revoked';
+    case ApiTokensRevokedAll = 'api_tokens_revoked_all';
 
     /** UI filter groups, in display order. */
     public const GROUPS = ['login', 'login_failed', 'invite', 'permission', 'session_revoked', 'health', 'finance', 'account', 'security'];
@@ -112,6 +115,10 @@ enum AuditEvent: string
             self::ShoppingListMailed => ['recipient_count'],
             // Ids only: never the token and never the name entered for the link.
             self::ShoppingShareCreated, self::ShoppingShareRevoked, self::ShoppingShareFinished => ['list', 'link'],
+            // Ids and counts only: never the token and never the name entered for it.
+            self::ApiTokenCreated => ['grant', 'holder', 'lifetime', 'scopes', 'sensitive'],
+            self::ApiTokenRevoked => ['grant', 'holder'],
+            self::ApiTokensRevokedAll => ['count'],
             default => [],
         };
     }
@@ -137,7 +144,8 @@ enum AuditEvent: string
             self::ShoppingShareCreated, self::ShoppingShareRevoked, self::ShoppingShareFinished => 'account',
             self::TwoFactorEnabled, self::TwoFactorDisabled, self::RecoveryCodesRegenerated, self::RecoveryCodeUsed,
             self::PasskeyAdded, self::PasskeyRenamed, self::PasskeyRemoved, self::SecondFactorFailed,
-            self::ReauthConfirmed, self::SecondFactorReset, self::SecurityPolicyChanged => 'security',
+            self::ReauthConfirmed, self::SecondFactorReset, self::SecurityPolicyChanged,
+            self::ApiTokenCreated, self::ApiTokenRevoked, self::ApiTokensRevokedAll => 'security',
         };
     }
 
