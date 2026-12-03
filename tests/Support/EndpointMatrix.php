@@ -5,7 +5,9 @@ namespace Tests\Support;
 /**
  * Hand-written role-by-endpoint expectations. Each file in EndpointMatrix/*.php returns
  * route name => spec: method, uri (with {placeholders}), params (closure over the roles map,
- * optional), data (optional) and expect (role => status). Expectations are literal on purpose:
+ * optional), data (optional) and expect (role => status). API rows (route names `api.*`) add `'auth' => 'bearer'` and
+ * `'scopes' => [...]`: the test mints a real token per role with those scopes and sends it without a session. API rows live
+ * in EndpointMatrix/api-<module>.php. Expectations are literal on purpose:
  * they must never be derived from the middleware declarations.
  */
 class EndpointMatrix

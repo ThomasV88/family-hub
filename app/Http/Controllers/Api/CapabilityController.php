@@ -14,15 +14,15 @@ use Symfony\Component\HttpFoundation\Response;
 /** The one controller behind every generated API route: it hands the call to the fail-closed CapabilityRunner. */
 class CapabilityController extends Controller
 {
-    public function __construct(private readonly CapabilityRunner $runner) {}
-
     public function __invoke(Request $request): Response
     {
         /** @var Capability $capability set by EnsureCapabilityBound */
         $capability = $request->attributes->get(EnsureCapabilityBound::ATTRIBUTE);
         $params = array_intersect_key($request->route()->parameters(), $capability->params);
 
-        $result = $this->runner->run($capability, $request->user(), app(ApiContext::class), $this->input($request), $params);
+        // Resolved per call, not injected: the router keeps one controller instance per route, and the runner's scoped
+        // dependencies (kill switch, gate) must be fresh for every request.
+        $result = app(CapabilityRunner::class)->run($capability, $request->user(), app(ApiContext::class), $this->input($request), $params);
 
         if ($result['file'] !== null) {
             $file = $result['file'];

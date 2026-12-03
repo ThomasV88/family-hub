@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsureRouteDeclaresAccess;
 use App\Models\ModulePermission;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Route;
+use Tests\Support\ApiActor;
 use Tests\Support\EndpointMatrix;
 use Tests\Support\Roles;
 
@@ -41,8 +42,10 @@ it('has no matrix row for a route that does not exist', function () {
 it('declares an access rule on every route', function () {
     $undeclared = [];
     foreach (applicationRoutes() as $route) {
+        // API routes are bound to a capability (fail-closed EnsureCapabilityBound) instead of carrying an access: rule.
+        $isApi = str_starts_with((string) $route->getName(), 'api.');
         $declared = collect($route->gatherMiddleware())
-            ->contains(fn ($m) => is_string($m) && str_starts_with($m, 'access:'));
+            ->contains(fn ($m) => is_string($m) && (str_starts_with($m, 'access:') || ($isApi && $m === 'capability')));
         if (! $declared && ! array_key_exists($route->getName(), EnsureRouteDeclaresAccess::FORTIFY_RULES)) {
             $undeclared[] = $route->getName() ?? 'UNNAMED:'.$route->uri();
         }
@@ -73,12 +76,18 @@ it('enforces the expected status per role', function (string $name) {
             $uri = str_replace('{'.$key.'}', (string) $value, $uri);
         }
 
-        $request = $users[$role] ? $this->actingAs($users[$role]) : $this;
         $data = $spec['data'] ?? [];
         if ($data instanceof Closure) {
             $data = $data($users, $params);
         }
-        $response = $request->call($spec['method'], $uri, $data);
+        if (($spec['auth'] ?? null) === 'bearer') {
+            // API rows: a real token per role with the row's scopes, no session; the guest sends no Authorization header.
+            $headers = $users[$role] ? ApiActor::headers($users[$role], $spec['scopes'] ?? []) : ['Accept' => 'application/json'];
+            $response = $this->json($spec['method'], $uri, $data, $headers);
+        } else {
+            $request = $users[$role] ? $this->actingAs($users[$role]) : $this;
+            $response = $request->call($spec['method'], $uri, $data);
+        }
 
         expect($response->getStatusCode())->toBe($spec['expect'][$role], "$name as $role");
     }

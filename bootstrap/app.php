@@ -28,11 +28,13 @@ use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use League\OAuth2\Server\Exception\OAuthServerException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
@@ -80,8 +82,8 @@ return Application::configure(basePath: dirname(__DIR__))
             ThrottleFailedApiAuth::class,
             RejectNonBearer::class,
             'auth:api',
-            EnsureApiTokenActive::class,
             SetApiLocale::class,
+            EnsureApiTokenActive::class,
             EnsureCapabilityBound::class,
         ]);
         // Deliberately without StartSession, ShareErrorsFromSession, AddQueuedCookiesToResponse, CSRF, AuthenticateSession,
@@ -112,13 +114,18 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
+        // Passport's guard report()s every rejected bearer token. That is anonymous input: it would flood the log, and the
+        // refusal is already a 401 that the failed-auth limiter counts.
+        $exceptions->dontReport(OAuthServerException::class);
+
         // A QueryException carries the SQL with its bound values; for medical_* tables that is medical content.
         $exceptions->reportable(fn (QueryException $e) => ScrubbedQueryReport::handle($e) ? false : null);
 
         // Every failure on /api is a stable JSON envelope (code + localized message). Never the exception message, a trace
         // or the request: an uncaught exception (including a failed audit write) is `server_error` 500.
         $exceptions->render(function (Throwable $e, Request $request) {
-            if (! $request->is('api/*')) {
+            // A ready response (the named limiters answer through HttpResponseException) is already an envelope.
+            if (! $request->is('api/*') || $e instanceof HttpResponseException) {
                 return null;
             }
 
