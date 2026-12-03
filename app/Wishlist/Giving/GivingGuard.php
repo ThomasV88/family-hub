@@ -67,20 +67,28 @@ final class GivingGuard
         abort_if(($member && $group->mode === GroupMode::Gifts) || (! $member && $group->mode === GroupMode::Shared), 403);
     }
 
-    /** HTTP entry: 403 for recipient-side callers before any reservation table is touched. */
-    public function authorize(User $viewer, Wish $wish): ViewerContext
+    /** Non-throwing form of authorize(): may this user act as a giver on the wish? */
+    public function canGive(User $viewer, Wish $wish): bool
     {
         $context = ViewerContext::for($viewer);
         if ($wish->group_id !== null) {
-            abort_if($context->isRecipientSideOfWish($wish), 403);
+            if ($context->isRecipientSideOfWish($wish)) {
+                return false;
+            }
             $group = WishlistGroup::query()->find($wish->group_id);
-            abort_if($group === null || ! $this->groups->canView($viewer, $group), 403);
 
-            return $context;
+            return $group !== null && $this->groups->canView($viewer, $group);
         }
-        abort_if($context->isRecipientSideOf($wish->owner_id), 403);
-        abort_unless(in_array($wish->owner_id, $this->members->ids($viewer), true), 403);
 
-        return $context;
+        return ! $context->isRecipientSideOf($wish->owner_id)
+            && in_array($wish->owner_id, $this->members->ids($viewer), true);
+    }
+
+    /** HTTP entry: 403 for recipient-side callers before any reservation table is touched. */
+    public function authorize(User $viewer, Wish $wish): ViewerContext
+    {
+        abort_unless($this->canGive($viewer, $wish), 403);
+
+        return ViewerContext::for($viewer);
     }
 }

@@ -38,4 +38,9 @@ final class WishlistMembers
     {
         return array_map(fn (array $m) => $m['id'], $this->forViewer($viewer));
     }
+
+    public function findMember(int $id): ?User
+    {
+        return User::query()->find($id);
+    }
 }
