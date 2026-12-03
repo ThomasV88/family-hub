@@ -11,7 +11,7 @@
       "id": "where",
       "title": "Gdzie są ustawienia administratora",
       "blocks": [
-        { "type": "p", "text": "Otwórz menu konta i wybierz **Ustawienia**. Jako administrator widzisz te sekcje: **Członkowie i dostęp**, **Dziennik zdarzeń**, **Konta finansowe**, **Wywołania AI**, **Agenci AI**, **Powiadomienia**, **Bezpieczeństwo** oraz **Wygląd i język**." },
+        { "type": "p", "text": "Otwórz menu konta i wybierz **Ustawienia**. Jako administrator widzisz te sekcje: **Członkowie i dostęp**, **Dziennik zdarzeń**, **Konta finansowe**, **Wywołania AI**, **Agenci AI**, **Dostęp do API**, **Powiadomienia**, **Bezpieczeństwo** oraz **Wygląd i język**." },
         { "type": "warning", "text": "Bycie administratorem nie daje dostępu do Zdrowia ani Finansów. Trzeba go nadać celowo, jak każdemu innemu członkowi." }
       ]
     },
@@ -138,7 +138,7 @@
       "id": "audit-log",
       "title": "Dziennik zdarzeń",
       "blocks": [
-        { "type": "p", "text": "[Ustawienia > Dziennik zdarzeń](/settings/audit) zapisuje, kto co zrobił i kiedy: logowania, zaproszenia, zmiany uprawnień, zmiany bezpieczeństwa i dostęp do danych w Zdrowiu i Finansach. Nigdy nie zapisuje treści żadnego wpisu. Wpisy są przechowywane 2 lata." },
+        { "type": "p", "text": "[Ustawienia > Dziennik zdarzeń](/settings/audit) zapisuje, kto co zrobił i kiedy: logowania, zaproszenia, zmiany uprawnień, zmiany bezpieczeństwa i dostęp do danych w Zdrowiu i Finansach. Nigdy nie zapisuje treści żadnego wpisu. Wpisy są przechowywane 2 lata. Zapisywane są też wywołania z tokenem API, z tokenem i czynnością (patrz [Dostęp do API](api-access#audit))." },
         { "type": "p", "text": "Użyj filtrów **Członek**, **Typ zdarzenia** i dat, a potem naciśnij **Zastosuj filtry**. Przydaje się przy pytaniach takich jak kto zmienił uprawnienie albo kto otworzył dokumentację." }
       ]
     },

@@ -11,7 +11,7 @@
       "id": "where",
       "title": "Kde sú nastavenia správcu",
       "blocks": [
-        { "type": "p", "text": "Otvorte ponuku účtu a vyberte **Nastavenia**. Ako správca vidíte tieto časti: **Členovia a prístup**, **Záznam aktivity**, **Finančné účty**, **Volania AI**, **Agenti AI**, **Oznámenia**, **Zabezpečenie** a **Vzhľad a jazyk**." },
+        { "type": "p", "text": "Otvorte ponuku účtu a vyberte **Nastavenia**. Ako správca vidíte tieto časti: **Členovia a prístup**, **Záznam aktivity**, **Finančné účty**, **Volania AI**, **Agenti AI**, **API prístup**, **Oznámenia**, **Zabezpečenie** a **Vzhľad a jazyk**." },
         { "type": "warning", "text": "To, že ste správca, vám nedáva prístup k Zdraviu ani Financiám. Tie treba udeliť zámerne, ako každému inému členovi." }
       ]
     },
@@ -138,7 +138,7 @@
       "id": "audit-log",
       "title": "Záznam aktivity",
       "blocks": [
-        { "type": "p", "text": "[Nastavenia > Záznam aktivity](/settings/audit) zapisuje, kto čo urobil a kedy: prihlásenia, pozvánky, zmeny oprávnení, zmeny zabezpečenia a prístup k údajom v Zdraví a Financiách. Nikdy nezapisuje obsah žiadneho záznamu. Záznamy sa uchovávajú 2 roky." },
+        { "type": "p", "text": "[Nastavenia > Záznam aktivity](/settings/audit) zapisuje, kto čo urobil a kedy: prihlásenia, pozvánky, zmeny oprávnení, zmeny zabezpečenia a prístup k údajom v Zdraví a Financiách. Nikdy nezapisuje obsah žiadneho záznamu. Záznamy sa uchovávajú 2 roky. Zapisujú sa aj volania cez API token, s tokenom a akciou (pozrite [API prístup](api-access#audit))." },
         { "type": "p", "text": "Použite filtre **Člen**, **Typ udalosti** a dátumy a stlačte **Použiť filtre**. Hodí sa na otázky ako kto zmenil oprávnenie alebo kto otvoril záznam." }
       ]
     },

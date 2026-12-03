@@ -1,0 +1,102 @@
+{
+  "id": "api-access",
+  "category": "admin",
+  "order": 81,
+  "title": "API access",
+  "summary": "Personal tokens that let a script or another program use the family hub for you: how to create, limit and revoke them.",
+  "adminOnly": true,
+  "covers": ["settings:api_access"],
+  "sections": [
+    {
+      "id": "what",
+      "title": "What a token is",
+      "blocks": [
+        { "type": "p", "text": "A personal token is a long secret text that lets a script or another program use the family hub **as you**, without your password. It is useful for example for a home automation script that adds shopping items." },
+        { "type": "list", "items": [
+          "Only the administrator creates and manages tokens, in [Settings > API access](/settings/api-access).",
+          "A token can never do more than you can do yourself. The administrator role alone gives no access to any module, so a token can only use the modules where **you personally** have access. Next to each module the page shows **Your access**, and tells you when a module has no access or is view only.",
+          "The same rules as in the app apply to a token: for example, a wish reservation stays hidden from the owner of the list."
+        ] }
+      ]
+    },
+    {
+      "id": "create",
+      "title": "Creating a token",
+      "blocks": [
+        { "type": "steps", "title": "Where to click", "items": [
+          "Open [Settings > API access](/settings/api-access).",
+          "Under **Create a token**, type a **Token name**, for example \"Home script\".",
+          "Choose **What the token may do** and the **Lifetime** (see the next sections).",
+          "Press **Create token**. If the app asks you to confirm it's you, do so and press the button again.",
+          "Copy the token with **Copy token**, store it safely and press **I have saved it**."
+        ] },
+        { "type": "warning", "text": "The token is shown only once. It cannot be shown again, not even to you. If you lose it, revoke it and create a new one." },
+        { "type": "p", "text": "Creating a token needs a recent confirmation of your identity. You also receive an e-mail saying that a token was created, so a token made without your knowledge does not go unnoticed." }
+      ]
+    },
+    {
+      "id": "scopes",
+      "title": "What the token may do",
+      "blocks": [
+        { "type": "p", "text": "For each module (Tasks, Shopping, Recipes, Wishlist) tick **Read** to let the token see data and **Write** to let it create and change data. Wishlist and Recipes also offer **Documents** where files are involved." },
+        { "type": "list", "items": [
+          "**Sensitive data**: Finances and Health are private, so their boxes are **unticked by default**. Tick them only when the token really needs them. Health has separate **Read**, **Write** and **Documents** boxes.",
+          "**Allow deleting**: lets the token delete data in the modules it can write to. It needs a Write box, and it is off by default.",
+          "A box you may not use (because you have no access to that module, or only view it) is explained next to it. A token cannot gain access you do not have."
+        ] },
+        { "type": "tip", "text": "Give a token only what its program needs. A shopping script needs Shopping, not Health." }
+      ]
+    },
+    {
+      "id": "lifetime",
+      "title": "How long a token lasts",
+      "blocks": [
+        { "type": "p", "text": "Choose the **Lifetime**: **30 days**, **90 days**, **1 year** or **Unlimited**. When it expires, the token stops working and the program needs a new one." },
+        { "type": "warning", "text": "An unlimited token that can reach Health or Finances never expires and shows a warning. Prefer a shorter lifetime for anything sensitive." }
+      ]
+    },
+    {
+      "id": "list-revoke",
+      "title": "The list and revoking",
+      "blocks": [
+        { "type": "p", "text": "Under **Tokens** you see the tokens of all members, with the **Holder**, **Access**, **Lifetime**, **Created**, **Last used** and **Expires**. Revoked tokens stay in the list for about 30 days." },
+        { "type": "list", "items": [
+          "**Revoke** stops one token at once. Programs using it stop working.",
+          "**Disconnect all** (under **Disconnect all**) revokes every token at once. Use it if you suspect a token leaked. Press **Revoke all tokens** to confirm."
+        ] }
+      ]
+    },
+    {
+      "id": "kill-switch",
+      "title": "The API switch",
+      "blocks": [
+        { "type": "p", "text": "Under **API access** you can switch the whole API for all tokens. The change takes effect on the next call." },
+        { "type": "list", "items": [
+          "**On**: tokens work as they were created.",
+          "**Health and finance off**: tokens keep working, but not for Health and Finances.",
+          "**Off**: no token works until you switch it on again."
+        ] },
+        { "type": "p", "text": "Press **Save** and confirm. Changing the switch needs a recent confirmation of your identity." }
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "What is recorded",
+      "blocks": [
+        { "type": "p", "text": "Every API call appears in the [Audit log](/settings/audit) with the token and the action, like a call made in the app. Creating, revoking and switching are recorded too. The audit log never records the content of any record." }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Keeping tokens safe",
+      "blocks": [
+        { "type": "list", "items": [
+          "Treat a token like a password. Do not send it in a message, and do not put it in a public place.",
+          "Use a short lifetime and only the access that is needed.",
+          "If a device or program is lost or leaked, **Revoke** its token straight away, or use **Disconnect all**.",
+          "Check **Last used** from time to time and revoke tokens nobody uses."
+        ] }
+      ]
+    }
+  ]
+}

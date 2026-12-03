@@ -49,6 +49,13 @@
       "blocks": [
         { "type": "p", "text": "Every signed-in member who can open any part of the app can see every member's profile photo, next to the name. The administrator sees it too. A signed-in account with no access at all does not. Photos are stored privately and are never on a public address: they can only be opened by a signed-in member. You decide what to show: remove your photo in [Profile settings](/profile) and your initial is shown instead." }
       ]
+    },
+    {
+      "id": "api-tokens",
+      "title": "A token sees exactly what its holder may see",
+      "blocks": [
+        { "type": "p", "text": "An API token (see [API access](api-access#what)) acts as the administrator who created it and sees exactly what that person may see in the app, never more. Health and Finances are included only if their boxes were ticked when the token was created and the administrator personally has access to them. Rules such as a wish reservation staying hidden from the list owner apply to a token too." }
+      ]
     }
   ]
 }

@@ -1,0 +1,102 @@
+{
+  "id": "api-access",
+  "category": "admin",
+  "order": 81,
+  "title": "Dostęp do API",
+  "summary": "Osobiste tokeny, dzięki którym skrypt lub inny program może korzystać z family hub w Twoim imieniu: jak je tworzyć, ograniczać i unieważniać.",
+  "adminOnly": true,
+  "covers": ["settings:api_access"],
+  "sections": [
+    {
+      "id": "what",
+      "title": "Czym jest token",
+      "blocks": [
+        { "type": "p", "text": "Osobisty token to długi tajny tekst, dzięki któremu skrypt lub inny program może korzystać z family hub **jako Ty**, bez Twojego hasła. Przydaje się na przykład skryptowi automatyki domowej, który dodaje pozycje do zakupów." },
+        { "type": "list", "items": [
+          "Tokeny tworzy i zarządza nimi tylko administrator, w [Ustawienia > Dostęp do API](/settings/api-access).",
+          "Token nigdy nie może więcej, niż możesz Ty sam. Sama rola administratora nie daje dostępu do żadnego modułu, więc token może używać tylko modułów, do których **osobiście** masz dostęp. Strona pokazuje przy każdym module **Twój dostęp** i informuje, gdy moduł nie ma dostępu albo jest tylko do odczytu.",
+          "Dla tokenu obowiązują te same zasady co w aplikacji: na przykład rezerwacja życzenia pozostaje ukryta przed właścicielem listy."
+        ] }
+      ]
+    },
+    {
+      "id": "create",
+      "title": "Tworzenie tokenu",
+      "blocks": [
+        { "type": "steps", "title": "Gdzie kliknąć", "items": [
+          "Otwórz [Ustawienia > Dostęp do API](/settings/api-access).",
+          "W sekcji **Utwórz token** wpisz **Nazwa tokenu**, na przykład \"Skrypt domowy\".",
+          "Wybierz **Co token może robić** i **Ważność** (patrz kolejne części).",
+          "Naciśnij **Utwórz token**. Jeśli aplikacja poprosi o potwierdzenie, że to Ty, potwierdź i naciśnij przycisk ponownie.",
+          "Skopiuj token przez **Kopiuj token**, zapisz go w bezpiecznym miejscu i naciśnij **Zapisałem go**."
+        ] },
+        { "type": "warning", "text": "Token jest pokazywany tylko raz. Nie da się go pokazać ponownie, nawet Tobie. Jeśli go zgubisz, unieważnij go i utwórz nowy." },
+        { "type": "p", "text": "Utworzenie tokenu wymaga niedawnego potwierdzenia tożsamości. Dostajesz też e-mail o utworzeniu tokenu, więc token utworzony bez Twojej wiedzy nie umknie uwadze." }
+      ]
+    },
+    {
+      "id": "scopes",
+      "title": "Co token może robić",
+      "blocks": [
+        { "type": "p", "text": "Przy każdym module (Zadania, Zakupy, Przepisy, Lista życzeń) zaznacz **Odczyt**, aby token widział dane, i **Zapis**, aby mógł je tworzyć i zmieniać. Lista życzeń i Przepisy mają też **Dokumenty**, gdy chodzi o pliki." },
+        { "type": "list", "items": [
+          "**Dane wrażliwe**: Finanse i Zdrowie są prywatne, więc ich pola są **domyślnie niezaznaczone**. Zaznacz je tylko wtedy, gdy token naprawdę tego potrzebuje. Zdrowie ma osobne pola **Odczyt**, **Zapis** i **Dokumenty**.",
+          "**Zezwól na usuwanie**: pozwala tokenowi usuwać dane w modułach, do których może zapisywać. Wymaga pola Zapis i jest domyślnie wyłączone.",
+          "Pole, którego nie możesz użyć (nie masz dostępu do modułu albo tylko go przeglądasz), jest wyjaśnione obok. Token nie może zyskać dostępu, którego nie masz."
+        ] },
+        { "type": "tip", "text": "Daj tokenowi tylko to, czego potrzebuje jego program. Skrypt zakupowy potrzebuje Zakupów, nie Zdrowia." }
+      ]
+    },
+    {
+      "id": "lifetime",
+      "title": "Jak długo token jest ważny",
+      "blocks": [
+        { "type": "p", "text": "Wybierz **Ważność**: **30 dni**, **90 dni**, **1 rok** albo **Bez ograniczenia**. Gdy ważność minie, token przestaje działać i program potrzebuje nowego." },
+        { "type": "warning", "text": "Token bez ograniczenia, który ma dostęp do Zdrowia lub Finansów, nigdy nie wygasa i pokazuje ostrzeżenie. Przy danych wrażliwych wybierz raczej krótszą ważność." }
+      ]
+    },
+    {
+      "id": "list-revoke",
+      "title": "Lista i unieważnianie",
+      "blocks": [
+        { "type": "p", "text": "W sekcji **Tokeny** widzisz tokeny wszystkich członków: **Właściciel**, **Dostęp**, **Ważność**, **Utworzony**, **Ostatnio użyty** i **Wygasa**. Unieważnione tokeny zostają na liście około 30 dni." },
+        { "type": "list", "items": [
+          "**Unieważnij** natychmiast zatrzymuje jeden token. Programy, które go używają, przestają działać.",
+          "**Odłącz wszystko** (w sekcji **Odłącz wszystko**) unieważnia wszystkie tokeny naraz. Użyj tego, jeśli podejrzewasz wyciek tokenu. Potwierdź przyciskiem **Unieważnij wszystkie tokeny**."
+        ] }
+      ]
+    },
+    {
+      "id": "kill-switch",
+      "title": "Przełącznik API",
+      "blocks": [
+        { "type": "p", "text": "W sekcji **Dostęp do API** możesz przełączyć całe API dla wszystkich tokenów. Zmiana działa od następnego wywołania." },
+        { "type": "list", "items": [
+          "**Włączone**: tokeny działają tak, jak zostały utworzone.",
+          "**Zdrowie i finanse wyłączone**: tokeny nadal działają, ale nie dla Zdrowia i Finansów.",
+          "**Wyłączone**: żaden token nie działa, dopóki go znowu nie włączysz."
+        ] },
+        { "type": "p", "text": "Naciśnij **Zapisz** i potwierdź. Zmiana przełącznika wymaga niedawnego potwierdzenia tożsamości." }
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "Co jest zapisywane",
+      "blocks": [
+        { "type": "p", "text": "Każde wywołanie API pojawia się w [Dzienniku zdarzeń](/settings/audit) z tokenem i czynnością, tak samo jak czynność wykonana w aplikacji. Zapisywane jest też tworzenie, unieważnianie i przełączanie. Dziennik zdarzeń nigdy nie zapisuje treści żadnego rekordu." }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Bezpieczne korzystanie z tokenów",
+      "blocks": [
+        { "type": "list", "items": [
+          "Traktuj token jak hasło. Nie wysyłaj go w wiadomości i nie umieszczaj w publicznym miejscu.",
+          "Używaj krótkiej ważności i tylko potrzebnego dostępu.",
+          "Jeśli urządzenie lub program zginie albo token wycieknie, od razu go **Unieważnij** albo użyj **Odłącz wszystko**.",
+          "Od czasu do czasu sprawdź **Ostatnio użyty** i unieważnij tokeny, których nikt nie używa."
+        ] }
+      ]
+    }
+  ]
+}

@@ -49,6 +49,13 @@
       "blocks": [
         { "type": "p", "text": "Zdjęcie profilowe każdego członka widzi przy imieniu każdy zalogowany członek, który może otworzyć dowolną część aplikacji. Widzi je też administrator. Zalogowane konto bez żadnego dostępu go nie widzi. Zdjęcia są przechowywane prywatnie i nigdy pod publicznym adresem: otworzyć je może tylko zalogowany członek. Ty decydujesz: usuń zdjęcie w [Ustawieniach profilu](/profile), a zamiast niego pojawi się inicjał." }
       ]
+    },
+    {
+      "id": "api-tokens",
+      "title": "Token widzi dokładnie to, co może jego właściciel",
+      "blocks": [
+        { "type": "p", "text": "Token API (patrz [Dostęp do API](api-access#what)) działa jako administrator, który go utworzył, i widzi dokładnie to, co ta osoba może widzieć w aplikacji, nigdy więcej. Zdrowie i Finanse są uwzględnione tylko wtedy, gdy ich pola były zaznaczone przy tworzeniu tokenu, a administrator ma do nich osobiście dostęp. Zasady, na przykład ukrycie rezerwacji życzenia przed właścicielem listy, obowiązują także token." }
+      ]
     }
   ]
 }
