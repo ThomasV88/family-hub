@@ -127,10 +127,10 @@ API and MCP server for AI agents (GitHub #30). Owner decisions are recorded in `
 
 ### Tokens and administration
 
-- [ ] **TOK-01**: A parent or admin can create a personal token with a name, scopes, a lifetime (30 days, 90 days, 1 year or unlimited) and an optional separate permission to delete
+- [ ] **TOK-01**: The family admin can create a personal token with a name, scopes, a lifetime (30 days, 90 days, 1 year or unlimited) and an optional separate permission to delete
 - [ ] **TOK-02**: The UI warns when a token with health or finance scope has an unlimited lifetime
 - [ ] **TOK-03**: The token list shows scopes, created and last-used times, and revoking a token takes effect immediately
-- [ ] **TOK-04**: Child accounts cannot create tokens or connect AI clients
+- [ ] **TOK-04**: Only the family admin can create, list and revoke tokens; creating one needs recent re-authentication and triggers an e-mail notice; child and parent accounts cannot
 - [ ] **TOK-05**: An admin can switch off all API access or only sensitive (health, finance) API access, and disconnect all AI assistants with one action
 - [ ] **TOK-06**: Health and finance scopes are off by default and granted explicitly; health has separate `health:read`, `health:write` and `health:documents`
 
