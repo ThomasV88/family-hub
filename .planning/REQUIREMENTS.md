@@ -114,6 +114,61 @@ Milestone v1.1 (started 2026-11-18). Source: GitHub issues #13 and #14, owner sc
 - [ ] **WLG-05**: In "shared purchases" mode every member sees reservations and the bought state with names
 - [ ] **WLG-06**: Access is enforced server-side (non-members have no access) and existing personal lists and children lists are unchanged; manual and help in SK, PL and EN
 
+## v1.2 Requirements
+
+API and MCP server for AI agents (GitHub #30). Owner decisions are recorded in `.planning/research/SUMMARY.md`.
+
+### Capability layer
+
+- [ ] **CAP-01**: Every app capability is defined once (name, scope, input schema, handler) and both the REST route and the MCP tool are generated from that definition
+- [ ] **CAP-02**: Capability handlers call only existing services and Query classes (never raw model queries or Inertia controllers), so the API cannot see more than the UI
+- [ ] **CAP-03**: The effective right of a call is the token scope AND the user's live per-module level AND record-level visibility; lowering a user's permissions narrows all of their tokens at once
+- [ ] **CAP-04**: An `ApiParity` test fails when a web route has neither a capability nor an explicit exclusion with a reason (the standing rule "every app change also surfaces in API and MCP")
+
+### Tokens and administration
+
+- [ ] **TOK-01**: A parent or admin can create a personal token with a name, scopes, a lifetime (30 days, 90 days, 1 year or unlimited) and an optional separate permission to delete
+- [ ] **TOK-02**: The UI warns when a token with health or finance scope has an unlimited lifetime
+- [ ] **TOK-03**: The token list shows scopes, created and last-used times, and revoking a token takes effect immediately
+- [ ] **TOK-04**: Child accounts cannot create tokens or connect AI clients
+- [ ] **TOK-05**: An admin can switch off all API access or only sensitive (health, finance) API access, and disconnect all AI assistants with one action
+- [ ] **TOK-06**: Health and finance scopes are off by default and granted explicitly; health has separate `health:read`, `health:write` and `health:documents`
+
+### REST API
+
+- [ ] **API-01**: `/api` accepts only Bearer tokens (the session cookie is rejected), runs without session or CSRF, returns JSON errors and `no-store`
+- [ ] **API-02**: Calls are rate-limited per token (not per IP), with stricter limits for health and finance and for AI extraction runs
+- [ ] **API-03**: Every call is audit-logged (token, client, capability, record ids; never payloads or tokens); the audit row is written before the handler and a failed write rejects the call
+- [ ] **API-04**: Capabilities exist for To-do, Shopping, Recipes, Wishlist (reservations hidden from the recipient exactly as in the UI), Finance (masked accounts, no IBANs) and Health (read, write, documents)
+- [ ] **API-05**: Share-link creation and member, permission, settings and token administration are never exposed; deletion is available only to tokens granted it; starting AI extraction is allowed within its limit
+- [ ] **API-06**: A generated OpenAPI description and API documentation are published with the app
+
+### OAuth
+
+- [ ] **OAUTH-01**: OAuth 2.1 Authorization Code with PKCE (S256), short-lived access tokens, rotating refresh tokens with reuse detection and a short grace window
+- [ ] **OAUTH-02**: Discovery metadata (protected resource and authorization server) is published, and an unauthenticated call gets a 401 with `WWW-Authenticate`
+- [ ] **OAUTH-03**: The consent screen after sign-in (password, Google, TOTP) offers per-module read/write toggles with health and finance unticked, shows the redirect host, requires recent re-authentication for sensitive scopes and sends an e-mail on every grant
+- [ ] **OAUTH-04**: Redirect URIs are matched exactly and allowed only for ChatGPT, Claude and loopback; an unknown client gets an error page on our own domain
+- [ ] **OAUTH-05**: Connected apps are listed in settings and can be revoked immediately
+
+### MCP server
+
+- [ ] **MCP-01**: `/mcp` serves Streamable HTTP (stateless JSON over POST) with `initialize`, `notifications/initialized`, `tools/list` and `tools/call`
+- [ ] **MCP-02**: Every tool has a name, description, input and output JSON Schema, `readOnlyHint` and `destructiveHint` annotations and server-side validation; results carry structured and text content, with pagination and size caps
+- [ ] **MCP-03**: `tools/list` returns only the tools allowed by the token's scopes; tool descriptions are static (snapshot test)
+- [ ] **MCP-04**: Tool errors are actionable; destructive and financial writes use an idempotency key or two-step confirmation
+
+### Operations
+
+- [ ] **OPS-01**: The feature ships inside the existing app (no new container); Cloudflare WAF is set to skip `/mcp`, `/oauth/*` and `/.well-known/*`; the service worker never touches those paths; Passport keys live in a secret mount
+
+### Acceptance and documentation
+
+- [ ] **ACC-01**: On a real iPhone with ChatGPT: connect, sign in, consent, read, write, revoke, and a forced token refresh all work
+- [ ] **ACC-02**: The same acceptance passes with Claude
+- [ ] **ACC-03**: A planted prompt-injection test and a log scan for tokens and payloads pass
+- [ ] **ACC-04**: Manual and contextual help in SK, PL and EN cover token management and connecting a client; a data-protection note is ready for the owner's review
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
