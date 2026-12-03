@@ -67,7 +67,14 @@ services:
   app:
     <<: *app
     mem_limit: ${MEM_APP:-256m}
-    volumes: *medical
+    # Passport signing keys (Phase 17): a read-only secret directory per stack, owner-provided, never in git, app only.
+    environment:
+      TZ: Europe/Bratislava
+      PASSPORT_KEYS_PATH: /var/www/html/secrets/passport
+    volumes:
+      - uploads:/var/www/html/storage/app/private/wish-images
+      - medical:/var/www/html/storage/app/medical
+      - ./secrets/passport:/var/www/html/secrets/passport:ro
     healthcheck:
       # php-fpm has no TCP client tools in the alpine image: a successful connect to the pool port is the check
       test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
