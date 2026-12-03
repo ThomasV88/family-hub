@@ -42,4 +42,16 @@ final class MemberDatesService
             }
         });
     }
+
+    /** @return array{birth_date: ?string, nameday: ?array{calendar: string, name: string, month: int, day: int}} what is stored now */
+    public function current(int $member): array
+    {
+        $birth = User::query()->whereKey($member)->first(['id', 'birth_date'])?->birth_date;
+        $row = WishOccasion::query()->where('owner_id', $member)->where('kind', WishOccasion::NAMEDAY)->first();
+
+        return [
+            'birth_date' => $birth?->format('Y-m-d'),
+            'nameday' => $row === null ? null : ['calendar' => $row->calendar, 'name' => $row->name, 'month' => (int) $row->month, 'day' => (int) $row->day],
+        ];
+    }
 }
