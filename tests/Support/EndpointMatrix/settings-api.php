@@ -12,6 +12,11 @@ return [
         'uri' => '/settings/api-access',
         'expect' => ['guest' => 302, 'admin' => 200] + $nonAdmins,
     ],
+    'settings.api_access.openapi' => [
+        'method' => 'GET',
+        'uri' => '/settings/api-access/openapi.json',
+        'expect' => ['guest' => 302, 'admin' => 200] + $nonAdmins,
+    ],
     'settings.api_access.tokens.store' => [
         'method' => 'POST',
         'uri' => '/settings/api-access/tokens',

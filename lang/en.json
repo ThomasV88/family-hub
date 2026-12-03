@@ -638,6 +638,8 @@
         },
         "api": {
             "intro": "Personal API tokens let a script or another program use the family hub for you. A token can only use modules you yourself have access to. It is shown once, so keep it like a password.",
+            "openapi_link": "Download API description (OpenAPI)",
+            "openapi_note": "The machine-readable description of every operation the API offers. It contains no data and no tokens.",
             "create_title": "Create a token",
             "create_intro": "Choose a name, what the token may do and how long it lasts.",
             "name_label": "Token name",

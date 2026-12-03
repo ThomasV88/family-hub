@@ -638,6 +638,8 @@
         },
         "api": {
             "intro": "Osobné API tokeny umožňujú skriptu alebo inému programu používať rodinný hub vo vašom mene. Token môže používať len moduly, ku ktorým máte prístup vy sami. Zobrazí sa raz, preto ho uchovajte ako heslo.",
+            "openapi_link": "Stiahnuť popis API (OpenAPI)",
+            "openapi_note": "Strojovo čitateľný popis všetkých operácií, ktoré API ponúka. Neobsahuje žiadne dáta ani tokeny.",
             "create_title": "Vytvoriť token",
             "create_intro": "Vyberte názov, čo smie token robiť a ako dlho platí.",
             "name_label": "Názov tokenu",

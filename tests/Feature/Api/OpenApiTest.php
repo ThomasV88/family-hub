@@ -4,6 +4,7 @@ use App\Api\ApiScopes;
 use App\Api\CapabilityRegistry;
 use App\Api\OpenApi\Exporter;
 use App\Api\OpenApi\RuleMapper;
+use App\Models\User;
 use Illuminate\Validation\Rule;
 
 function oaDoc(): array
@@ -103,4 +104,24 @@ it('maps rules to schema and throws on a rule it does not know', function () {
         ->and($schema['properties']['n']['required'])->toBe(['day']);
 
     expect(fn () => $m->object(['x' => ['string', 'ends_with:x']]))->toThrow(LogicException::class, 'ends_with:x');
+});
+
+it('lets the administrator download the committed description as a no-store attachment', function () {
+    $admin = User::factory()->admin()->create();
+    $response = $this->actingAs($admin)->get('/settings/api-access/openapi.json')->assertOk();
+
+    expect($response->headers->get('Content-Disposition'))->toContain('attachment')
+        ->and($response->headers->get('Cache-Control'))->toContain('no-store')
+        ->and(file_get_contents($response->getFile()->getPathname()))->toBe(file_get_contents(base_path('docs/api/openapi.json')));
+});
+
+it('refuses everyone but the administrator the description download', function () {
+    $this->get('/settings/api-access/openapi.json')->assertRedirect();
+    $this->actingAs(User::factory()->create())->get('/settings/api-access/openapi.json')->assertForbidden();
+});
+
+it('is not an API route and is excluded from parity with a reason', function () {
+    $core = require app_path('Api/Parity/core.php');
+    expect($core['excluded']['settings.api_access.openapi'])->toContain('web-only');
+    expect(collect(app(CapabilityRegistry::class)->all())->pluck('uri')->contains('settings/api-access/openapi.json'))->toBeFalse();
 });

@@ -638,6 +638,8 @@
         },
         "api": {
             "intro": "Osobiste tokeny API pozwalają skryptowi lub innemu programowi korzystać z family hub w Twoim imieniu. Token może używać tylko modułów, do których Ty sam masz dostęp. Pokazuje się raz, więc przechowuj go jak hasło.",
+            "openapi_link": "Pobierz opis API (OpenAPI)",
+            "openapi_note": "Opis wszystkich operacji API w formacie czytelnym dla maszyn. Nie zawiera danych ani tokenów.",
             "create_title": "Utwórz token",
             "create_intro": "Wybierz nazwę, co token może robić i jak długo ważny.",
             "name_label": "Nazwa tokenu",

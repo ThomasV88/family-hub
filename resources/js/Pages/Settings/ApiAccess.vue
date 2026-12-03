@@ -114,6 +114,13 @@ async function saveMode() {
             </UiCard>
 
             <UiCard>
+                <p class="api__note">{{ t('settings.api.openapi_note') }}</p>
+                <div class="api__actions">
+                    <a class="api__download" href="/settings/api-access/openapi.json" download data-openapi-link>{{ t('settings.api.openapi_link') }}</a>
+                </div>
+            </UiCard>
+
+            <UiCard>
                 <fieldset class="api__mode">
                     <legend class="api__legend">{{ t('settings.api.mode_title') }} <HelpTip topic="api.kill_switch" /></legend>
                     <p class="api__note">{{ t('settings.api.mode_intro') }}</p>
@@ -168,6 +175,7 @@ async function saveMode() {
 <style scoped>
 .api { max-width: 720px; display: flex; flex-direction: column; gap: var(--space-4); }
 .api__intro, .api__note { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.api__download { color: var(--color-primary); font-weight: 600; }
 .api__mode { margin: 0; padding: 0; border: 0; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--space-3); }
 .api__legend { margin: 0; padding: 0; font-size: var(--text-lg); font-weight: 600; display: flex; align-items: center; gap: var(--space-2); }
 .api__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }

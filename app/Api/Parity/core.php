@@ -12,6 +12,7 @@ return [
         'settings.api_access.tokens.store' => 'Token administration is web-only and never exposed through the API',
         'settings.api_access.tokens.destroy' => 'Token administration is web-only and never exposed through the API',
         'settings.api_access.tokens.revoke_all' => 'Token administration is web-only and never exposed through the API',
+        'settings.api_access.openapi' => 'Token administration is web-only and never exposed through the API: the OpenAPI description is an admin download of a generated file',
         'settings.api_access.mode' => 'Token administration is web-only and never exposed through the API',
         'home' => 'Web shell helper (home page, session heartbeat, UI locale or style): no data of its own',
         'heartbeat.store' => 'Web shell helper (home page, session heartbeat, UI locale or style): no data of its own',
