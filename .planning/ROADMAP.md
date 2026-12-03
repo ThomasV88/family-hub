@@ -571,17 +571,39 @@ Plans:
 
 ### Phase 17: REST API + tokens (issue #30)
 
-**Goal**: A parent or admin can create a personal token and an AI agent or script can use it to work with every module over a REST API that can never see or do more than the token holder's own permissions allow, and that stays in step with the app automatically.
+**Goal**: The family admin can create a personal token and an AI agent or script can use it to work with every module over a REST API that can never see or do more than the token holder's own permissions allow, and that stays in step with the app automatically.
 **Requirements**: CAP-01, CAP-02, CAP-03, CAP-04, TOK-01, TOK-02, TOK-03, TOK-04, TOK-05, TOK-06, API-01, API-02, API-03, API-04, API-05, API-06
 **Depends on**: Phase 16
 **Success Criteria** (what must be TRUE):
-  1. A parent or admin creates a token in settings with a name, scopes, a lifetime (30 days, 90 days, 1 year, unlimited) and an optional separate delete permission, sees a warning for an unlimited token with health or finance scope, and sees each token's scopes, created and last-used times; health and finance scopes start off, and health has separate read, write and documents scopes
-  2. Revoking a token, lowering the user's module permission, or an admin switching off all API access (or only health and finance API access) takes effect on the very next call; child accounts cannot create tokens
+  1. The family admin (only the admin; parents and children cannot) creates a token in settings, after a recent re-authentication and with an e-mail notice to the admin, with a name, scopes, a lifetime (30 days, 90 days, 1 year, unlimited) and an optional separate delete permission, sees a warning for an unlimited token with health or finance scope, and sees each token's scopes, created and last-used times; health and finance scopes start off, and health has separate read, write and documents scopes
+  2. Revoking a token, lowering the user's module permission, or an admin switching off all API access (or only health and finance API access) takes effect on the very next call; only the family admin can create, list and revoke tokens
   3. With a valid Bearer token the user can read and write To-do, Shopping, Recipes, Wishlist (reservations hidden from the recipient exactly as in the UI), Finance (masked accounts, no IBANs) and Health (read, write, documents), while a session cookie is rejected on `/api` and responses are JSON with `no-store`
   4. Share links and member, permission, settings and token administration are not reachable through the API, deletion works only for tokens granted it, and calls are rate-limited per token with stricter limits for health, finance and AI extraction runs
   5. Every call leaves an audit row without payloads or tokens before the handler runs (a failed write rejects the call), and the `ApiParity` test fails when a web route has neither a capability nor a reasoned exclusion; an OpenAPI description and API documentation are published
-**Plans**: TBD
+**Plans:** 19 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 17-01-PLAN.md — Passport 13 install spike: scopes from Module, keys via secret mount, personal client, per-token TTL proof (owner checkpoint on key storage)
+- [ ] 17-02-PLAN.md — To-do (TaskQuery, TaskActions) and Recipes import lookup extraction (pure refactor)
+- [ ] 17-03-PLAN.md — Wishlist query extraction on both sides of the reservation boundary (pure refactor)
+- [ ] 17-04-PLAN.md — Capability contract, registry, arch bans and ApiParity with the full initial exclusion list (red first)
+- [ ] 17-05-PLAN.md — api_grants, ApiTokenService (admin only, lifetimes, exact scopes), audit events, e-mail notice
+- [ ] 17-06-PLAN.md — CapabilityRunner (scope, live level incl. secondary modules, validation, audit before handler), kill switch service
+- [ ] 17-07-PLAN.md — Sessionless Bearer-only /api/v1 transport, per-token throttles, api_whoami, Bearer matrix rows, log-leak proof
+- [ ] 17-08-PLAN.md — Settings > API access page (create, own levels per scope, list, revoke, disconnect all, kill switch), passport:purge, help tips
+- [ ] 17-09-PLAN.md — todo_list_tasks end to end, pagination, generic role x scope x level ApiMatrix, nginx log check
+- [ ] 17-10-PLAN.md — Settings section entry and manual topic api-access (en/sk/pl), admin and who-sees-what updates
+- [ ] 17-11-PLAN.md — To-do capabilities
+- [ ] 17-12-PLAN.md — Shopping capabilities
+- [ ] 17-13-PLAN.md — Recipes capabilities incl. AI import under the per-token AI limit
+- [ ] 17-14-PLAN.md — Wishlist capabilities (owner and giver sides) and the reservation leak suite as API actor
+- [ ] 17-15-PLAN.md — Finance capabilities (masked accounts, no IBANs) and the finance leak suite as API actor
+- [ ] 17-16-PLAN.md — Health records capabilities, medical leak suite as API actor, log scan
+- [ ] 17-17-PLAN.md — Health documents, text, search, exports and AI runs (health:documents, AI limit)
+- [ ] 17-18-PLAN.md — OpenAPI from the registry, committed and drift-checked, admin download
+- [ ] 17-19-PLAN.md — Strict parity, cached-routes run, API manual section, full gate, owner checkpoint
+
 **Notes**: Starts with a narrow Passport install spike, then the capability skeleton and `ApiParity` with the full initial exclusion list; modules follow in rising sensitivity (To-do, Shopping, Recipes, Wishlist, Finance, Health). TOK-05 "disconnect all AI assistants" is wired to connected apps in Phase 18. The user documentation rule from CLAUDE.md applies (manual and help tips for tokens in SK/PL/EN).
 **Commit rule**: commits that resolve part of #30 reference it; the final one of the milestone carries `Fixes #30`.
 

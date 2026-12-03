@@ -357,13 +357,18 @@ if (! preg_match('/^Bearer\s+\S+$/', (string) $request->header('Authorization'))
 | A7 | "Parent" can be identified (is_admin or parent preset-like grants) | Repo grounding | Token creation gate wrong; read `PermissionService`/`ChildrenController` first |
 | A8 | Audit row per API call (every module) is acceptable volume | Pattern 4 | Context says audit every call; owner may want retention tweaks |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Audit retention and volume for API calls.** Existing prune is 2 years for all audit rows; API reads add many rows. Recommendation: keep the policy, add an index on `(event, occurred_at)` if the audit UI slows, ask the owner in phase 19.
+   RESOLVED: policy kept (one row per call, 2-year prune); the owner confirms or changes it at the 17-19 checkpoint (item D3).
 2. **Who is a "parent" for token creation?** Preset is not stored as a role (only module grants). Recommendation: allowed if `is_admin` or the user's grants equal or exceed the Parent preset (finance view+ and todo edit) and `canSignIn()`; plan 17-01 reads `PermissionService`/`ChildrenController` and picks; list as checkpoint.
+   RESOLVED: owner decision 2026-12-03 supersedes this recommendation: only the family admin (`is_admin` and `canSignIn()`) creates, lists and revokes tokens; no parent rule is needed (17-05 ApiTokenService, 17-08 routes `access:admin`).
 3. **Delete grant as scope vs column.** Recommend scope `delete` plus a mirrored column.
+   RESOLVED: scope `delete` in `tokensCan` (17-01 P-13), mirrored in `api_grants.scopes` for display (17-05); destructive capabilities require it (17-04 contract, 17-06 runner).
 4. **Recipes import and Health upload/AI/export capabilities.** Include in API in this phase or list in `excluded()`? Recommend: expose read/CRUD for documents (owner said everything), AI runs rate-limited per token (owner said allowed), exports and bulk upload batches excluded with reasons in the first cut (record in ApiParity; revisit). Ask the owner at the checkpoint.
+   RESOLVED: owner said everything is allowed for Health with the scopes: documents, document text, search, exports and AI runs are capabilities (17-17), AI runs rate-limited per token; upload batches, per-person AI consent and the other P-12 items are reasoned exclusions (17-04) presented to the owner at the 17-19 checkpoint.
 5. **Token creation requires recent-auth.** Recommend the web `access:recent` rule for the create action (sensitive opt-in) plus an e-mail notice (phase 18 adds email on grant; for PAT send a notification too). Confirm.
+   RESOLVED: owner confirmed: `access:recent` on token creation and on the kill switch (17-08 P-07, TOK-04) and an e-mail notice to the creating admin (17-05).
 
 ## Environment Availability
 
