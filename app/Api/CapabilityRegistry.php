@@ -4,8 +4,8 @@ namespace App\Api;
 
 use App\Access\Module;
 use App\Api\Capabilities\Finance\FinanceCapabilities;
-use App\Api\Capabilities\HealthDocument\HealthDocumentCapabilities;
-use App\Api\Capabilities\HealthRecord\HealthRecordCapabilities;
+use App\Api\Capabilities\Health\HealthDocumentCapabilities;
+use App\Api\Capabilities\Health\HealthRecordCapabilities;
 use App\Api\Capabilities\Meta\MetaCapabilities;
 use App\Api\Capabilities\Recipes\RecipesCapabilities;
 use App\Api\Capabilities\Shopping\ShoppingCapabilities;

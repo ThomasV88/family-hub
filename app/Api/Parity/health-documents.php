@@ -19,6 +19,7 @@ return [
         'health.batches.destroy' => 'Multi-file upload wizard; the same outcome is one file per health_upload_document call',
     ],
     'pending' => [
+        'health.people.ai.status',
         'health.documents.ai.run',
         'health.ai.cancel',
         'health.documents.ai.review',

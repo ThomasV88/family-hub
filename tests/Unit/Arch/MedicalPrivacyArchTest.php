@@ -14,6 +14,9 @@ arch('medical models are used only by the medical layers and factories')
         'App\Medical',
         'App\Http\Controllers\Health',
         'App\Http\Requests\Health',
+        // the API Health capabilities and resources are part of the medical layer (17-16)
+        'App\Api\Capabilities\Health',
+        'App\Api\Resources\Health',
         'App\Models',
         'Database\Factories',
         // the synthetic upload batch of the staging seed addresses its person (15-09)
@@ -29,6 +32,9 @@ arch('medical queries are used only by the medical layers')
     ->toOnlyBeUsedIn([
         'App\Medical',
         'App\Http\Controllers\Health',
+        // the API Health capabilities and resources (17-16, 17-17)
+        'App\Api\Capabilities\Health',
+        'App\Api\Resources\Health',
         'App\Http\Controllers\Settings\HealthPeopleController',
         'App\Http\Controllers\Settings\MembersController',
         // admin AI call log, names only (08-14); pinned to AdminAiCallQuery below
