@@ -1,5 +1,12 @@
 <?php
 
+use App\Api\ApiDenied;
+use App\Http\Middleware\Api\EnsureApiTokenActive;
+use App\Http\Middleware\Api\EnsureCapabilityBound;
+use App\Http\Middleware\Api\ForceJsonAccept;
+use App\Http\Middleware\Api\RejectNonBearer;
+use App\Http\Middleware\Api\SetApiLocale;
+use App\Http\Middleware\Api\ThrottleFailedApiAuth;
 use App\Http\Middleware\BlockDisabledSignIn;
 use App\Http\Middleware\EnsureRouteDeclaresAccess;
 use App\Http\Middleware\GuardTwoFactorRoutes;
@@ -14,7 +21,9 @@ use App\Http\Middleware\SetSharedLinkLocale;
 use App\Http\Middleware\ThrottleAuthRoutes;
 use App\Medical\ScrubbedQueryReport;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -22,8 +31,10 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -34,6 +45,9 @@ return Application::configure(basePath: dirname(__DIR__))
             // The public shopping links. They must stay sessionless: under the web group StartSession would write the
             // plaintext URL (the token) into sessions.payload as `_previous.url`.
             Route::middleware('shared-link')->group(base_path('routes/shared-link.php'));
+            // The REST API: Bearer tokens only, sessionless. Mounted here (not withRouting(api:)) so the framework's
+            // default api middleware and a second registration never apply.
+            Route::middleware('api')->prefix('api')->group(base_path('routes/api.php'));
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
@@ -50,7 +64,26 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo('/');
         $middleware->authenticateSessions();
         $middleware->encryptCookies(except: ['fh_theme']);
-        $middleware->alias(['access' => RequireAccess::class, 'no-referrer' => NoReferrer::class, 'noindex' => NoIndex::class]);
+        $middleware->alias([
+            'access' => RequireAccess::class,
+            'no-referrer' => NoReferrer::class,
+            'noindex' => NoIndex::class,
+            'capability' => EnsureCapabilityBound::class,
+        ]);
+        // The REST API group. Deliberately absent: EncryptCookies, StartSession, CSRF, AuthenticateSession,
+        // BlockDisabledSignIn (EnsureApiTokenActive checks canSignIn instead), HandleInertiaRequests, SetLocale and
+        // EnsureRouteDeclaresAccess (EnsureCapabilityBound is the fail-closed rule). RejectNonBearer runs before the guard
+        // so a session or laravel_token cookie can never authenticate. The per-route throttle follows the group.
+        $middleware->group('api', [
+            ForceJsonAccept::class,
+            NoStoreDynamicResponses::class,
+            ThrottleFailedApiAuth::class,
+            RejectNonBearer::class,
+            'auth:api',
+            EnsureApiTokenActive::class,
+            SetApiLocale::class,
+            EnsureCapabilityBound::class,
+        ]);
         // Deliberately without StartSession, ShareErrorsFromSession, AddQueuedCookiesToResponse, CSRF, AuthenticateSession,
         // BlockDisabledSignIn and HandleInertiaRequests: no session, no cookie, no signed-in user on /s/ (cookies are only
         // decrypted to read the `locale` cookie). There is no CSRF cookie to ride, the unguessable token is the credential.
@@ -81,6 +114,29 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // A QueryException carries the SQL with its bound values; for medical_* tables that is medical content.
         $exceptions->reportable(fn (QueryException $e) => ScrubbedQueryReport::handle($e) ? false : null);
+
+        // Every failure on /api is a stable JSON envelope (code + localized message). Never the exception message, a trace
+        // or the request: an uncaught exception (including a failed audit write) is `server_error` 500.
+        $exceptions->render(function (Throwable $e, Request $request) {
+            if (! $request->is('api/*')) {
+                return null;
+            }
+
+            $denied = match (true) {
+                $e instanceof ApiDenied => $e,
+                $e instanceof AuthenticationException => new ApiDenied('unauthenticated', ['WWW-Authenticate' => 'Bearer']),
+                $e instanceof AuthorizationException => new ApiDenied('forbidden'),
+                $e instanceof ModelNotFoundException => new ApiDenied('not_found'),
+                $e instanceof ValidationException => new ApiDenied('validation_failed'),
+                $e instanceof TooManyRequestsHttpException => new ApiDenied('too_many_requests', array_intersect_key($e->getHeaders(), ['Retry-After' => 1])),
+                $e instanceof HttpExceptionInterface => new ApiDenied(
+                    [401 => 'unauthenticated', 403 => 'forbidden', 404 => 'not_found', 405 => 'not_found', 409 => 'conflict', 422 => 'validation_failed', 423 => 'locked', 429 => 'too_many_requests'][$e->getStatusCode()] ?? 'server_error',
+                ),
+                default => new ApiDenied('server_error'),
+            };
+
+            return $denied->render();
+        });
 
         $forbidden = fn (Request $request) => Inertia::render('Errors/Forbidden')->toResponse($request)->setStatusCode(403);
 

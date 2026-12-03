@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Access\AccessGate;
 use App\Api\ApiAccess;
 use App\Api\ApiContext;
+use App\Api\ApiDenied;
 use App\Api\ApiScopes;
 use App\Medical\Ai\Agents\AgentRegistry;
 use App\Models\Task;
@@ -61,6 +62,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureLoginLimiter();
         $this->configureShoppingMailLimiter();
         $this->configureShoppingShareLimiters();
+        $this->configureApiLimiters();
     }
 
     /** Signing keys, scope vocabulary and token lifetimes (the 1-year Passport defaults are overridden, T-17-04). */
@@ -127,5 +129,22 @@ class AppServiceProvider extends ServiceProvider
                 Limit::perMinute(30)->by('ip:'.$request->ip())->response($respond),
             ];
         });
+    }
+
+    /**
+     * REST API limits per token (grant id, never the IP), selected by the capability's `throttle` field. The key holds the
+     * grant id only. Refusals are the 429 envelope.
+     */
+    private function configureApiLimiters(): void
+    {
+        $respond = fn (Request $request, array $headers) => response()->json((new ApiDenied('too_many_requests'))->body(), 429, $headers);
+        $grant = fn () => (string) app(ApiContext::class)->grant->getKey();
+
+        RateLimiter::for('api-default', fn () => Limit::perMinute((int) config('api.throttles.default'))->by('api-default:'.$grant())->response($respond));
+        RateLimiter::for('api-sensitive', fn () => Limit::perMinute((int) config('api.throttles.sensitive'))->by('api-sensitive:'.$grant())->response($respond));
+        RateLimiter::for('api-ai', fn () => [
+            Limit::perHour((int) config('api.throttles.ai_hour'))->by('api-ai-h:'.$grant())->response($respond),
+            Limit::perDay((int) config('api.throttles.ai_day'))->by('api-ai-d:'.$grant())->response($respond),
+        ]);
     }
 }

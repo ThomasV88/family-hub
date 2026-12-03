@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Api\ApiContext;
+use App\Api\Capability;
+use App\Api\CapabilityRunner;
+use App\Http\Controllers\Controller;
+use App\Http\Middleware\Api\EnsureCapabilityBound;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\Response;
+
+/** The one controller behind every generated API route: it hands the call to the fail-closed CapabilityRunner. */
+class CapabilityController extends Controller
+{
+    public function __construct(private readonly CapabilityRunner $runner) {}
+
+    public function __invoke(Request $request): Response
+    {
+        /** @var Capability $capability set by EnsureCapabilityBound */
+        $capability = $request->attributes->get(EnsureCapabilityBound::ATTRIBUTE);
+        $params = array_intersect_key($request->route()->parameters(), $capability->params);
+
+        $result = $this->runner->run($capability, $request->user(), app(ApiContext::class), $this->input($request), $params);
+
+        if ($result['file'] !== null) {
+            $file = $result['file'];
+
+            return Storage::disk($file->disk)->response($file->path, $file->downloadName, [
+                'Content-Type' => $file->mime,
+                'Cache-Control' => 'no-store, private',
+                'X-Content-Type-Options' => 'nosniff',
+            ], 'attachment');
+        }
+
+        if ($result['status'] === 204) {
+            return response()->noContent(204, $result['headers']);
+        }
+
+        return response()->json($result['body'], $result['status'], $result['headers']);
+    }
+
+    /** @return array<string, mixed> */
+    private function input(Request $request): array
+    {
+        if ($request->isMethod('GET') || $request->isMethod('HEAD')) {
+            return $request->query();
+        }
+
+        $body = $request->isJson() ? $request->json()->all() : $request->post();
+
+        return [...$body, ...$request->allFiles()];
+    }
+}

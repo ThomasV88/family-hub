@@ -57,8 +57,9 @@ class ApiDenied extends RuntimeException
         return ['error' => $error];
     }
 
+    /** Uses the request locale (SetApiLocale): asking auth() here would start the web guard on a sessionless route. */
     public function render(): JsonResponse
     {
-        return response()->json($this->body(auth()->user()?->preferredLocale()), $this->status(), $this->headers);
+        return response()->json($this->body(), $this->status(), $this->headers);
     }
 }
