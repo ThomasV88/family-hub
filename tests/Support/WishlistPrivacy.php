@@ -241,6 +241,58 @@ class WishlistPrivacy
         return $response->getStatusCode()."\n".(string) $response->headers->get('Location')."\n".$body;
     }
 
+    /**
+     * Capability names a recipient-side viewer may read through the API (own list incl. group and managed views, the occasions
+     * page, the viewer's own gift shopping). Giver-side capabilities are probed separately (see captureApi).
+     *
+     * @return list<string>
+     */
+    public static function apiSurfaces(): array
+    {
+        return ['wishlist_get_own_list', 'wishlist_list_occasions', 'wishlist_list_gift_shopping'];
+    }
+
+    /**
+     * API paths per surface for a scenario. `giverProbes` are giver-side views the recipient must always get a 404 for.
+     *
+     * @param  array<string, mixed>  $ctx  scenario
+     * @return array{surfaces: list<string>, giverProbes: list<string>}
+     */
+    public static function apiUrls(array $ctx): array
+    {
+        $owner = $ctx['owner']->id;
+        $surfaces = ['/api/v1/wishlist/me', '/api/v1/wishlist/me?member='.$owner, '/api/v1/wishlist/occasions', '/api/v1/wishlist/gift-shopping'];
+        $probes = ['/api/v1/wishlist/members/'.$owner.'/list'];
+        if (isset($ctx['group'])) {
+            $surfaces[] = '/api/v1/wishlist/me?group='.$ctx['group']->id;
+            $probes[] = '/api/v1/wishlist/groups/'.$ctx['group']->id.'/list';
+        }
+
+        return ['surfaces' => $surfaces, 'giverProbes' => $probes];
+    }
+
+    /**
+     * Calls every API surface (and the giver-side probes) with a real wishlist:read token of $viewer and returns the
+     * normalised JSON responses, keyed by path.
+     *
+     * @param  array<string, mixed>  $ctx  scenario
+     * @return array<string, string>
+     */
+    public static function captureApi(object $test, User $viewer, array $ctx): array
+    {
+        $urls = self::apiUrls($ctx);
+        $out = [];
+        foreach ([...$urls['surfaces'], ...$urls['giverProbes']] as $url) {
+            app('auth')->forgetGuards();
+            app()->forgetScopedInstances();
+            app('cache')->store()->flush();
+            $headers = ApiActor::headers($viewer, ['wishlist:read']);
+            $out[$url] = self::normalise($test->getJson($url, $headers));
+        }
+
+        return $out;
+    }
+
     /** The text a canary scan runs over: ISO timestamps removed so microsecond digits cannot collide. */
     public static function scannable(string $normalised): string
     {
