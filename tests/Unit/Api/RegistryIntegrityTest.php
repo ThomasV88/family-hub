@@ -84,7 +84,10 @@ final class RegistryIntegrity
                     }
                 } else {
                     $writes = array_filter($c->scopes, fn (string $s) => str_ends_with($s, ':write'));
-                    if ($c->level !== AccessLevel::Edit || $writes === []) {
+                    // A cross-module write (recipe -> shopping list) may keep the primary module at the web gate's level when
+                    // the written module is a secondary module required at Edit and the write scope belongs to it.
+                    $secondaryEdit = array_filter($writes, fn (string $s) => ($c->secondaryModules[explode(':', $s)[0]] ?? null) === AccessLevel::Edit);
+                    if (($c->level !== AccessLevel::Edit && $secondaryEdit === []) || $writes === []) {
                         $add('write_shape', $c);
                     }
                 }
