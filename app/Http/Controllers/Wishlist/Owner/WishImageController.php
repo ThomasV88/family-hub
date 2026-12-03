@@ -6,13 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Wishlist\UploadWishImageRequest;
 use App\Models\User;
 use App\Models\Wish;
-use App\Models\WishlistGroup;
 use App\Wishlist\Catalog\FetchWishImage;
 use App\Wishlist\Catalog\ImageProcessor;
 use App\Wishlist\Catalog\ImageRejected;
 use App\Wishlist\Catalog\WishImageStore;
 use App\Wishlist\Catalog\WishImageWriteFailed;
+use App\Wishlist\Catalog\WishQuery;
 use App\Wishlist\Groups\GroupAccess;
+use App\Wishlist\Groups\GroupQuery;
 use App\Wishlist\ViewerContext;
 use App\Wishlist\WishAccess;
 use App\Wishlist\WishlistMembers;
@@ -27,7 +28,7 @@ class WishImageController extends Controller
     /** Streams a private file. Revalidated on every view (no-cache + ETag), so access is re-checked each time. */
     public function show(Request $request, int $wish, string $variant, WishlistMembers $members): Response
     {
-        $model = Wish::query()->find($wish);
+        $model = $this->wishes()->find($wish);
         // Same visibility as the list: owner must be a visible list for this viewer, and received wishes are
         // recipient-side only. Every refusal is the same 404 as an unknown id or a missing image.
         $viewer = $request->user();
@@ -101,7 +102,7 @@ class WishImageController extends Controller
     private function canSee(User $viewer, Wish $model, WishlistMembers $members): bool
     {
         if ($model->group_id !== null) {
-            $group = WishlistGroup::query()->find($model->group_id);
+            $group = app(GroupQuery::class)->find($model->group_id);
             $groups = app(GroupAccess::class);
 
             return $group !== null
@@ -115,9 +116,14 @@ class WishImageController extends Controller
 
     private function editable(Request $request, int $wish, WishAccess $access): Wish
     {
-        $model = Wish::query()->findOrFail($wish);
+        $model = $this->wishes()->find($wish) ?? abort(404);
         abort_unless($access->canEditWish($request->user(), $model), 403);
 
         return $model;
+    }
+
+    private function wishes(): WishQuery
+    {
+        return app(WishQuery::class);
     }
 }

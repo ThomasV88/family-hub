@@ -6,11 +6,11 @@ use App\Access\AccessGate;
 use App\Access\AccessLevel;
 use App\Access\Module;
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\WishlistGroup;
 use App\Wishlist\Catalog\ListPage;
 use App\Wishlist\Giving\GiverListPage;
 use App\Wishlist\Groups\GroupAccess;
+use App\Wishlist\Groups\GroupQuery;
 use App\Wishlist\Occasions\UpcomingOccasions;
 use App\Wishlist\ViewerContext;
 use App\Wishlist\WishlistMembers;
@@ -40,7 +40,7 @@ class ListController extends Controller
         if ($requestedGroup !== null) {
             abort_unless(is_string($requestedGroup) && ctype_digit($requestedGroup) && strlen($requestedGroup) < 10, 403);
             abort_if($request->query('member') !== null, 403);
-            $group = WishlistGroup::query()->find((int) $requestedGroup);
+            $group = app(GroupQuery::class)->find((int) $requestedGroup);
             abort_if($group === null || ! $groups->canView($viewer, $group), 403);
 
             return $withShared($groups->isRecipientSide($viewer, $group)
@@ -58,7 +58,7 @@ class ListController extends Controller
         // Unknown ids and members without wishlist access are indistinguishable.
         abort_unless(in_array($ownerId, $members->ids($viewer), true), 403);
 
-        $owner = User::query()->findOrFail($ownerId);
+        $owner = $members->findMember($ownerId) ?? abort(404);
 
         if (ViewerContext::for($viewer)->isRecipientSideOf($owner->id)) {
             return $withShared($page->render($owner, $viewer, $request));
