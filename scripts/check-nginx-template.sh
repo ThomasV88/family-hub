@@ -23,11 +23,13 @@ docker run --rm --add-host app:127.0.0.1 \
   -v "$TMP/live:/etc/letsencrypt/live:ro" \
   fh-nginx-check nginx -t
 
-# Body limits: the medical upload URL is the only one at 12m, and no location raises the limit beyond that.
+# Body limits: the medical upload URLs (web and API) are the only ones at 12m, and no location raises the limit beyond that.
 SNIP=docker/nginx/snippets/laravel-locations.conf
-[ "$(grep -c 'client_max_body_size 12m' "$SNIP")" = 1 ] || { echo "FAIL: expected exactly one 12m limit" >&2; exit 1; }
+[ "$(grep -c 'client_max_body_size 12m' "$SNIP")" = 2 ] || { echo "FAIL: expected exactly two 12m limits (web and API upload)" >&2; exit 1; }
 grep -B1 'client_max_body_size 12m' "$SNIP" | grep -q '/health/people/\[0-9a-f-\]{36}/documents\$' \
   || { echo "FAIL: the 12m limit is not on the medical upload location" >&2; exit 1; }
+grep -B2 'client_max_body_size 12m' "$SNIP" | grep -q '\^/api/v1/health/people/\[0-9a-f-\]{36}/documents\$' \
+  || { echo "FAIL: the API document upload has no 12m limit" >&2; exit 1; }
 while read -r v; do
   n="${v%m}"
   [ "$n" -le 12 ] || { echo "FAIL: body limit $v exceeds 12m" >&2; exit 1; }
@@ -47,6 +49,11 @@ diff <(grep '^add_header' "$SH_DIR/security-headers.conf" | grep -v 'Referrer-Po
   || { echo "FAIL: security-headers-shared-link.conf drifted from security-headers.conf" >&2; exit 1; }
 grep -q 'Referrer-Policy "no-referrer"' "$SH_DIR/security-headers-shared-link.conf" \
   || { echo "FAIL: the shared-link headers must set Referrer-Policy no-referrer" >&2; exit 1; }
+
+# The REST API location must exist, must not write an access log (query strings carry search terms) and must repeat the
+# security headers (add_header in a location discards inherited ones).
+awk '/location \^~ \/api\/ \{/{f=1} f&&/access_log off;/{a=1} f&&/security-headers\.conf/{h=1} f&&/^\}/{exit} END{exit (a&&h)?0:1}' "$SNIP" \
+  || { echo "FAIL: the /api/ location is missing, logs access or lacks the security headers" >&2; exit 1; }
 
 # API tokens travel in the Authorization header and bodies carry data: nginx must log neither.
 if grep -rqiE 'http_authorization' docker/nginx; then
