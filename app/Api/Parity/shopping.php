@@ -2,8 +2,7 @@
 
 /*
  * Shopping module (plan 17-12).
- * Module plans edit only their own file: move a route from 'pending' to a capability's covers, or to
- * 'excluded' with a reason of at least 15 characters (and list it in their SUMMARY). 'pending' disappears in 17-19.
+ * A web route is either covered by a capability (its `covers`) or excluded here with a reason of at least 15 characters.
  */
 return [
     'excluded' => [
@@ -15,5 +14,4 @@ return [
         'shopping.stores.image.destroy' => 'Store images belong to Settings > Shopping administration, not the token API',
         'shopping.lists.mail' => 'Sends e-mail from the family server to arbitrary addresses: an abuse channel for a stolen token',
     ],
-    'pending' => [],
 ];

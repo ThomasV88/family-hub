@@ -2,8 +2,7 @@
 
 /*
  * Wishlist module (plan 17-14).
- * Module plans edit only their own file: move a route from 'pending' to a capability's covers, or to
- * 'excluded' with a reason of at least 15 characters (and list it in their SUMMARY). 'pending' disappears in 17-19.
+ * A web route is either covered by a capability (its `covers`) or excluded here with a reason of at least 15 characters.
  */
 return [
     'excluded' => [
@@ -16,5 +15,4 @@ return [
         'wishlist.link-preview.image' => 'Server-side URL fetching: SSRF surface for a token',
         'wishlist.share' => 'PWA share-target page, a browser feature without data of its own',
     ],
-    'pending' => [],
 ];

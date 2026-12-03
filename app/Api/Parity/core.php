@@ -3,8 +3,7 @@
 /*
  * Core, authentication and administration routes that are never exposed through the API.
  * Token administration routes are added here by 17-08 in the same change that creates them.
- * Module plans edit only their own file: move a route from 'pending' to a capability's covers, or to
- * 'excluded' with a reason of at least 15 characters (and list it in their SUMMARY). 'pending' disappears in 17-19.
+ * A web route is either covered by a capability (its `covers`) or excluded here with a reason of at least 15 characters.
  */
 return [
     'excluded' => [
@@ -120,7 +119,5 @@ return [
         'two-factor.secret-key' => 'Authentication, session and second-factor flow: interactive browser sign-in, never a token capability',
         'two-factor.recovery-codes' => 'Authentication, session and second-factor flow: interactive browser sign-in, never a token capability',
         'two-factor.regenerate-recovery-codes' => 'Authentication, session and second-factor flow: interactive browser sign-in, never a token capability',
-    ],
-    'pending' => [
     ],
 ];

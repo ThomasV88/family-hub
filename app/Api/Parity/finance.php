@@ -2,8 +2,7 @@
 
 /*
  * Finance module (plan 17-15).
- * Module plans edit only their own file: move a route from 'pending' to a capability's covers, or to
- * 'excluded' with a reason of at least 15 characters (and list it in their SUMMARY). 'pending' disappears in 17-19.
+ * A web route is either covered by a capability (its `covers`) or excluded here with a reason of at least 15 characters.
  */
 return [
     'excluded' => [
@@ -15,5 +14,4 @@ return [
         'finance.import.undo' => 'Interactive CSV import wizard with column mapping and preview, UI only',
         'finance.import.discard' => 'Interactive CSV import wizard with column mapping and preview, UI only',
     ],
-    'pending' => [],
 ];

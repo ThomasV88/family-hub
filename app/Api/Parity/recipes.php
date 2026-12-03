@@ -2,8 +2,7 @@
 
 /*
  * Recipes module (plan 17-13).
- * Module plans edit only their own file: move a route from 'pending' to a capability's covers, or to
- * 'excluded' with a reason of at least 15 characters (and list it in their SUMMARY). 'pending' disappears in 17-19.
+ * A web route is either covered by a capability (its `covers`) or excluded here with a reason of at least 15 characters.
  */
 return [
     'excluded' => [
@@ -15,5 +14,4 @@ return [
         'recipes.create' => 'Empty form page with no data of its own',
         'recipes.imports.notice' => 'Acknowledging the AI data notice is a personal decision taken in the app; the API import refuses until it was given, like the web',
     ],
-    'pending' => [],
 ];
