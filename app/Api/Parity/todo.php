@@ -9,7 +9,6 @@ return [
     'excluded' => [
     ],
     'pending' => [
-        'todo.index',
         'todo.tasks.store',
         'todo.tasks.update',
         'todo.tasks.status',
