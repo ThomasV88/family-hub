@@ -265,6 +265,46 @@ An admin opens Settings > Members and switches on "Require two-step verification
 
 Audit and application logs never contain a code, secret, recovery code, passkey name or credential id; the canary tests (`SecurityAuditContentTest`) fail the build if one appears. Security pages and secret-bearing endpoints answer `Cache-Control: no-store` and the service worker never caches them.
 
+## MCP and OAuth (Phase 18)
+
+Phase 18 adds an OAuth 2.1 authorization server and an MCP endpoint so that ChatGPT and Claude can connect to a member's data. Everything runs inside the existing `app` container behind the existing `nginx` and edge proxy; there is no new service.
+
+### Endpoints
+
+| Path | Purpose |
+|---|---|
+| `/mcp` | MCP endpoint (POST, bearer token; GET answers 405) |
+| `/oauth/authorize`, `/oauth/token`, `/oauth/register` | OAuth authorization (consent page), token and dynamic client registration |
+| `/.well-known/oauth-protected-resource`, `/.well-known/oauth-protected-resource/mcp` | protected-resource metadata |
+| `/.well-known/oauth-authorization-server`, `/.well-known/oauth-authorization-server/mcp` | authorization-server metadata |
+
+### nginx
+
+`location = /mcp`, `location ^~ /oauth/` and `location ^~ /.well-known/` (in `docker/nginx/snippets/laravel-locations.conf`) hand the request to PHP unchanged (no rewrite, no trailing-slash redirect, no cache) with `access_log off`, because query strings carry `state` and `code_challenge` and headers and bodies carry authorization codes and bearer tokens. They repeat `security-headers.conf` (an `add_header` in a location discards inherited headers). The `Authorization` header reaches PHP through the standard fastcgi parameters. `/.env` and `/.git` stay denied (403); only `/.well-known` is exempt from the dotfile deny. The service worker never answers `/oauth/`, `/.well-known/`, `/mcp` or `/api/`. `scripts/check-nginx-template.sh` asserts all of this statically.
+
+### Owner actions in Cloudflare (dashboard only; the DNS API token cannot do this; planned for phase 19, before the phone test)
+
+Nothing here was done by the build. ChatGPT and Claude call the server from their own cloud ranges, so Cloudflare must not challenge them on these three path groups.
+
+1. **WAF skip rule.** Security > Security rules > Create rule > Custom rule. Expression:
+   `(starts_with(http.request.uri.path, "/mcp")) or (starts_with(http.request.uri.path, "/oauth/")) or (starts_with(http.request.uri.path, "/.well-known/"))`
+   Action: Skip. Tick all managed rules, all rate limiting rules, all Super Bot Fight Mode rules (paid plans only), and the products Browser Integrity Check and Security Level. Keep logging on. Place the rule first.
+2. **Bot Fight Mode.** Security > Bots. Bot Fight Mode (Free plan) cannot be skipped by any WAF rule. First find out the plan tier and whether it is on. If it is on, either switch it off for the zone, or add IP Access Rules (Security > WAF > Tools, action Allow) for Anthropic `160.79.104.0/21` and for the ranges published in OpenAI's `chatgpt-connectors.json` (best effort; the ranges change, so recheck when a connector stops working).
+3. **No Cloudflare Access** application may cover these paths on `family-hub.vostack.dev` and `family-hub-stage.vostack.dev`. Check Zero Trust > Access > Applications for a host or path that matches.
+4. **Verify** from a phone hotspot (not the home or office network): `BASE_URL=https://family-hub-stage.vostack.dev bash scripts/smoke-mcp.sh`, then the same for production. Every line must say PASS; the script is read-only and prints no response bodies.
+
+### Staging and production
+
+- Access tokens live 2 minutes on staging (`APP_ENV=staging`, so expiry and refresh are exercised quickly) and 60 minutes in production. Override with `API_ACCESS_TOKEN_MINUTES` in `app.env`.
+- Passport keys stay in the read-only `secrets/passport` mount of the `app` service. Staging and production use different keys. Generating the production keys is an owner action in phase 19; never commit them or copy staging keys to production.
+- Dynamic client registration can be switched off with `OAUTH_DCR_ENABLED=false`; clients are then created with `php artisan oauth:client:create` (plan 18-06, run through `docker compose exec`).
+- Refresh tokens rotate on every use, with a 10 second grace window for a retried request.
+- Known deviation: the JWT `aud` claim is the client id, not the MCP URL. This server is the only resource server, and the `resource` parameter is checked at authorize time.
+
+### What is never logged
+
+Authorization codes, bearer tokens, refresh tokens, `state` and `code_challenge` are not written to the nginx access log (`access_log off` on these paths), not to the php-fpm access log (its format carries no URI or query) and not to the application or audit log. nginx writes the request line to its error log only when a request fails; that is a rare diagnostic.
+
 ## Rodinné a osobné použitie (GDPR)
 
 Rozhodnutie majiteľa z 2026-11-15. Platí pre produkciu aj staging.
