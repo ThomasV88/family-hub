@@ -120,28 +120,28 @@ API and MCP server for AI agents (GitHub #30). Owner decisions are recorded in `
 
 ### Capability layer
 
-- [ ] **CAP-01**: Every app capability is defined once (name, scope, input schema, handler) and both the REST route and the MCP tool are generated from that definition
-- [ ] **CAP-02**: Capability handlers call only existing services and Query classes (never raw model queries or Inertia controllers), so the API cannot see more than the UI
-- [ ] **CAP-03**: The effective right of a call is the token scope AND the user's live per-module level AND record-level visibility; lowering a user's permissions narrows all of their tokens at once
-- [ ] **CAP-04**: An `ApiParity` test fails when a web route has neither a capability nor an explicit exclusion with a reason (the standing rule "every app change also surfaces in API and MCP")
+- [x] **CAP-01**: Every app capability is defined once (name, scope, input schema, handler) and both the REST route and the MCP tool are generated from that definition
+- [x] **CAP-02**: Capability handlers call only existing services and Query classes (never raw model queries or Inertia controllers), so the API cannot see more than the UI
+- [x] **CAP-03**: The effective right of a call is the token scope AND the user's live per-module level AND record-level visibility; lowering a user's permissions narrows all of their tokens at once
+- [x] **CAP-04**: An `ApiParity` test fails when a web route has neither a capability nor an explicit exclusion with a reason (the standing rule "every app change also surfaces in API and MCP")
 
 ### Tokens and administration
 
-- [ ] **TOK-01**: The family admin can create a personal token with a name, scopes, a lifetime (30 days, 90 days, 1 year or unlimited) and an optional separate permission to delete
-- [ ] **TOK-02**: The UI warns when a token with health or finance scope has an unlimited lifetime
-- [ ] **TOK-03**: The token list shows scopes, created and last-used times, and revoking a token takes effect immediately
-- [ ] **TOK-04**: Only the family admin can create, list and revoke tokens; creating one needs recent re-authentication and triggers an e-mail notice; child and parent accounts cannot
-- [ ] **TOK-05**: An admin can switch off all API access or only sensitive (health, finance) API access, and disconnect all AI assistants with one action
-- [ ] **TOK-06**: Health and finance scopes are off by default and granted explicitly; health has separate `health:read`, `health:write` and `health:documents`
+- [x] **TOK-01**: The family admin can create a personal token with a name, scopes, a lifetime (30 days, 90 days, 1 year or unlimited) and an optional separate permission to delete
+- [x] **TOK-02**: The UI warns when a token with health or finance scope has an unlimited lifetime
+- [x] **TOK-03**: The token list shows scopes, created and last-used times, and revoking a token takes effect immediately
+- [x] **TOK-04**: Only the family admin can create, list and revoke tokens; creating one needs recent re-authentication and triggers an e-mail notice; child and parent accounts cannot
+- [x] **TOK-05**: An admin can switch off all API access or only sensitive (health, finance) API access, and disconnect all AI assistants with one action
+- [x] **TOK-06**: Health and finance scopes are off by default and granted explicitly; health has separate `health:read`, `health:write` and `health:documents`
 
 ### REST API
 
-- [ ] **API-01**: `/api` accepts only Bearer tokens (the session cookie is rejected), runs without session or CSRF, returns JSON errors and `no-store`
-- [ ] **API-02**: Calls are rate-limited per token (not per IP), with stricter limits for health and finance and for AI extraction runs
-- [ ] **API-03**: Every call is audit-logged (token, client, capability, record ids; never payloads or tokens); the audit row is written before the handler and a failed write rejects the call
-- [ ] **API-04**: Capabilities exist for To-do, Shopping, Recipes, Wishlist (reservations hidden from the recipient exactly as in the UI), Finance (masked accounts, no IBANs) and Health (read, write, documents)
-- [ ] **API-05**: Share-link creation and member, permission, settings and token administration are never exposed; deletion is available only to tokens granted it; starting AI extraction is allowed within its limit
-- [ ] **API-06**: A generated OpenAPI description and API documentation are published with the app
+- [x] **API-01**: `/api` accepts only Bearer tokens (the session cookie is rejected), runs without session or CSRF, returns JSON errors and `no-store`
+- [x] **API-02**: Calls are rate-limited per token (not per IP), with stricter limits for health and finance and for AI extraction runs
+- [x] **API-03**: Every call is audit-logged (token, client, capability, record ids; never payloads or tokens); the audit row is written before the handler and a failed write rejects the call
+- [x] **API-04**: Capabilities exist for To-do, Shopping, Recipes, Wishlist (reservations hidden from the recipient exactly as in the UI), Finance (masked accounts, no IBANs) and Health (read, write, documents)
+- [x] **API-05**: Share-link creation and member, permission, settings and token administration are never exposed; deletion is available only to tokens granted it; starting AI extraction is allowed within its limit
+- [x] **API-06**: A generated OpenAPI description and API documentation are published with the app
 
 ### OAuth
 
@@ -283,22 +283,22 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WLG-04 | Phase 16 | Pending |
 | WLG-05 | Phase 16 | Pending |
 | WLG-06 | Phase 16 | Pending |
-| CAP-01 | Phase 17 | Pending |
-| CAP-02 | Phase 17 | Pending |
-| CAP-03 | Phase 17 | Pending |
-| CAP-04 | Phase 17 | Pending |
-| TOK-01 | Phase 17 | Pending |
-| TOK-02 | Phase 17 | Pending |
-| TOK-03 | Phase 17 | Pending |
-| TOK-04 | Phase 17 | Pending |
-| TOK-05 | Phase 17 | Pending |
-| TOK-06 | Phase 17 | Pending |
-| API-01 | Phase 17 | Pending |
-| API-02 | Phase 17 | Pending |
-| API-03 | Phase 17 | Pending |
-| API-04 | Phase 17 | Pending |
-| API-05 | Phase 17 | Pending |
-| API-06 | Phase 17 | Pending |
+| CAP-01 | Phase 17 | Complete |
+| CAP-02 | Phase 17 | Complete |
+| CAP-03 | Phase 17 | Complete |
+| CAP-04 | Phase 17 | Complete |
+| TOK-01 | Phase 17 | Complete |
+| TOK-02 | Phase 17 | Complete |
+| TOK-03 | Phase 17 | Complete |
+| TOK-04 | Phase 17 | Complete |
+| TOK-05 | Phase 17 | Complete |
+| TOK-06 | Phase 17 | Complete |
+| API-01 | Phase 17 | Complete |
+| API-02 | Phase 17 | Complete |
+| API-03 | Phase 17 | Complete |
+| API-04 | Phase 17 | Complete |
+| API-05 | Phase 17 | Complete |
+| API-06 | Phase 17 | Complete |
 | OAUTH-01 | Phase 18 | Pending |
 | OAUTH-02 | Phase 18 | Pending |
 | OAUTH-03 | Phase 18 | Pending |

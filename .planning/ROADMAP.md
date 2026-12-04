@@ -28,7 +28,7 @@ Family Hub is built as a vertical-slice MVP: each phase delivers a usable capabi
 
 ### Milestone v1.2 (started 2026-12-03)
 
-- [ ] **Phase 17: REST API + tokens (issue #30)** - One capability layer, ApiParity tripwire, personal access tokens and a sessionless REST API over all modules, with token settings UI
+- [x] **Phase 17: REST API + tokens (issue #30)** - One capability layer, ApiParity tripwire, personal access tokens and a sessionless REST API over all modules, with token settings UI
 - [ ] **Phase 18: MCP server + OAuth (issue #30)** - OAuth 2.1 with consent screen, discovery, `/mcp` Streamable HTTP tools generated from the capabilities, edge/WAF ops, staging
 - [ ] **Phase 19: Acceptance and documentation (issue #30)** - Real-device ChatGPT then Claude acceptance, prompt-injection red team, log scan, production rollout, documentation
 
@@ -580,7 +580,7 @@ Plans:
   3. With a valid Bearer token the user can read and write To-do, Shopping, Recipes, Wishlist (reservations hidden from the recipient exactly as in the UI), Finance (masked accounts, no IBANs) and Health (read, write, documents), while a session cookie is rejected on `/api` and responses are JSON with `no-store`
   4. Share links and member, permission, settings and token administration are not reachable through the API, deletion works only for tokens granted it, and calls are rate-limited per token with stricter limits for health, finance and AI extraction runs
   5. Every call leaves an audit row without payloads or tokens before the handler runs (a failed write rejects the call), and the `ApiParity` test fails when a web route has neither a capability nor a reasoned exclusion; an OpenAPI description and API documentation are published
-**Plans:** 19 plans
+**Plans:** 35 plans
 **UI hint**: yes
 
 Plans:
