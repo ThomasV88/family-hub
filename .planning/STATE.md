@@ -2,7 +2,7 @@
 gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: API + MCP server
-status: planning
+status: executing
 last_updated: "2026-12-03T09:37:46.519Z"
 last_activity: 2026-12-03
 progress:

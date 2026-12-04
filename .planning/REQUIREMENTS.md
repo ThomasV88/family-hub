@@ -145,22 +145,22 @@ API and MCP server for AI agents (GitHub #30). Owner decisions are recorded in `
 
 ### OAuth
 
-- [ ] **OAUTH-01**: OAuth 2.1 Authorization Code with PKCE (S256), short-lived access tokens, rotating refresh tokens with reuse detection and a short grace window
-- [ ] **OAUTH-02**: Discovery metadata (protected resource and authorization server) is published, and an unauthenticated call gets a 401 with `WWW-Authenticate`
-- [ ] **OAUTH-03**: The consent screen after sign-in (password, Google, TOTP) offers per-module read/write toggles with health and finance unticked, shows the redirect host, requires recent re-authentication for sensitive scopes and sends an e-mail on every grant
-- [ ] **OAUTH-04**: Redirect URIs are matched exactly and allowed only for ChatGPT, Claude and loopback; an unknown client gets an error page on our own domain
-- [ ] **OAUTH-05**: Connected apps are listed in settings and can be revoked immediately
+- [x] **OAUTH-01**: OAuth 2.1 Authorization Code with PKCE (S256), short-lived access tokens, rotating refresh tokens with reuse detection and a short grace window
+- [x] **OAUTH-02**: Discovery metadata (protected resource and authorization server) is published, and an unauthenticated call gets a 401 with `WWW-Authenticate`
+- [x] **OAUTH-03**: The consent screen after sign-in (password, Google, TOTP) offers per-module read/write toggles with health and finance unticked, shows the redirect host, requires recent re-authentication for sensitive scopes and sends an e-mail on every grant
+- [x] **OAUTH-04**: Redirect URIs are matched exactly and allowed only for ChatGPT, Claude and loopback; an unknown client gets an error page on our own domain
+- [x] **OAUTH-05**: Connected apps are listed in settings and can be revoked immediately
 
 ### MCP server
 
-- [ ] **MCP-01**: `/mcp` serves Streamable HTTP (stateless JSON over POST) with `initialize`, `notifications/initialized`, `tools/list` and `tools/call`
-- [ ] **MCP-02**: Every tool has a name, description, input and output JSON Schema, `readOnlyHint` and `destructiveHint` annotations and server-side validation; results carry structured and text content, with pagination and size caps
-- [ ] **MCP-03**: `tools/list` returns only the tools allowed by the token's scopes; tool descriptions are static (snapshot test)
-- [ ] **MCP-04**: Tool errors are actionable; destructive and financial writes use an idempotency key or two-step confirmation
+- [x] **MCP-01**: `/mcp` serves Streamable HTTP (stateless JSON over POST) with `initialize`, `notifications/initialized`, `tools/list` and `tools/call`
+- [x] **MCP-02**: Every tool has a name, description, input and output JSON Schema, `readOnlyHint` and `destructiveHint` annotations and server-side validation; results carry structured and text content, with pagination and size caps
+- [x] **MCP-03**: `tools/list` returns only the tools allowed by the token's scopes; tool descriptions are static (snapshot test)
+- [x] **MCP-04**: Tool errors are actionable; destructive and financial writes use an idempotency key or two-step confirmation
 
 ### Operations
 
-- [ ] **OPS-01**: The feature ships inside the existing app (no new container); Cloudflare WAF is set to skip `/mcp`, `/oauth/*` and `/.well-known/*`; the service worker never touches those paths; Passport keys live in a secret mount
+- [~] **OPS-01**: The feature ships inside the existing app (no new container); Cloudflare WAF is set to skip `/mcp`, `/oauth/*` and `/.well-known/*`; the service worker never touches those paths; Passport keys live in a secret mount
 
 ### Acceptance and documentation
 
@@ -299,16 +299,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | API-04 | Phase 17 | Complete |
 | API-05 | Phase 17 | Complete |
 | API-06 | Phase 17 | Complete |
-| OAUTH-01 | Phase 18 | Pending |
-| OAUTH-02 | Phase 18 | Pending |
-| OAUTH-03 | Phase 18 | Pending |
-| OAUTH-04 | Phase 18 | Pending |
-| OAUTH-05 | Phase 18 | Pending |
-| MCP-01 | Phase 18 | Pending |
-| MCP-02 | Phase 18 | Pending |
-| MCP-03 | Phase 18 | Pending |
-| MCP-04 | Phase 18 | Pending |
-| OPS-01 | Phase 18 | Pending |
+| OAUTH-01 | Phase 18 | Complete |
+| OAUTH-02 | Phase 18 | Complete |
+| OAUTH-03 | Phase 18 | Complete |
+| OAUTH-04 | Phase 18 | Complete |
+| OAUTH-05 | Phase 18 | Complete |
+| MCP-01 | Phase 18 | Complete |
+| MCP-02 | Phase 18 | Complete |
+| MCP-03 | Phase 18 | Complete |
+| MCP-04 | Phase 18 | Complete |
+| OPS-01 | Phase 18 | Code complete; owner Cloudflare action open |
 | ACC-01 | Phase 19 | Pending |
 | ACC-02 | Phase 19 | Pending |
 | ACC-03 | Phase 19 | Pending |
