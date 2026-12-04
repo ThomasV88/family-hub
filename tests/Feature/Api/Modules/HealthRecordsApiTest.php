@@ -222,7 +222,7 @@ test('tokens with only other module scopes are refused on every health capabilit
     $h = ApiActor::headers($user, ['finance:read', 'finance:write', 'todo:read', 'todo:write', 'delete']);
     $cap = collect(app(CapabilityRegistry::class)->all())->filter(fn ($c) => $c->module?->value === 'health');
 
-    expect($cap)->toHaveCount(55); // 25 records (17-16) + 20 documents and AI (17-17) + 10 upload batch (17-27, 17-34)
+    expect($cap)->toHaveCount(56); // 26 records (17-16, 17-29) + 20 documents and AI (17-17) + 10 upload batch (17-27, 17-34)
     foreach ($cap as $c) {
         hrapiNext();
         $uri = str_replace('{page}', '1', $c->uri);
@@ -322,5 +322,5 @@ test('the health records parity list has nothing pending and every covered route
 
     expect(array_keys(require base_path('app/Api/Parity/health-records.php')))->toBe(['excluded'])
         ->and(array_diff($routes, $covered))->toBe([])
-        ->and($registry->filter(fn ($c) => ! in_array($c->name, array_map(fn ($x) => $x->name, HealthDocumentCapabilities::all()), true)))->toHaveCount(25);
+        ->and($registry->filter(fn ($c) => ! in_array($c->name, array_map(fn ($x) => $x->name, HealthDocumentCapabilities::all()), true)))->toHaveCount(26);
 });

@@ -179,13 +179,14 @@ test('adding to shopping needs both scopes and the live Shopping edit level', fu
     expect(ShoppingList::count())->toBe(1);
 });
 
-test('starting an import is refused until the AI notice was acknowledged in the app', function () {
+test('starting an import is refused until recipes_acknowledge_import_notice was called', function () {
     Queue::fake();
     F::enableCodex();
     $user = F::member(null);
 
     $this->postJson('/api/v1/recipes/imports', ['url' => F::PAGE_URL], ApiActor::headers($user, ['recipes:write']))
-        ->assertStatus(409)->assertJsonPath('error.code', 'conflict')->assertJsonPath('error.errors.0', 'ai_notice_required');
+        ->assertStatus(409)->assertJsonPath('error.code', 'conflict')->assertJsonPath('error.errors.0', 'ai_notice_required')
+        ->assertJsonPath('error.details.providers', ['codex']);
     expect(RecipeImport::count())->toBe(0);
     Queue::assertNothingPushed();
 });
