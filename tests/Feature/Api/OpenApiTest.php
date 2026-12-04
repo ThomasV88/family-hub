@@ -31,6 +31,15 @@ it('generates the same bytes twice', function () {
     expect(app(Exporter::class)->json())->toBe(app(Exporter::class)->json());
 });
 
+it('describes optional refusal details in the error schema', function () {
+    $doc = json_decode(app(Exporter::class)->json(), true, 512, JSON_THROW_ON_ERROR);
+    $details = $doc['components']['schemas']['Error']['properties']['error']['properties']['details'];
+
+    expect($details['type'])->toBe('object')
+        ->and($details['additionalProperties'])->toBeTrue()
+        ->and($details['description'])->toContain('never input values');
+});
+
 it('describes every capability once with operationId, bearer scopes and error responses', function () {
     $doc = oaDoc();
     $all = app(CapabilityRegistry::class)->all();

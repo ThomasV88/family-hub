@@ -183,6 +183,7 @@ final class Exporter
                     'code' => ['type' => 'string', 'enum' => array_keys(ApiDenied::STATUS)],
                     'message' => ['type' => 'string'],
                     'errors' => ['type' => 'array', 'items' => ['type' => 'string']],
+                    'details' => ['type' => 'object', 'additionalProperties' => true, 'description' => 'machine-readable context for some refusals, never input values'],
                 ],
             ]],
         ];
