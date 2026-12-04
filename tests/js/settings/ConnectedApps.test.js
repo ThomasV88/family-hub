@@ -104,7 +104,7 @@ describe('Connected apps page: member view', () => {
 
     it('shows the empty state with the connect instructions', () => {
         mountPage({ apps: [] });
-        expect(current.text()).toContain('No assistants are connected. To connect one, add Family Hub in ChatGPT or Claude and sign in when asked.');
+        expect(current.text()).toContain('No assistants are connected. To connect one, add FamilyHUB in ChatGPT or Claude and sign in when asked.');
     });
 });
 
