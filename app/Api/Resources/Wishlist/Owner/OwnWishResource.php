@@ -8,7 +8,7 @@ use App\Wishlist\Catalog\WishPresenter;
 
 /**
  * Owner-side wish: an explicit allowlist with no reservation, contribution, giver or co-buy field, and no image address
- * (images are not part of the API). The recipient side of the API can only ever produce these keys.
+ * (only has_image; the bytes come from wishlist_get_wish_image). The recipient side of the API can only ever produce these keys.
  */
 final class OwnWishResource implements ApiResource
 {
@@ -24,6 +24,7 @@ final class OwnWishResource implements ApiResource
             'size_notes' => 'string|null',
             'priority' => 'string',
             'urls' => 'array',
+            'has_image' => 'boolean',
             'received' => 'boolean',
             'received_by' => 'object|null',
         ];
@@ -44,6 +45,7 @@ final class OwnWishResource implements ApiResource
             'size_notes' => $w['size_notes'],
             'priority' => $w['priority'],
             'urls' => array_map(fn (array $u) => ['id' => $u['id'], 'url' => $u['url'], 'label' => $u['label'], 'host' => $u['host']], $w['urls']),
+            'has_image' => ($w['image']['full_url'] ?? null) !== null,
             'received' => $w['received'],
         ];
         if (array_key_exists('received_by', $w)) {

@@ -22,6 +22,7 @@ final class GiverWishResource implements ApiResource
             'size_notes' => 'string|null',
             'priority' => 'string',
             'urls' => 'array',
+            'has_image' => 'boolean',
             'received' => 'boolean',
             'received_by' => 'object|null',
             'reservation' => 'object|null',
@@ -43,6 +44,7 @@ final class GiverWishResource implements ApiResource
             'size_notes' => $w['size_notes'],
             'priority' => $w['priority'],
             'urls' => array_map(fn (array $u) => ['id' => $u['id'], 'url' => $u['url'], 'label' => $u['label'], 'host' => $u['host']], $w['urls']),
+            'has_image' => ($w['image']['full_url'] ?? null) !== null,
             'received' => $w['received'],
         ];
         if (array_key_exists('received_by', $w)) {

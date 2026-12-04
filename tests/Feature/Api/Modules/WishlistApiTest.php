@@ -262,3 +262,17 @@ test('a shared group member sees reservations of the group as a giver and may ed
     $this->patchJson("/api/v1/wishlist/wishes/{$wish->id}", ['title' => 'Big sofa'], wapi($a))->assertOk();
     $this->postJson("/api/v1/wishlist/wishes/{$wish->id}/reservation", [], wapi($outsider))->assertNotFound();
 });
+
+test('wish outputs carry has_image on both sides and never an address', function () {
+    $owner = wapiUser('Olga');
+    $giver = wapiUser('Gita', Preset::Child);
+    $wish = Wish::factory()->create(['owner_id' => $owner->id]);
+
+    $own = fn () => collect($this->getJson('/api/v1/wishlist/me', wapi($owner, ['wishlist:read']))->assertOk()->json('wishes'))->firstWhere('id', $wish->id);
+    $given = fn () => collect($this->getJson("/api/v1/wishlist/members/{$owner->id}/list", wapi($giver, ['wishlist:read']))->assertOk()->json('wishes'))->firstWhere('id', $wish->id);
+    expect($own()['has_image'])->toBeFalse()->and($given()['has_image'])->toBeFalse();
+
+    $wish->forceFill(['image_path' => 'wish-images/x/a-full.jpg', 'thumb_path' => 'wish-images/x/a-thumb.jpg', 'image_status' => 'ready'])->save();
+    expect($own()['has_image'])->toBeTrue()->and($given()['has_image'])->toBeTrue()
+        ->and(json_encode($own()))->not->toContain('wish-images')->not->toContain('image_path')->not->toContain('thumb_url');
+});

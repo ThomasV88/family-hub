@@ -14,6 +14,7 @@ use App\Wishlist\Groups\GroupMode;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route as LaravelRoute;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -263,6 +264,11 @@ class WishlistPrivacy
         $owner = $ctx['owner']->id;
         $surfaces = ['/api/v1/wishlist/me', '/api/v1/wishlist/me?member='.$owner, '/api/v1/wishlist/occasions', '/api/v1/wishlist/gift-shopping'];
         $probes = ['/api/v1/wishlist/members/'.$owner.'/list'];
+        // Wish pictures: a visible wish with a ready picture (both variants) and a wish of a group the viewer does not belong to.
+        // The token-based link-preview reads are not captured: a token belongs to the one member who started it.
+        $surfaces[] = '/api/v1/wishlist/wishes/'.$ctx['wish']->id.'/image?variant=full';
+        $surfaces[] = '/api/v1/wishlist/wishes/'.$ctx['wish']->id.'/image?variant=thumb';
+        $surfaces[] = '/api/v1/wishlist/wishes/'.self::hiddenWish($ctx)->id.'/image?variant=full';
         if (isset($ctx['group'])) {
             $surfaces[] = '/api/v1/wishlist/me?group='.$ctx['group']->id;
             $probes[] = '/api/v1/wishlist/groups/'.$ctx['group']->id.'/list';
@@ -280,6 +286,10 @@ class WishlistPrivacy
      */
     public static function captureApi(object $test, User $viewer, array $ctx): array
     {
+        if ($ctx['wish']->fresh()->image_path === null) {
+            Storage::fake('local');
+        }
+        self::ensureImage($ctx['wish']);
         $urls = self::apiUrls($ctx);
         $out = [];
         foreach ([...$urls['surfaces'], ...$urls['giverProbes']] as $url) {
@@ -291,6 +301,37 @@ class WishlistPrivacy
         }
 
         return $out;
+    }
+
+    /** Gives the wish a stored, ready picture on a fake disk (idempotent; the caller has faked the disk, so no real file is written). */
+    public static function ensureImage(Wish $wish): void
+    {
+        $wish = $wish->fresh();
+        if ($wish->image_status === 'ready' && $wish->image_path !== null && Storage::disk('local')->exists($wish->image_path)) {
+            return;
+        }
+        $full = "wish-images/{$wish->id}/canary-full.jpg";
+        $thumb = "wish-images/{$wish->id}/canary-thumb.jpg";
+        Storage::disk('local')->put($full, 'FULL-'.$wish->id);
+        Storage::disk('local')->put($thumb, 'THUMB-'.$wish->id);
+        $wish->forceFill(['image_path' => $full, 'thumb_path' => $thumb, 'image_source' => 'uploaded', 'image_status' => 'ready'])->save();
+    }
+
+    /**
+     * A wish with a ready picture on a shared-mode group list nobody of the scenario belongs to (found again by title, so repeated captures agree).
+     *
+     * @param  array<string, mixed>  $ctx
+     */
+    public static function hiddenWish(array $ctx): Wish
+    {
+        $wish = Wish::query()->where('title', 'Hidden group wish')->first();
+        if ($wish === null) {
+            $group = WishlistGroup::factory()->withMembers([User::factory()->withPreset(Preset::Parent)->create(['name' => 'Hanna Hidden'])])->shared()->create(['name' => 'Hidden group']);
+            $wish = Wish::factory()->forGroup($group)->create(['title' => 'Hidden group wish']);
+        }
+        self::ensureImage($wish);
+
+        return $wish;
     }
 
     /** The text a canary scan runs over: ISO timestamps removed so microsecond digits cannot collide. */

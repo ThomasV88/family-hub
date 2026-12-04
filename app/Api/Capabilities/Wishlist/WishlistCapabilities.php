@@ -18,6 +18,13 @@ use App\Api\Capabilities\Wishlist\Groups\DeleteGroup;
 use App\Api\Capabilities\Wishlist\Groups\LeaveGroup;
 use App\Api\Capabilities\Wishlist\Groups\SetGroupMembers;
 use App\Api\Capabilities\Wishlist\Groups\UpdateGroup;
+use App\Api\Capabilities\Wishlist\Images\DeleteWishImage;
+use App\Api\Capabilities\Wishlist\Images\GetLinkPreview;
+use App\Api\Capabilities\Wishlist\Images\GetLinkPreviewImage;
+use App\Api\Capabilities\Wishlist\Images\GetWishImage;
+use App\Api\Capabilities\Wishlist\Images\StartLinkPreview;
+use App\Api\Capabilities\Wishlist\Images\StartWishImageFetch;
+use App\Api\Capabilities\Wishlist\Images\UploadWishImage;
 use App\Api\Capabilities\Wishlist\Owner\CreateOccasion;
 use App\Api\Capabilities\Wishlist\Owner\CreateWish;
 use App\Api\Capabilities\Wishlist\Owner\DeleteOccasion;
@@ -40,7 +47,8 @@ use App\Api\Resources\Wishlist\Owner\OwnWishResource;
 /**
  * Wishlist (plan 17-14), split along the privacy boundary of the web module: Owner (and Groups) capabilities never touch
  * reservations, Giving capabilities are the only ones that do and answer 404 for anything the caller may not give to.
- * Images, link previews and the share target are not capabilities (see app/Api/Parity/wishlist.php). Input rules mirror the web FormRequests.
+ * Pictures and link previews (plan 17-35) live in the Images namespace: they use WishImageAccess and LinkPreviewService, never a reservation class.
+ * Only the share-target page is not a capability (see app/Api/Parity/wishlist.php). Input rules mirror the web FormRequests.
  */
 final class WishlistCapabilities implements CapabilityList
 {
@@ -342,6 +350,108 @@ final class WishlistCapabilities implements CapabilityList
                 rules: ['calendar' => ['required', 'string', 'in:sk,pl'], 'q' => ['nullable', 'string', 'max:40']],
                 covers: ['wishlist.namedays.search'],
                 readOnly: true,
+            ),
+
+            // ---- Pictures and link previews: visibility is WishImageAccess, server-side fetches use the strict `ai` throttle ----
+            new Capability(
+                name: 'wishlist_get_wish_image',
+                module: Module::Wishlist,
+                method: 'GET',
+                uri: 'wishlist/wishes/{wish}/image',
+                scopes: ['wishlist:read'],
+                level: AccessLevel::View,
+                handler: GetWishImage::class,
+                description: 'Download the picture of a wish the holder may see (own list, a managed list, a list they give to) as a JPEG attachment, variant full or thumb, never a URL. No picture, a hidden wish and an unknown id all answer 404. Outputs carry has_image.',
+                rules: ['variant' => ['required', 'string', 'in:full,thumb']],
+                params: ['wish' => 'int'],
+                covers: ['wishlist.images.show'],
+                readOnly: true,
+                responseType: 'file',
+                auditIds: $wishAudit,
+            ),
+            new Capability(
+                name: 'wishlist_upload_wish_image',
+                module: Module::Wishlist,
+                method: 'POST',
+                uri: 'wishlist/wishes/{wish}/image',
+                scopes: ['wishlist:write'],
+                level: AccessLevel::Edit,
+                handler: UploadWishImage::class,
+                description: 'Set the picture of a wish the holder may edit as multipart (image). Same size limit and content checks as the web (the file is sniffed and re-encoded); at most 20 uploads a minute per member. Answers id and has_image.',
+                rules: ['image' => ['sometimes']],
+                params: ['wish' => 'int'],
+                covers: ['wishlist.images.store'],
+                auditIds: $wishAudit,
+            ),
+            new Capability(
+                name: 'wishlist_delete_wish_image',
+                module: Module::Wishlist,
+                method: 'DELETE',
+                uri: 'wishlist/wishes/{wish}/image',
+                scopes: ['wishlist:write'],
+                level: AccessLevel::Edit,
+                handler: DeleteWishImage::class,
+                description: 'Remove the picture of a wish the holder may edit. Needs the delete grant on the token.',
+                params: ['wish' => 'int'],
+                covers: ['wishlist.images.destroy'],
+                destructive: true,
+                successStatus: 204,
+                auditIds: $wishAudit,
+            ),
+            new Capability(
+                name: 'wishlist_fetch_wish_image',
+                module: Module::Wishlist,
+                method: 'POST',
+                uri: 'wishlist/wishes/{wish}/image/fetch',
+                scopes: ['wishlist:write'],
+                level: AccessLevel::Edit,
+                handler: StartWishImageFetch::class,
+                description: 'Ask the server to look for a picture on the wish links (a server-side fetch of a remote address, so it uses the strict per-token limit of 10 an hour and 30 a day). Answers 202; poll the wish for has_image. A picture uploaded by hand is never replaced (409).',
+                params: ['wish' => 'int'],
+                covers: ['wishlist.images.fetch'],
+                throttle: 'ai',
+                successStatus: 202,
+                auditIds: $wishAudit,
+            ),
+            new Capability(
+                name: 'wishlist_start_link_preview',
+                module: Module::Wishlist,
+                method: 'POST',
+                uri: 'wishlist/link-preview',
+                scopes: ['wishlist:write'],
+                level: AccessLevel::Edit,
+                handler: StartLinkPreview::class,
+                description: 'Start a link preview (title, description, picture) for an http(s) url (a server-side fetch of a remote address, so it uses the strict per-token limit). Answers 202 with a token to poll.',
+                rules: ['url' => ['required', 'string', 'max:2048', 'regex:#^https?://\\S+$#i']],
+                covers: ['wishlist.link-preview.start'],
+                throttle: 'ai',
+                successStatus: 202,
+            ),
+            new Capability(
+                name: 'wishlist_get_link_preview',
+                module: Module::Wishlist,
+                method: 'GET',
+                uri: 'wishlist/link-preview',
+                scopes: ['wishlist:write'],
+                level: AccessLevel::Edit,
+                handler: GetLinkPreview::class,
+                description: 'Status and result of a link preview the holder started (token): status pending|done, title, description, has_image, failures. Results live 5 minutes; another member token answers 404.',
+                rules: ['token' => ['required', 'string', 'regex:/^[A-Za-z0-9]{40}$/']],
+                covers: ['wishlist.link-preview.show'],
+            ),
+            new Capability(
+                name: 'wishlist_get_link_preview_image',
+                module: Module::Wishlist,
+                method: 'GET',
+                uri: 'wishlist/link-preview/image',
+                scopes: ['wishlist:read'],
+                level: AccessLevel::View,
+                handler: GetLinkPreviewImage::class,
+                description: 'The thumbnail (JPEG) a finished link preview found, by token (read scope: a file download is always a read, and the token only opens the holder own preview). No thumbnail or another member token answers 404.',
+                rules: ['token' => ['required', 'string', 'regex:/^[A-Za-z0-9]{40}$/']],
+                covers: ['wishlist.link-preview.image'],
+                readOnly: true,
+                responseType: 'file',
             ),
 
             // ---- Giver side: the only capabilities that see or change reservations ----
