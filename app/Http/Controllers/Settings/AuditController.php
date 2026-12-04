@@ -42,10 +42,11 @@ class AuditController extends Controller
         }
 
         $entries = (new AuditQuery($filters))->paginate();
+        $creators = $this->creatorNames($entries->getCollection());
 
         return Inertia::render('Settings/Audit', [
             'sections' => SettingsSections::for($request->user()),
-            'entries' => $entries->getCollection()->map(fn (AuditEntry $e) => $this->present($e))->values(),
+            'entries' => $entries->getCollection()->map(fn (AuditEntry $e) => $this->present($e, $creators))->values(),
             'pagination' => ['page' => $entries->currentPage(), 'lastPage' => $entries->lastPage(), 'total' => $entries->total()],
             'members' => User::orderBy('name')->get(['id', 'name'])->map(fn ($u) => ['id' => $u->id, 'name' => $u->name])->values(),
             'groups' => AuditEvent::GROUPS,
@@ -59,8 +60,43 @@ class AuditController extends Controller
         ]);
     }
 
+    private const CREATOR_EVENTS = ['api_call', 'api_consent_recorded'];
+
+    /**
+     * One batched name lookup for the token creators on this page (names only, no N+1).
+     *
+     * @param  iterable<AuditEntry>  $entries
+     * @return array<int, string>
+     */
+    private function creatorNames(iterable $entries): array
+    {
+        $ids = [];
+        foreach ($entries as $entry) {
+            $creator = in_array($entry->event, self::CREATOR_EVENTS, true) ? ((array) $entry->meta)['creator'] ?? null : null;
+            if (is_int($creator) || (is_string($creator) && ctype_digit($creator))) {
+                $ids[(int) $creator] = true;
+            }
+        }
+
+        return $ids === [] ? [] : User::query()->whereKey(array_keys($ids))->pluck('name', 'id')->all();
+    }
+
+    /** The creator's name, only when somebody other than the actor created the token. The id itself is never exposed. */
+    private function creatorLabel(AuditEntry $entry, array $creators): ?string
+    {
+        if (! in_array($entry->event, self::CREATOR_EVENTS, true)) {
+            return null;
+        }
+        $creator = ((array) $entry->meta)['creator'] ?? null;
+        if (! (is_int($creator) || (is_string($creator) && ctype_digit($creator))) || (int) $creator === (int) $entry->actor_id) {
+            return null;
+        }
+
+        return $creators[(int) $creator] ?? null;
+    }
+
     /** Only the allowlisted shape: never subject content. */
-    private function present(AuditEntry $entry): array
+    private function present(AuditEntry $entry, array $creators = []): array
     {
         $event = AuditEvent::tryFrom($entry->event);
         $allowed = $event?->metaKeys() ?? [];
@@ -69,6 +105,8 @@ class AuditController extends Controller
         if (! empty($meta['bulk'])) {
             unset($meta['subject'], $meta['document']);
         }
+
+        $creatorLabel = $this->creatorLabel($entry, $creators);
 
         return [
             'id' => $entry->id,
@@ -80,6 +118,8 @@ class AuditController extends Controller
             'targetLabel' => $entry->target_label,
             'meta' => (object) $meta,
             'ip' => $entry->ip,
+            // Present only when a different member created the token the call was made with.
+            ...($creatorLabel !== null ? ['creatorLabel' => $creatorLabel] : []),
         ];
     }
 }
