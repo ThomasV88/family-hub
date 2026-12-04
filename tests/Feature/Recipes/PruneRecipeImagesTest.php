@@ -41,7 +41,8 @@ it('keeps referenced recipe photos, deletes old orphans and keeps fresh ones and
 
 it('has exactly one recipe photo location with an 8m limit and no extra 3m block', function () {
     $conf = file_get_contents(base_path('docker/nginx/snippets/laravel-locations.conf'));
-    expect(substr_count($conf, 'recipes/[0-9]+/photos'))->toBe(1);
+    // The web location plus its nested /api/v1 twin (plan 17-32).
+    expect(substr_count($conf, 'recipes/[0-9]+/photos'))->toBe(2);
     preg_match('#location ~ \^/recipes/\[0-9\]\+/photos\$ \{\s*client_max_body_size (\w+);#', $conf, $m);
-    expect($m[1] ?? null)->toBe('8m')->and(substr_count($conf, 'client_max_body_size 3m'))->toBe(1);
+    expect($m[1] ?? null)->toBe('8m')->and(substr_count($conf, 'client_max_body_size 3m'))->toBe(2);
 });

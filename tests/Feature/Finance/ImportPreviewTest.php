@@ -275,7 +275,9 @@ it('declares a 3m body limit for the import routes in the nginx snippet', functi
     $conf = (string) file_get_contents(base_path('docker/nginx/snippets/laravel-locations.conf'));
 
     expect($conf)->toContain('location ~ ^/finance/import(/preview)?$ {')
-        ->and(substr_count($conf, 'client_max_body_size 3m;'))->toBe(1);
+        // One limit for the web routes; the nested /api/v1 twin (plan 17-32) carries its own 3m limit.
+        ->and(substr_count($conf, 'client_max_body_size 3m;'))->toBe(2)
+        ->and(substr_count($conf, 'location ~ ^/api/v1/finance/import(/preview)?$ {'))->toBe(1);
 });
 
 it('never saves data-row content or client-forged text as a family-wide profile', function () {
