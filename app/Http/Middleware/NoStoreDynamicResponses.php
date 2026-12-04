@@ -22,6 +22,12 @@ class NoStoreDynamicResponses
             return $response;
         }
 
+        // The OAuth discovery documents (oauth.metadata.*) are public and set their own `public, max-age=300`. Errors on
+        // those routes stay no-store.
+        if (str_starts_with((string) $request->route()?->getName(), 'oauth.metadata.') && in_array($response->getStatusCode(), [200, 304], true)) {
+            return $response;
+        }
+
         $response->headers->set('Cache-Control', 'no-store, private');
 
         return $response;

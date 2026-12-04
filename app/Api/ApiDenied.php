@@ -2,7 +2,9 @@
 
 namespace App\Api;
 
+use App\Mcp\McpAuthChallenge;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -91,8 +93,16 @@ class ApiDenied extends RuntimeException
     }
 
     /** Uses the request locale (SetApiLocale): asking auth() here would start the web guard on a sessionless route. */
-    public function render(): JsonResponse
+    public function render(?Request $request = null): JsonResponse
     {
-        return response()->json($this->body(), $this->status(), $this->headers);
+        $response = response()->json($this->body(), $this->status(), $this->headers);
+
+        // The framework calls this method itself (before the registered renderers). On /mcp a 401 carries the OAuth
+        // challenge so MCP clients can discover the authorization server; built from APP_URL only.
+        if ($request !== null && $this->status() === 401 && $request->is('mcp', 'mcp/*')) {
+            $response->headers->set('WWW-Authenticate', McpAuthChallenge::forRequest($request));
+        }
+
+        return $response;
     }
 }
