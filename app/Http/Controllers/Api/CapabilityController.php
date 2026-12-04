@@ -23,7 +23,7 @@ class CapabilityController extends Controller
 
         // Resolved per call, not injected: the router keeps one controller instance per route, and the runner's scoped
         // dependencies (kill switch, gate) must be fresh for every request.
-        $result = app(CapabilityRunner::class)->run($capability, $request->user(), app(ApiContext::class), $this->input($request), $params);
+        $result = app(CapabilityRunner::class)->run($capability, $request->user(), app(ApiContext::class), $this->input($request), $params, $request->header('Idempotency-Key'));
 
         if ($result['file'] !== null) {
             $file = $result['file'];

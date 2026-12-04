@@ -11,6 +11,8 @@ return [
         'not_found' => 'Nenájdené.',
         'validation_failed' => 'Odoslané údaje nie sú platné.',
         'conflict' => 'Toto je v rozpore s aktuálnym stavom.',
+        'idempotency_conflict' => 'Tento idempotentný kľúč už bol použitý pre inú požiadavku.',
+        'idempotency_in_progress' => 'Rovnaká požiadavka sa ešte spracúva. Skúste to o chvíľu znova.',
         'locked' => 'Toto je teraz zamknuté.',
         'too_many_requests' => 'Príliš veľa požiadaviek. Skúste neskôr.',
         'server_error' => 'Niečo sa pokazilo. Nič sa nezmenilo.',

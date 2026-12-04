@@ -27,14 +27,16 @@ class CapabilityRunner
         private readonly AccessGate $gate,
         private readonly AuditLogger $audit,
         private readonly ApiAccess $access,
+        private readonly Idempotency $idempotency,
     ) {}
 
     /**
      * @param  array<string, mixed>  $input  body/query input
      * @param  array<string, mixed>  $params  route params (typed here)
+     * @param  mixed  $idempotencyKey  the Idempotency-Key header (REST) or idempotency_key argument (MCP), not a capability rule
      * @return array{status: int, body: array<string, mixed>, headers: array<string, string>, file: ?ApiFile}
      */
-    public function run(Capability $cap, User $user, ApiContext $ctx, array $input, array $params): array
+    public function run(Capability $cap, User $user, ApiContext $ctx, array $input, array $params, mixed $idempotencyKey = null): array
     {
         $locale = $user->preferredLocale();
         $ids = AuditIds::from($cap, $params);
@@ -74,14 +76,53 @@ class CapabilityRunner
         }
         $merged = [...$validator->validated(), ...$typed];
 
-        // 5. Audit BEFORE the handler. No try/catch on purpose: a failed write stops the call.
-        $this->auditCall($cap, $user, $ctx, 'allowed', AuditIds::from($cap, $merged));
+        // 5. Idempotency key: required over MCP for destructive and finance writes, optional otherwise. Ignored for reads and uploads.
+        $claimId = null;
+        $key = Idempotency::accepted($cap) ? $idempotencyKey : null;
+        $required = Idempotency::required($cap, $ctx);
+        if (($required && $key === null) || ($key !== null && ! Idempotency::validFormat($key))) {
+            $this->auditCall($cap, $user, $ctx, 'invalid', $ids);
 
-        // 6. The handler.
+            return $this->refuse(new ApiDenied('validation_failed', [], [$key === null ? 'idempotency_key.required' : 'idempotency_key.format']), $locale);
+        }
+
+        // 6. Audit BEFORE the handler. No try/catch around the audit on purpose: a failed write stops the call. Only the
+        // claim is released on the way out, so a retry is never stuck behind "in progress".
+        try {
+            if ($key !== null) {
+                $claim = $this->idempotency->claim($ctx, $cap, $key, $this->idempotency->hash($cap, $merged));
+                if ($claim['state'] !== 'claimed') {
+                    return $this->idempotentOutcome($cap, $user, $ctx, $claim, $merged, $locale);
+                }
+                $claimId = $claim['id'];
+            }
+            $this->auditCall($cap, $user, $ctx, 'allowed', AuditIds::from($cap, $merged));
+        } catch (Throwable $e) {
+            if ($claimId !== null) {
+                $this->idempotency->release($claimId);
+            }
+
+            throw $e;
+        }
+
+        // 7. The handler.
         try {
             $result = app($cap->handler)->handle($user, $merged);
         } catch (Throwable $e) {
+            if ($claimId !== null) {
+                $this->idempotency->release($claimId);
+            }
+
             return $this->refuse($this->mapped($e), $locale);
+        }
+
+        if ($claimId !== null && ! ($result instanceof ApiFile)) {
+            try {
+                $this->idempotency->complete($claimId, $cap->successStatus, $result);
+            } catch (Throwable $e) {
+                // The handler ran. The claim stays (a retry then gets "in progress" instead of running twice).
+                report($e);
+            }
         }
 
         if ($result instanceof ApiFile) {
@@ -89,6 +130,27 @@ class CapabilityRunner
         }
 
         return ['status' => $cap->successStatus, 'body' => $result, 'headers' => [], 'file' => null];
+    }
+
+    /**
+     * @param  array{state: string, status?: int, body?: array<string, mixed>}  $claim
+     * @param  array<string, mixed>  $merged
+     * @return array{status: int, body: array<string, mixed>, headers: array<string, string>, file: null}
+     */
+    private function idempotentOutcome(Capability $cap, User $user, ApiContext $ctx, array $claim, array $merged, ?string $locale): array
+    {
+        if ($claim['state'] === 'replay') {
+            $this->auditCall($cap, $user, $ctx, 'replayed', AuditIds::from($cap, $merged));
+
+            return ['status' => $claim['status'], 'body' => $claim['body'], 'headers' => [], 'file' => null];
+        }
+
+        $this->auditCall($cap, $user, $ctx, 'invalid', AuditIds::from($cap, $merged));
+
+        return $this->refuse(
+            $claim['state'] === 'conflict' ? new ApiDenied('idempotency_conflict') : new ApiDenied('idempotency_in_progress', ['Retry-After' => '2']),
+            $locale,
+        );
     }
 
     private function levelAllows(Capability $cap, User $user): bool

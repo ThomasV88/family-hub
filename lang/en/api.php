@@ -11,6 +11,8 @@ return [
         'not_found' => 'Not found.',
         'validation_failed' => 'The data sent is not valid.',
         'conflict' => 'This conflicts with the current state.',
+        'idempotency_conflict' => 'This idempotency key was already used for a different request.',
+        'idempotency_in_progress' => 'The same request is still running. Try again in a moment.',
         'locked' => 'This is locked right now.',
         'too_many_requests' => 'Too many requests. Try again later.',
         'server_error' => 'Something went wrong. Nothing was changed.',

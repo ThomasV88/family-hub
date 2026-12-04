@@ -24,6 +24,8 @@ class ApiDenied extends RuntimeException
         'not_found' => 404,
         'validation_failed' => 422,
         'conflict' => 409,
+        'idempotency_conflict' => 409,
+        'idempotency_in_progress' => 409,
         'locked' => 423,
         'too_many_requests' => 429,
         'server_error' => 500,
