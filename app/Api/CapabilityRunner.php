@@ -148,7 +148,7 @@ class CapabilityRunner
     private function auditCall(Capability $cap, User $user, ApiContext $ctx, string $outcome, array $ids): void
     {
         $this->audit->record(AuditEvent::ApiCall, $user, [
-            'via' => 'rest',
+            'via' => $ctx->via,
             'token' => $ctx->grant->getKey(),
             ...($ctx->grant->created_by_id !== null ? ['creator' => $ctx->grant->created_by_id] : []),
             'client' => $ctx->client,

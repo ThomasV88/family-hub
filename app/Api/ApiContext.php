@@ -17,7 +17,14 @@ final class ApiContext
         public readonly string $tokenId,
         public readonly array $scopes,
         public readonly string $client = 'personal',
+        public readonly string $via = 'rest',
     ) {}
+
+    /** The same call arriving through another transport (rest|mcp): only the audit `via` differs. */
+    public function withVia(string $via): self
+    {
+        return new self($this->grant, $this->tokenId, $this->scopes, $this->client, $via);
+    }
 
     /**
      * @param  list<string>  $tokenScopes  scopes carried by the token itself

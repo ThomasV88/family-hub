@@ -35,7 +35,7 @@ class ConsentAudit
         $ctx = app()->bound(ApiContext::class) ? app(ApiContext::class) : ApiContext::unbound();
         $module = str_starts_with($kind, 'health_') ? Module::Health : Module::Recipes;
         $meta = [
-            'via' => 'rest',
+            'via' => $ctx->via,
             'token' => $ctx->grant->getKey(),
             ...($ctx->grant->created_by_id !== null ? ['creator' => $ctx->grant->created_by_id] : []),
             'kind' => $kind,

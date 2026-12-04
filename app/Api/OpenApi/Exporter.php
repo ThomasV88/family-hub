@@ -125,10 +125,7 @@ final class Exporter
             $ok = ['description' => 'Done, no content'];
         } else {
             $item = $c->resource !== null ? ['$ref' => '#/components/schemas/'.$this->register($c->resource, $schemas)] : ['type' => 'object'];
-            $isList = $c->method === 'GET' && array_key_exists('limit', $c->rules);
-            $body = $isList
-                ? ['type' => 'object', 'properties' => ['data' => ['type' => 'array', 'items' => $item], 'next_cursor' => ['type' => ['string', 'null']]], 'required' => ['data', 'next_cursor']]
-                : ['type' => 'object', 'properties' => ['data' => $item], 'required' => ['data']];
+            $body = $this->envelope($c, $item);
             $ok = ['description' => $c->successStatus === 202 ? 'Accepted' : ($c->successStatus === 201 ? 'Created' : 'Success'), 'content' => [self::TEXT => ['schema' => $body]]];
         }
 
@@ -140,15 +137,48 @@ final class Exporter
         return $responses;
     }
 
-    /** @param class-string<ApiResource> $class @param array<string, mixed> $schemas */
-    private function register(string $class, array &$schemas): string
+    /**
+     * The success body of a capability with the resource schema inlined (no $ref), for MCP tool output schemas.
+     * Null when there is no JSON body (204, file).
+     *
+     * @return array<string, mixed>|null
+     */
+    public function responseSchema(Capability $c): ?array
     {
-        $name = str_replace('Resource', '', substr(strrchr($class, '\\') ?: '\\'.$class, 1));
+        if ($c->responseType === 'file' || $c->successStatus === 204) {
+            return null;
+        }
+        $item = $c->resource !== null ? $this->resourceSchema($c->resource) : ['type' => 'object'];
+
+        return $this->envelope($c, $item);
+    }
+
+    /** @param array<string, mixed> $item @return array<string, mixed> */
+    private function envelope(Capability $c, array $item): array
+    {
+        $isList = $c->method === 'GET' && array_key_exists('limit', $c->rules);
+
+        return $isList
+            ? ['type' => 'object', 'properties' => ['data' => ['type' => 'array', 'items' => $item], 'next_cursor' => ['type' => ['string', 'null']]], 'required' => ['data', 'next_cursor']]
+            : ['type' => 'object', 'properties' => ['data' => $item], 'required' => ['data']];
+    }
+
+    /** @param class-string<ApiResource> $class @return array<string, mixed> */
+    private function resourceSchema(string $class): array
+    {
         $properties = [];
         foreach ($class::schema() as $field => $type) {
             $properties[$field] = $this->fieldType($type, $class, $field);
         }
-        $schema = ['type' => 'object', 'properties' => $properties, 'required' => array_keys($properties)];
+
+        return ['type' => 'object', 'properties' => $properties, 'required' => array_keys($properties)];
+    }
+
+    /** @param class-string<ApiResource> $class @param array<string, mixed> $schemas */
+    private function register(string $class, array &$schemas): string
+    {
+        $name = str_replace('Resource', '', substr(strrchr($class, '\\') ?: '\\'.$class, 1));
+        $schema = $this->resourceSchema($class);
         if (isset($schemas[$name]) && $schemas[$name] !== $schema) {
             throw new LogicException("Two different resources share the schema name {$name} ({$class})");
         }

@@ -8,6 +8,7 @@ use App\Api\ApiAccessMode;
 use App\Api\ApiContext;
 use App\Api\Capability;
 use App\Api\CapabilityRunner;
+use App\Api\ConsentAudit;
 use App\Audit\AuditLogger;
 use App\Models\ApiGrant;
 use App\Models\AuditEntry;
@@ -214,4 +215,27 @@ test('error messages follow the token holders language', function () {
 
     expect($r['body']['error']['message'])->toBe(__('api.error.insufficient_scope', [], 'sk'))
         ->and($r['body']['error']['message'])->not->toBe(__('api.error.insufficient_scope', [], 'en'));
+});
+
+test('the audit via is rest by default and mcp with withVia', function () {
+    $user = crParent();
+    $ctx = crCtx($user, ['todo:read']);
+
+    crRun(crCap(), $user, $ctx);
+    crRun(crCap(), $user, $ctx->withVia('mcp'));
+
+    $vias = AuditEntry::where('event', 'api_call')->orderBy('id')->get()->map(fn ($r) => $r->meta['via'])->all();
+    expect($vias)->toBe(['rest', 'mcp'])
+        ->and($ctx->via)->toBe('rest')->and($ctx->withVia('mcp')->grant)->toBe($ctx->grant)
+        ->and($ctx->withVia('mcp')->scopes)->toBe($ctx->scopes);
+});
+
+test('consent audit rows carry the context via', function () {
+    $user = crParent();
+    $ctx = crCtx($user, ['health:write'])->withVia('mcp');
+    ApiContext::bind($ctx);
+
+    app(ConsentAudit::class)->within($user, 'health_ai_notice', null, 'ack', fn () => true);
+
+    expect(AuditEntry::where('event', 'api_consent_recorded')->sole()->meta['via'])->toBe('mcp');
 });
