@@ -40,3 +40,17 @@ it('renders the appearance page with the sections', function () {
     $this->actingAs(User::factory()->admin()->create())->get('/settings/appearance')->assertOk()->assertInertia(fn (Assert $p) => $p
         ->component('Settings/Appearance')->has('sections'));
 });
+
+it('lists Connected apps for an admin and a member with API access, and for nobody else', function () {
+    $keys = fn (User $u) => collect($this->actingAs($u)->get('/settings')->assertOk()->viewData('page')['props']['sections'])->pluck('key')->values();
+
+    expect($keys(User::factory()->admin()->create())->all())->toContain('connected_apps');
+    expect($keys(User::factory()->create(['api_access' => true]))->all())->toContain('connected_apps');
+    expect($keys(User::factory()->create(['api_access' => false]))->all())->not->toContain('connected_apps');
+});
+
+it('places Connected apps after API access for an admin', function () {
+    $keys = collect($this->actingAs(User::factory()->admin()->create())->get('/settings')->assertOk()->viewData('page')['props']['sections'])->pluck('key')->values();
+
+    expect($keys->search('connected_apps'))->toBe($keys->search('api_access') + 1);
+});

@@ -54,7 +54,7 @@
       "id": "api-tokens",
       "title": "A token sees exactly what its holder may see",
       "blocks": [
-        { "type": "p", "text": "An API token (see [API access](api-access#what)) acts as the member it was created for and sees exactly what that member may see in the app, never more. Health and Finances are included only if their boxes were ticked when the token was created and that member personally has access to them. Rules such as a wish reservation staying hidden from the list owner apply to a token too." }
+        { "type": "p", "text": "An API token (see [API access](api-access#what)) acts as the member it was created for and sees exactly what that member may see in the app, never more. Health and Finances are included only if their boxes were ticked when the token was created and that member personally has access to them. Rules such as a wish reservation staying hidden from the list owner apply to a token too. An AI assistant connected through [Connecting an AI assistant](connected-apps#what) works the same way: it sees only what the member sees in the app **and** only what was ticked on the consent screen. Health and Finances are separate boxes and are off by default, and deleting is a separate opt-in. The assistant can be disconnected at any time in Settings > Connected apps." }
       ]
     }
   ]

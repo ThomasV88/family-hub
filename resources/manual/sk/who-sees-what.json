@@ -54,7 +54,7 @@
       "id": "api-tokens",
       "title": "Token vidí presne to, čo smie jeho držiteľ",
       "blocks": [
-        { "type": "p", "text": "API token (pozrite [API prístup](api-access#what)) koná ako člen, pre ktorého bol vytvorený, a vidí presne to, čo tento člen smie vidieť v aplikácii, nikdy viac. Zdravie a Financie sú zahrnuté, iba ak boli ich políčka pri vytvorení tokenu zaškrtnuté a tento člen k nim má osobne prístup. Pravidlá, napríklad že rezervácia želania zostane skrytá pred majiteľom zoznamu, platia aj pre token." }
+        { "type": "p", "text": "API token (pozrite [API prístup](api-access#what)) koná ako člen, pre ktorého bol vytvorený, a vidí presne to, čo tento člen smie vidieť v aplikácii, nikdy viac. Zdravie a Financie sú zahrnuté, iba ak boli ich políčka pri vytvorení tokenu zaškrtnuté a tento člen k nim má osobne prístup. Pravidlá, napríklad že rezervácia želania zostane skrytá pred majiteľom zoznamu, platia aj pre token. AI asistent pripojený podľa [Pripojenie AI asistenta](connected-apps#what) funguje rovnako: vidí len to, čo člen vidí v aplikácii, **a** len to, čo bolo zaškrtnuté na obrazovke súhlasu. Zdravie a Financie sú samostatné polia a sú predvolene vypnuté, mazanie je samostatný súhlas. Asistenta možno kedykoľvek odpojiť v Nastavenia > Pripojené aplikácie." }
       ]
     }
   ]

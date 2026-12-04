@@ -1,0 +1,136 @@
+{
+  "id": "connected-apps",
+  "category": "account",
+  "order": 66,
+  "title": "Connecting an AI assistant",
+  "summary": "How to let an assistant such as ChatGPT or Claude work with your family hub as you: who can connect, what you agree to, what it can and cannot do, and how to disconnect it.",
+  "covers": ["settings:connected_apps"],
+  "sections": [
+    {
+      "id": "what",
+      "title": "What connecting an assistant means",
+      "blocks": [
+        { "type": "p", "text": "An AI assistant such as ChatGPT or Claude can work with your family hub through a connector (MCP). It acts **as you**, with your own live permissions: it sees only what you see in the app and can change only what you can change, and only in the parts you agreed to when connecting." },
+        { "type": "list", "items": [
+          "It can read and change **Tasks, Shopping, Recipes and the Wishlist** if you allow it. These are ticked by default.",
+          "**Health** and **Finances** are private and are **off by default**. They are separate boxes: allowing one does not allow the other.",
+          "**Deleting** is a separate opt-in, also off by default, and works only in the parts where you allowed writing.",
+          "It cannot do what you cannot do. If your access is reduced later, the assistant loses it at once."
+        ] },
+        { "type": "warning", "text": "Warning: an assistant that reads text from outside (web pages, e-mails, messages, documents) can be steered by instructions hidden in that text. This is called prompt injection. Keep Health, Finances and deleting switched off unless you really need them, and disconnect the assistant if it behaves strangely." }
+      ]
+    },
+    {
+      "id": "who-can",
+      "title": "Who can connect",
+      "blocks": [
+        { "type": "p", "text": "Only members who have the **API access** permission, which the administrator grants in Settings > Members, and the administrator themselves. No role or preset gives it automatically. Members who cannot sign in, such as children without a sign-in, can never connect an assistant. If you have the permission, [Settings > Connected apps](/settings/connected-apps) is in your Settings." }
+      ]
+    },
+    {
+      "id": "connect-chatgpt",
+      "title": "Connecting from ChatGPT",
+      "blocks": [
+        { "type": "steps", "title": "Where to click", "items": [
+          "In ChatGPT, add a custom connector (an app that uses MCP) in its settings.",
+          "As the server address enter `https://YOUR-ADDRESS/mcp`, where YOUR-ADDRESS is the address of your family hub.",
+          "ChatGPT opens the family hub. Sign in if you are asked to.",
+          "Check the **consent screen** (see **What you agree to**) and press **Allow**."
+        ] },
+        { "type": "tip", "text": "Inside the built-in browser of an app, signing in with Google may be refused. Then sign in with your e-mail and password, or open the connection in Safari or Chrome." }
+      ]
+    },
+    {
+      "id": "connect-claude",
+      "title": "Connecting from Claude",
+      "blocks": [
+        { "type": "steps", "title": "Where to click", "items": [
+          "In Claude, add a custom connector in its settings.",
+          "As the server address enter `https://YOUR-ADDRESS/mcp`.",
+          "Claude opens the family hub. Sign in if you are asked to.",
+          "Check the **consent screen** and press **Allow**."
+        ] },
+        { "type": "tip", "text": "If Google sign-in is refused in an app's built-in browser, use your e-mail and password, or open the connection in Safari or Chrome." }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "What you agree to",
+      "blocks": [
+        { "type": "p", "text": "Before anything is connected the family hub always shows a consent screen. It names the assistant and the address it will return to, and lists the parts of the app with **Read** and **Write** boxes. Check the address and the name: if you did not start a connection, press **Deny**." },
+        { "type": "list", "items": [
+          "**Default**: Tasks, Shopping, Recipes and Wishlist, read and write. Nothing else.",
+          "**Sensitive data**: Finances and Health are shown separately and are **unticked**. Health has its own box for documents. Tick them only if the assistant really needs them.",
+          "**Allow deleting**: unticked, and it needs a Write box. Without it the assistant can never delete anything.",
+          "A part of the app you have no access to cannot be ticked.",
+          "**Confirming it is you**: if you tick Finances, Health, Health documents or deleting, the family hub asks you to confirm your identity again (password or code) before you can allow. This does not apply to the default boxes.",
+          "**E-mail**: every time you allow a connection, you receive an e-mail naming the assistant and what it may do, so a connection you did not make does not go unnoticed."
+        ] },
+        { "type": "p", "text": "You can connect the same assistant again with different boxes. The new connection replaces the old one." }
+      ]
+    },
+    {
+      "id": "what-it-can-do",
+      "title": "What an assistant can and cannot do",
+      "blocks": [
+        { "type": "table", "caption": "What an assistant can do", "columns": ["Part", "It can", "It cannot"], "rows": [
+          ["Tasks", "List, read, add, change, complete and skip tasks; list members", "Delete, unless you allowed deleting"],
+          ["Shopping", "Read and add lists and items, tick items, copy and finish a list", "E-mail a list; delete, unless you allowed deleting"],
+          ["Recipes", "Read, add and change recipes, mark favourites, add a recipe to a shopping list", "Upload recipe photos or import recipes; delete, unless allowed"],
+          ["Wishlist", "Read lists and occasions, add and change wishes, reserve, cancel a reservation, mark received", "Handle pictures; delete, unless allowed. Surprises stay hidden from the list owner as in the app"],
+          ["Finances", "Only if ticked: read accounts, categories, recurring items and overview, add and change a transaction", "Import bank files, change budgets, categories or recurring rules, handle bills"],
+          ["Health", "Only if ticked: read people, records and the emergency card, add and change allergies, medications, vaccinations and visits, read document text if Documents is ticked", "Delete anything, upload files, run AI, confirm results or give consents"]
+        ] },
+        { "type": "list", "items": [
+          "Some things are available only to programs that use the REST API (see [API access](api-access#using-the-api)), never to an assistant: files and photos, uploads, AI runs, imports and multi-step wizards, deleting health data, and confirmation or consent steps.",
+          "Sharing and administration are only in the app.",
+          "An assistant cannot e-mail a shopping list. A program using the API can, and it then uses the same hourly and daily list e-mail budget as the app: both count together."
+        ] }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Staying safe",
+      "blocks": [
+        { "type": "list", "items": [
+          "Deleting and changing money are protected against accidental repeats: if the assistant sends the same action twice, it happens only once.",
+          "Everything an assistant does is recorded in the Audit log as an action by its member through an assistant. The content of records is never logged.",
+          "An assistant has the same call limits as the API, so it cannot flood the app.",
+          "Give an assistant only what it needs. Leave Health, Finances and deleting off unless you need them, because of prompt injection (see the warning above).",
+          "If you are unsure about a connection, disconnect it. You lose nothing: you can connect again at any time."
+        ] }
+      ]
+    },
+    {
+      "id": "disconnect",
+      "title": "Disconnecting and what stops an assistant",
+      "blocks": [
+        { "type": "steps", "title": "Where to click", "items": [
+          "Open [Settings > Connected apps](/settings/connected-apps).",
+          "Find the assistant in the list. It shows what it may do and when it was last used.",
+          "Press **Disconnect**, then confirm with **Disconnect assistant**."
+        ] },
+        { "type": "p", "text": "You can withdraw your consent like this at any time. The assistant stops working at once. Disconnected connections stay in the list for about 30 days." },
+        { "type": "list", "items": [
+          "The administrator sees the connections of all members and can use **Disconnect all assistants**. Personal API tokens are not affected by it.",
+          "**Disconnect all** in [API access](api-access#list-revoke) disconnects assistants too.",
+          "An assistant also stops at once when the administrator removes your API access, when the API switch is off (the **API access** kill switch or **AI assistants (API access)** in the permissions), when you can no longer sign in, or when you lose access to a part of the app (it then loses that part only).",
+          "If an old connection token is used a second time after it was renewed, the family hub disconnects that connection as a precaution."
+        ] }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If something does not work",
+      "blocks": [
+        { "type": "list", "items": [
+          "**The assistant says the session expired or asks to sign in again**: the connection was disconnected or has expired. Remove the connector in the assistant and connect again.",
+          "**A page says to ask your administrator**: you do not have the AI assistants (API access) permission. Ask the administrator to grant it in Settings > Members.",
+          "**A tool or part is missing**: it was not ticked on the consent screen, or you have no access to it in the app. Connect again and tick it, if you want it.",
+          "**The confirmation of your identity keeps appearing**: it is needed for Finances, Health and deleting. Confirm with your password or code.",
+          "**Google sign-in fails inside the assistant app**: use your e-mail and password, or open the connection in Safari or Chrome."
+        ] }
+      ]
+    }
+  ]
+}
