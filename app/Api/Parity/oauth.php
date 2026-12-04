@@ -6,5 +6,11 @@
  * never family data operations (those are capabilities).
  */
 return [
-    'excluded' => [],
+    'excluded' => [
+        'oauth.metadata.protected_resource' => 'OAuth discovery/registration protocol endpoint for connecting assistants, not a family data operation',
+        'oauth.metadata.protected_resource_mcp' => 'OAuth discovery/registration protocol endpoint for connecting assistants, not a family data operation',
+        'oauth.metadata.authorization_server' => 'OAuth discovery/registration protocol endpoint for connecting assistants, not a family data operation',
+        'oauth.metadata.authorization_server_mcp' => 'OAuth discovery/registration protocol endpoint for connecting assistants, not a family data operation',
+        'oauth.register' => 'OAuth discovery/registration protocol endpoint for connecting assistants, not a family data operation',
+    ],
 ];
