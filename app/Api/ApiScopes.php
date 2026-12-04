@@ -14,6 +14,9 @@ final class ApiScopes
 
     public const DELETE = 'delete';
 
+    /** The single OAuth scope of /mcp. Registered with Passport for OAuth clients only; never a personal-token scope. */
+    public const MCP_USE = 'mcp:use';
+
     public static function read(Module $module): string
     {
         return $module->value.':read';
@@ -79,6 +82,17 @@ final class ApiScopes
 
         // Keep the published order of all().
         return array_replace(array_flip(self::all()), $out);
+    }
+
+    /**
+     * What Passport knows: the REST vocabulary plus `mcp:use`. isKnown() deliberately stays on all(), so a personal
+     * token can never carry `mcp:use`.
+     *
+     * @return array<string, string>
+     */
+    public static function passportScopes(): array
+    {
+        return self::descriptions() + [self::MCP_USE => 'Use the Family Hub MCP server'];
     }
 
     /** @return list<Module> in the published order */

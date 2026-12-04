@@ -40,10 +40,12 @@ test('the ensure-client command is idempotent and prints no secret', function ()
         ->and($out)->toContain($personal->first()->id)->not->toContain((string) $personal->first()->secret);
 });
 
-test('no oauth routes are registered', function () {
-    $uris = collect(Route::getRoutes()->getRoutes())->map->uri()->filter(fn ($u) => str_starts_with($u, 'oauth'));
+test("Passport's own routes are never registered", function () {
+    $routes = collect(Route::getRoutes()->getRoutes());
+    $forbidden = ['oauth/clients', 'oauth/scopes', 'oauth/personal-access-tokens', 'oauth/tokens', 'oauth/token/refresh', 'oauth/device', 'oauth/device/code', 'oauth/device/authorize'];
 
-    expect($uris)->toBeEmpty();
+    expect($routes->map->getName()->filter(fn ($n) => is_string($n) && str_starts_with($n, 'passport.')))->toBeEmpty()
+        ->and($routes->map->uri()->filter(fn ($u) => in_array(preg_replace('#/\{[^}]+\}#', '', $u), $forbidden, true)))->toBeEmpty();
 });
 
 test('the app boots and answers /up when the key directory is empty', function () {
@@ -150,5 +152,5 @@ test('the private key passes Passport permission validation as the container use
 });
 
 test('the scope vocabulary registered with Passport is the ApiScopes one', function () {
-    expect(Passport::scopeIds())->toBe(ApiScopes::all());
+    expect(Passport::scopeIds())->toBe(array_keys(ApiScopes::passportScopes()));
 });

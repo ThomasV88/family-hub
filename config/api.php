@@ -9,7 +9,8 @@ return [
     'keys_path' => env('PASSPORT_KEYS_PATH', storage_path()),
 
     // Lifetimes in force between explicit mints and for the OAuth flow of phase 18.
-    'access_token_minutes' => (int) env('API_ACCESS_TOKEN_MINUTES', 60),
+    // Staging gets 2-minute access tokens by default so the refresh path is exercised constantly (APP_ENV=staging).
+    'access_token_minutes' => (int) env('API_ACCESS_TOKEN_MINUTES', env('APP_ENV') === 'staging' ? 2 : 60),
     'refresh_token_days' => (int) env('API_REFRESH_TOKEN_DAYS', 30),
     'personal_default_days' => (int) env('API_PERSONAL_DEFAULT_DAYS', 30),
 
@@ -31,6 +32,12 @@ return [
         'ai_hour' => 10,
         'ai_day' => 30,
         'unauthenticated' => 30,
+    ],
+
+    // The MCP transport (plan 18-07): result size cap and the per-grant request limit.
+    'mcp' => [
+        'max_result_bytes' => 65536,
+        'transport_per_minute' => 240,
     ],
 
 ];
