@@ -618,7 +618,25 @@ Plans:
   3. Access tokens are short-lived and refresh tokens rotate, with reuse of an old refresh token revoking the grant; the user sees connected apps in settings and revoking one stops it immediately, and the admin can disconnect all assistants with one action
   4. `/mcp` answers `initialize`, `notifications/initialized`, `tools/list` and `tools/call` over stateless Streamable HTTP; the tool list shows only what the token's scopes allow, with static descriptions (snapshot test), input and output schemas, read-only and destructive hints, pagination and size caps, and actionable errors
   5. Destructive and financial writes need an idempotency key or two-step confirmation; on staging the feature runs inside the existing app with no new container, the Cloudflare WAF skips `/mcp`, `/oauth/*` and `/.well-known/*`, the service worker never touches them and Passport keys live in a secret mount
-**Plans**: TBD
+**Plans:** 15 plans
+
+Plans:
+- [ ] 18-01-PLAN.md — laravel/mcp pinned, config/oauth.php, `mcp:use` registered with Passport, staging TTL 2 min, oauth/mcp groups, JSON errors and the /mcp 401 challenge, test wrapper script
+- [ ] 18-02-PLAN.md — api_grants OAuth columns, oauth_client_profiles, users.api_access + mayUseApi, refresh rotated_at, audit events with labels, ApiParity areas
+- [ ] 18-03-PLAN.md — nginx /mcp /oauth /.well-known without access log, service-worker bypass, smoke script, runbook with Cloudflare owner actions (WAF skip, Bot Fight Mode, no Access)
+- [ ] 18-04-PLAN.md — OAuth grant ledger (lookup by member+client, revoke paths, disconnect all), OAuth tokens on REST, API access permission (access:api, access:bearer, service, permissions save, staging seed)
+- [ ] 18-05-PLAN.md — MCP tools from the registry: exclusion manifest with invariants (64 tools), visibility, schemas and hints, runner via=mcp, shared throttle, size caps, snapshot generator
+- [ ] 18-06-PLAN.md — discovery metadata and restricted DCR (allowlist, limits, cap, prune), client registry, oauth:client:create
+- [ ] 18-07-PLAN.md — /mcp route and controller (stateless POST, 405, Origin, mcp:use), protocol, sessionless, audit and role x scope x module matrix over MCP
+- [ ] 18-08-PLAN.md — own authorize/approve/deny (S256 only, state, resource, API access gate, always consent, narrowing, re-auth, Inertia::location), grant e-mail, login round trips
+- [ ] 18-09-PLAN.md — idempotency keys: mandatory for destructive and finance MCP writes, optional elsewhere and on REST (MCP-04)
+- [ ] 18-10-PLAN.md — consent page, OAuth error page, login hint, API access toggle in permissions, help tips en/sk/pl
+- [ ] 18-11-PLAN.md — token endpoint, rotating refresh tokens with grace and reuse detection, full end-to-end flow test
+- [ ] 18-12-PLAN.md — Settings > Connected apps (member and admin, disconnect one/all), strings and help tips
+- [ ] 18-13-PLAN.md — Settings entry and manual (new connected-apps topic, api-access, admin, who-sees-what) in en/sk/pl
+- [ ] 18-14-PLAN.md — secret-leak scan, sessionless proofs, kill-switch/revocation suite, cached routes/config run
+- [ ] 18-15-PLAN.md — final gate (full suites, cached runs, generators, check scripts, local smoke) and owner-action summary
+
 **UI hint**: yes
 **Notes**: Research flag, needs deeper research during planning. Timeboxed spikes first: registry-generated tools in laravel/mcp, consent-time scope narrowing, client registration per platform, Passport specifics, current ChatGPT and Claude connector docs, edge checks. The Cloudflare rule is set by the owner in the dashboard. The user documentation rule from CLAUDE.md applies to the consent screen and connected apps.
 

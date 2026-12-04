@@ -500,15 +500,15 @@ Sampling: per task `pest <new files> --compact`; per wave the Oauth+Mcp+Api dire
 | A9 | Limiter keyed by client id behind shared egress IPs is better than IP | Pitfall 15 | tune after staging |
 | A10 | slopcheck not run; packages trusted by provenance | Stack | planner may add a human-verify gate if policy demands |
 
-## Open Questions (for the owner)
+## Open Questions (RESOLVED)
 
-1. **Cloudflare:** which plan, and is Bot Fight Mode on? (Decides turning it off vs IP Access Allow rules; you must set the WAF skip rule and verify no Access policy covers `/mcp`, `/oauth/*`, `/.well-known/*`.)
-2. **Registration:** accept the public restricted DCR endpoint (recommended, zero manual steps, the default of both platforms), or prefer pre-registered clients only (more manual steps, no public registration)?
-3. **Default consent ticks:** non-sensitive modules read+write ticked, delete/finance/health unticked: right?
-4. **Health via MCP:** keep health record deletes, document uploads, AI runs and human verification REST-only (recommended)? Should `health_update_*` be tools at all (-4 tools)?
-5. **OAuth tokens on REST:** allow (recommended) or restrict OAuth tokens to `/mcp` only?
-6. **API access default:** stays off for every preset; should the staging demo parent have it on for acceptance (recommended)?
-7. **ChatGPT plan:** is the plan able to add a custom MCP server and run write tools on the iPhone app? (Needed for phase 19.)
+1. **Cloudflare:** which plan, and is Bot Fight Mode on? RESOLVED for planning: owner action, handled in docs/ops/server.md (18-03) and phase 19.
+2. **Registration:** RESOLVED: our own restricted DCR is the default (exact platform redirect allowlist, public clients only, rate limit, cap and prune, display name from our config via `oauth_client_profiles`), plus `oauth:client:create` so DCR can be switched off later; no CIMD and no `iss` in this phase.
+3. **Default consent ticks:** RESOLVED: Todo, Shopping, Recipes and Wishlist read+write ON; delete, finance and health OFF.
+4. **Health via MCP:** RESOLVED: tools only for reading records, adding and updating records; health deletes, file download/upload, AI runs, attestation steps (`health_verify_*`, `health_set_ai_consent`) and import/batch wizards stay REST-only; manifest `app/Api/Parity/mcp-exclusions.php` with hard invariants.
+5. **OAuth tokens on REST:** RESOLVED: OAuth tokens work on both `/mcp` and `/api` (same scopes, levels, audit, throttles, kill switch).
+6. **API access default:** RESOLVED: boolean `users.api_access` default false, no preset grants it, the admin always has it, turning it off revokes the member's OAuth grants; the staging demo parent gets it ON (staging seed only).
+7. **ChatGPT plan:** RESOLVED for planning: owner action, handled in docs/ops/server.md and phase 19.
 
 ## Sources
 
