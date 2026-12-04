@@ -189,6 +189,11 @@ class SensitiveRoutes
         foreach (Route::getRoutes() as $route) {
             $uri = ltrim($route->uri(), '/');
             $name = (string) $route->getName();
+            // REST API capability routes (api.*) are gated by the capability pipeline (token scopes, the sensitive switch,
+            // per-module levels) and covered by tests/Feature/Api, not by the session gate.
+            if (str_starts_with($name, 'api.') && in_array('capability', $route->gatherMiddleware(), true)) {
+                continue;
+            }
             $looks = preg_match('#^(finance|health|medical)(/|$)#', $uri) === 1
                 || preg_match('/finance|health|medical/', $name) === 1
                 || self::inSensitiveNamespace($route);

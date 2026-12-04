@@ -187,14 +187,19 @@ const MD_STORE_USERS = [
     'Medical/Queries/AiReviewQuery.php',
     'Medical/Queries/UploadBatchJobQuery.php',
     'Medical/Queries/UploadBatchQuery.php',
+    // REST API capabilities (phase 17): same store, same methods as the web document controller.
+    'Api/Capabilities/Health/DeleteDocument.php',
+    'Api/Capabilities/Health/DocumentFile.php',
+    'Api/Capabilities/Health/DocumentPage.php',
+    'Api/Capabilities/Health/UploadDocument.php',
 ];
 
 /** Store method => the only files that may call it (path relative to app/). */
 const MD_STORE_METHODS = [
-    'put' => ['Http/Controllers/Health/DocumentController.php'],
-    'delete' => ['Http/Controllers/Health/DocumentController.php', 'Console/Commands/PruneMedicalOrphans.php', 'Medical/Queries/UploadBatchJobQuery.php', 'Medical/Queries/UploadBatchQuery.php'],
+    'put' => ['Http/Controllers/Health/DocumentController.php', 'Api/Capabilities/Health/UploadDocument.php'],
+    'delete' => ['Http/Controllers/Health/DocumentController.php', 'Api/Capabilities/Health/UploadDocument.php', 'Api/Capabilities/Health/DeleteDocument.php', 'Console/Commands/PruneMedicalOrphans.php', 'Medical/Queries/UploadBatchJobQuery.php', 'Medical/Queries/UploadBatchQuery.php'],
     'deleteSubjectDirectory' => ['Medical/Queries/SubjectQuery.php', 'Console/Commands/PruneMedicalOrphans.php'],
-    'absolutePath' => ['Http/Controllers/Health/DocumentController.php', 'Medical/Queries/AiReviewQuery.php'],
+    'absolutePath' => ['Http/Controllers/Health/DocumentController.php', 'Medical/Queries/AiReviewQuery.php', 'Api/Capabilities/Health/DocumentFile.php', 'Api/Capabilities/Health/DocumentPage.php'],
     'files' => ['Console/Commands/PruneMedicalOrphans.php'],
     'subjectDirectories' => ['Console/Commands/PruneMedicalOrphans.php'],
     'copyTo' => ['Medical/Ai/RunExtractionJob.php'],

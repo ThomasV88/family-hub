@@ -50,8 +50,9 @@ it('keeps finance table names inside the query layer, the scope and the models',
         fhTblFiles(''),
         '/finance_(accounts|account_members|categories|transactions|recurring|recurring_matches|match_rejections|budgets|import_profiles|import_batches|import_rows)\b/',
         // SettingsSections only names the settings route, section key and label for the admin account screen.
+        // Api/Parity/core.php lists the settings.finance_accounts.* ROUTE NAMES as excluded from the API (names only, no query).
         // StagingAudit (single-file allowlist entry) names the finance tables in its non-synthetic-data rules only.
-        fn (string $rel) => $fhTblInQueries($rel) || $rel === 'Finance/Visibility.php' || $rel === 'Support/SettingsSections.php' || $rel === 'Console/Commands/StagingAudit.php' || (bool) preg_match('#^Models/Finance[A-Za-z]*\.php$#', $rel),
+        fn (string $rel) => $fhTblInQueries($rel) || $rel === 'Finance/Visibility.php' || $rel === 'Support/SettingsSections.php' || $rel === 'Console/Commands/StagingAudit.php' || $rel === 'Api/Parity/core.php' || (bool) preg_match('#^Models/Finance[A-Za-z]*\.php$#', $rel),
     );
     expect($bad)->toBe([]);
 });
