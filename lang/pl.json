@@ -642,7 +642,7 @@
             "intro": "Asystenci AI połączeni przez Ciebie z FamilyHUB. Każdy może robić tylko to, na co zezwoliłeś(-aś) przy łączeniu i na co pozwala Twój własny dostęp. Każde połączenie możesz w dowolnej chwili odłączyć.",
             "intro_admin": "Asystenci AI połączeni przez członków rodziny. Możesz odłączyć każdego z nich.",
             "empty_heading": "Brak połączonych asystentów",
-            "empty_body": "Nie ma połączonych asystentów. Aby połączyć jednego, dodaj Family Hub w ChatGPT lub Claude i zaloguj się, gdy zostaniesz o to poproszony(-a).",
+            "empty_body": "Nie ma połączonych asystentów. Aby połączyć jednego, dodaj FamilyHUB w ChatGPT lub Claude i zaloguj się, gdy zostaniesz o to poproszony(-a).",
             "active_title": "Aktywne",
             "revoked_title": "Odłączone w ciągu ostatnich 30 dni",
             "list_label": "Połączeni asystenci",

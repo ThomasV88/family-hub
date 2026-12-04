@@ -642,7 +642,7 @@
             "intro": "AI assistants you have connected to FamilyHUB. Each one can only do what you allowed when connecting and what your own access allows. You can disconnect any of them at any time.",
             "intro_admin": "AI assistants connected by family members. You can disconnect any of them.",
             "empty_heading": "No assistants connected",
-            "empty_body": "No assistants are connected. To connect one, add Family Hub in ChatGPT or Claude and sign in when asked.",
+            "empty_body": "No assistants are connected. To connect one, add FamilyHUB in ChatGPT or Claude and sign in when asked.",
             "active_title": "Active",
             "revoked_title": "Disconnected in the last 30 days",
             "list_label": "Connected assistants",

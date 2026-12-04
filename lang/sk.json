@@ -642,7 +642,7 @@
             "intro": "AI asistenti, ktorých ste pripojili k FamilyHUB. Každý môže robiť iba to, čo ste povolili pri pripojení a čo dovoľuje váš vlastný prístup. Ktorékoľvek pripojenie môžete kedykoľvek odpojiť.",
             "intro_admin": "AI asistenti pripojení členmi rodiny. Môžete odpojiť ktoréhokoľvek z nich.",
             "empty_heading": "Žiadni pripojení asistenti",
-            "empty_body": "Nie sú pripojení žiadni asistenti. Ak chcete jedného pripojiť, pridajte Family Hub v ChatGPT alebo Claude a prihláste sa, keď sa to od vás vyžiada.",
+            "empty_body": "Nie sú pripojení žiadni asistenti. Ak chcete jedného pripojiť, pridajte FamilyHUB v ChatGPT alebo Claude a prihláste sa, keď sa to od vás vyžiada.",
             "active_title": "Aktívne",
             "revoked_title": "Odpojené za posledných 30 dní",
             "list_label": "Pripojení asistenti",
