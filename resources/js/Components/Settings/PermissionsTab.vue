@@ -8,6 +8,7 @@ import UiSelect from '../ui/UiSelect.vue';
 import UiButton from '../ui/UiButton.vue';
 import UiAlert from '../ui/UiAlert.vue';
 import UiTag from '../ui/UiTag.vue';
+import UiCheckbox from '../ui/UiCheckbox.vue';
 import PermissionSelect from './PermissionSelect.vue';
 import { MODULE_KEYS, applyPreset } from '../../Settings/presets.js';
 import HelpTip from '../ui/HelpTip.vue';
@@ -25,10 +26,18 @@ const preset = ref(presetKeys.value[0] ?? '');
 const applied = ref(false);
 const failed = ref(false);
 
-const current = () => Object.fromEntries(MODULE_KEYS.map((key) => [key, props.member.access?.[key] ?? 'none']));
+// api_access ("AI assistants") travels with the six levels in the same save; presets only ever touch the levels.
+const current = () => ({
+    ...Object.fromEntries(MODULE_KEYS.map((key) => [key, props.member.access?.[key] ?? 'none'])),
+    api_access: Boolean(props.member.api_access),
+});
 const form = useForm(current());
 
-const dirty = computed(() => MODULE_KEYS.some((key) => form[key] !== (props.member.access?.[key] ?? 'none')));
+const dirty = computed(
+    () => MODULE_KEYS.some((key) => form[key] !== (props.member.access?.[key] ?? 'none')) || form.api_access !== Boolean(props.member.api_access),
+);
+// A member without a sign-in (a child) cannot connect an assistant: no switch. Administrators always can.
+const showApiAccess = computed(() => !props.member.isChild);
 watch(dirty, (value) => emit('dirty', value), { immediate: true });
 // A saved page reload brings new access levels for this member: follow them when nothing is being edited.
 watch(() => props.member.access, () => {
@@ -101,6 +110,21 @@ function submit() {
                     {{ t('health.access.choose_people_hint') }}
                     <a href="#health-access-card" @click.prevent="chooseHealthPeople">{{ t('health.access.choose_people_link') }}</a>
                 </p>
+            </li>
+            <li v-if="showApiAccess" class="perm-tab__row" data-testid="api-access-row">
+                <div class="perm-tab__module">
+                    <span class="help-head">
+                        <UiCheckbox
+                            v-if="member.isAdmin"
+                            :model-value="true"
+                            disabled
+                            data-testid="api-access-toggle"
+                        >{{ t('permissions.api_access') }}</UiCheckbox>
+                        <UiCheckbox v-else v-model="form.api_access" data-testid="api-access-toggle">{{ t('permissions.api_access') }}</UiCheckbox>
+                        <HelpTip topic="permissions.api_access" :label="t('permissions.api_access')" />
+                    </span>
+                    <span v-if="member.isAdmin" class="perm-tab__hint">{{ t('permissions.api_access_admin') }}</span>
+                </div>
             </li>
             <li class="perm-tab__row perm-tab__row--static">
                 <div class="perm-tab__module">

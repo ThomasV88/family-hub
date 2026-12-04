@@ -90,7 +90,9 @@
           "**Starý rodič**: Úlohy, Wishlist, Nákupy a Receptár: úpravy. Financie a Zdravie: žiadny.",
           "**Hosť**: Úlohy, Nákupy a Receptár: len čítanie. Všetko ostatné: žiadny."
         ] },
-        { "type": "p", "text": "Karta **Matica oprávnení** ukazuje všetkých členov a moduly v jednej tabuľke, takže môžete skontrolovať všetkých naraz. Zdravie a Financie sú predvolene obmedzené. Nastavenia sú len pre správcov. Recepty sú súkromné alebo zdieľané ich autorom a správca nemá výnimku: správca vidí recept len vtedy, keď ho autor zdieľal." }
+        { "type": "p", "text": "Karta **Matica oprávnení** ukazuje všetkých členov a moduly v jednej tabuľke, takže môžete skontrolovať všetkých naraz. Zdravie a Financie sú predvolene obmedzené. Nastavenia sú len pre správcov. Recepty sú súkromné alebo zdieľané ich autorom a správca nemá výnimku: správca vidí recept len vtedy, keď ho autor zdieľal." },
+        { "type": "p", "text": "Prepínač **AI asistenti (prístup cez API)** pod modulmi umožní tomuto členovi pripojiť k svojmu účtu AI asistentov, napríklad Claude alebo ChatGPT. Predvolene je vypnutý a predvoľba ho nikdy nezapne ani nevypne. Správcovia ho majú vždy, preto je zapnutý a nedá sa zmeniť. Dieťa bez prihlásenia ho nemá." },
+        { "type": "p", "text": "Prepínač sa uloží tlačidlom **Uložiť oprávnenia**. Jeho vypnutím sa všetci asistenti tohto člena okamžite odpoja. Čo člen robí potom, opisuje návod na pripojenie asistentov." }
       ]
     },
     {

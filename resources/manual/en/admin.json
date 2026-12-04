@@ -90,7 +90,9 @@
           "**Grandparent**: To-do, Wishlist, Shopping and Recipes: edit. Finances and Health: none.",
           "**Guest**: To-do, Shopping and Recipes: view only. Everything else: none."
         ] },
-        { "type": "p", "text": "The **Permission matrix** tab shows all members and modules in one table, so you can check everyone at a glance. Health and Finances are restricted by default. Settings are for administrators only. Recipes are private or shared by their author, and there is no administrator bypass: an administrator sees a recipe only when its author shared it." }
+        { "type": "p", "text": "The **Permission matrix** tab shows all members and modules in one table, so you can check everyone at a glance. Health and Finances are restricted by default. Settings are for administrators only. Recipes are private or shared by their author, and there is no administrator bypass: an administrator sees a recipe only when its author shared it." },
+        { "type": "p", "text": "The switch **AI assistants (API access)** below the modules lets this member connect AI assistants such as Claude or ChatGPT to their own account. It is off by default and a preset never turns it on or off. Administrators always have it, so it is shown on and cannot be changed. A child without a sign-in has no such switch." },
+        { "type": "p", "text": "The switch is saved with **Save permissions**. Switching it off disconnects all of that member's assistants at once. What a member does after that is described in the guide to connecting assistants." }
       ]
     },
     {

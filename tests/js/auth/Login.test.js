@@ -78,6 +78,22 @@ describe('Login page', () => {
         expect(current.find('input[autocomplete=current-password]').attributes('type')).toBe('text');
     });
 
+    it('shows the in-app browser hint only when oauthReturn is true', () => {
+        mountLogin({ props: { oauthReturn: true } });
+        expect(current.find('[data-testid=oauth-hint]').text()).toContain('open this page in Safari or Chrome');
+        current.unmount();
+        mountLogin({ props: { oauthReturn: false } });
+        expect(current.find('[data-testid=oauth-hint]').exists()).toBe(false);
+        current.unmount();
+        mountLogin();
+        expect(current.find('[data-testid=oauth-hint]').exists()).toBe(false);
+    });
+
+    it.each(['en', 'sk', 'pl'])('has no axe violations with the oauth hint in %s', async (locale) => {
+        mountLogin({ locale, props: { googleEnabled: true, oauthReturn: true } });
+        await expectNoAxeViolations(document.body);
+    });
+
     it('renders the Google button and divider only when googleEnabled', () => {
         mountLogin({ props: { googleEnabled: true } });
         expect(current.text()).toContain('Sign in with Google');

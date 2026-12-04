@@ -12,7 +12,9 @@ import UiInput from '../../Components/ui/UiInput.vue';
 import GoogleGlyph from '../../Components/GoogleGlyph.vue';
 
 // Google sign-in is rendered only once the server reports credentials are configured (plan 09).
-defineProps({ googleEnabled: { type: Boolean, default: false } });
+// `oauthReturn` is true while the member signs in on the way to connecting an assistant (plan 18-08): in-app browsers
+// of some assistant apps are refused by Google, so a short hint names the fallback (no user-agent sniffing).
+defineProps({ googleEnabled: { type: Boolean, default: false }, oauthReturn: { type: Boolean, default: false } });
 
 const { t } = useI18n();
 const page = usePage();
@@ -140,6 +142,8 @@ function submit() {
             </UiButton>
         </template>
 
+        <p v-if="oauthReturn" class="login__oauth-hint" data-testid="oauth-hint">{{ t('auth.oauth_hint') }}</p>
+
         <p class="login__forgot"><Link href="/forgot-password">{{ t('auth.forgot_link') }}</Link></p>
     </AuthLayout>
 </template>
@@ -152,6 +156,7 @@ function submit() {
 .login__full { display: flex; width: 100%; }
 .login__divider { display: flex; align-items: center; gap: var(--space-3); margin-block: var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); }
 .login__divider::before, .login__divider::after { content: ''; flex: 1; height: 1px; background: var(--color-border); }
+.login__oauth-hint { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--color-text-muted); }
 .login__forgot { margin: var(--space-4) 0 0; text-align: center; font-size: var(--text-sm); }
 .login__forgot a { color: var(--color-primary); }
 </style>
