@@ -320,7 +320,7 @@ test('the health records parity list has nothing pending and every covered route
         'health.archive.restore', 'health.emergency.show', 'health.vaccinations.given', 'health.visits.verify', 'health.medications.verify',
         'health.allergies.verify', 'health.vaccinations.verify'];
 
-    expect((require base_path('app/Api/Parity/health-records.php'))['pending'])->toBe([])
+    expect(array_keys(require base_path('app/Api/Parity/health-records.php')))->toBe(['excluded'])
         ->and(array_diff($routes, $covered))->toBe([])
         ->and($registry->filter(fn ($c) => ! in_array($c->name, array_map(fn ($x) => $x->name, HealthDocumentCapabilities::all()), true)))->toHaveCount(25);
 });
