@@ -97,6 +97,24 @@
           "Občas skontrolujte **Naposledy použitý** a zrušte tokeny, ktoré nikto nepoužíva."
         ] }
       ]
+    },
+    {
+      "id": "using-the-api",
+      "title": "Volanie API",
+      "blocks": [
+        {"type": "p", "text": "API komunikuje iba v JSON. Základná adresa je `https://<adresa vášho FamilyHub>/api/v1`. Token posielajte v hlavičke `Authorization: Bearer <token>` pri každej požiadavke."},
+        {"type": "steps", "title": "Prvé volanie", "items": ["V [Nastavenia > API prístup](/settings/api-access) vytvorte token a skopírujte ho.", "Zavolajte `GET /api/v1/me` s touto hlavičkou. Potvrdí, že token funguje, a ukáže, čo môže v jednotlivých moduloch.", "Zavolajte zoznam, napríklad zoznam úloh, a prečítajte pole `data` v odpovedi."]},
+        {"type": "list", "items": ["**Stránkovanie**: zoznamy prijímajú `limit` (1 až 100, predvolene 25) a `cursor`. Ak odpoveď obsahuje `next_cursor`, pošlite ho ako `cursor` a dostanete ďalšiu stránku. Ak je prázdny, máte všetko.", "**Chyby**: odmietnuté volanie vráti `{\"error\": {\"code\": ..., \"message\": ...}}`. Kódy: `unauthenticated` (401, token chýba, je zlý, vypršal alebo bol zrušený), `forbidden` (403, token alebo vy to nesmiete), `api_disabled` a `api_sensitive_disabled` (403, správca vypol API alebo Zdravie a financie), `not_found` (404, použije sa aj vtedy, keď položku nesmiete vidieť), `validation_failed` (422, so zoznamom nesprávnych polí), `conflict` (409), `locked` (423) a `too_many_requests` (429).", "**Limity**: každý token smie 120 volaní za minútu, 60 za minútu pre Financie a Zdravie a 10 AI spracovaní za hodinu a 30 za deň. Po chybe 429 chvíľu počkajte a skúste znova.", "**Jazyk**: pošlite `Accept-Language: sk`, `pl` alebo `en` a správy dostanete v tomto jazyku."]},
+        {"type": "tip", "text": "Token smie len to, čo smiete vy v aplikácii, a ešte menej podľa zaškrtnutých políčok. Chyba 403 alebo 404 zvyčajne znamená, že chýba políčko alebo váš vlastný prístup."}
+      ]
+    },
+    {
+      "id": "api-description",
+      "title": "Popis API",
+      "blocks": [
+        {"type": "p", "text": "V [Nastavenia > API prístup](/settings/api-access) odkaz **Stiahnuť popis API (OpenAPI)** dá strojovo čitateľný súbor so zoznamom všetkých akcií API, ich adries, polí a oprávnení, ktoré token potrebuje. Programy a AI asistenti ho môžu prečítať, aby API spoznali."},
+        {"type": "p", "text": "Súbor neobsahuje žiadne údaje ani tokeny. Po aktualizácii family hubu ho stiahnite znova, aby ste dostali nové akcie."}
+      ]
     }
   ]
 }

@@ -97,6 +97,24 @@
           "Check **Last used** from time to time and revoke tokens nobody uses."
         ] }
       ]
+    },
+    {
+      "id": "using-the-api",
+      "title": "Calling the API",
+      "blocks": [
+        {"type": "p", "text": "The API speaks JSON only. The base address is `https://<your FamilyHub address>/api/v1`. Send the token in the header `Authorization: Bearer <token>` on every request."},
+        {"type": "steps", "title": "A first call", "items": ["Create a token in [Settings > API access](/settings/api-access) and copy it.", "Call `GET /api/v1/me` with the header. It confirms the token works and shows what it can do in each module.", "Call a list, for example the task list, and read the `data` field of the answer."]},
+        {"type": "list", "items": ["**Pagination**: lists accept `limit` (1 to 100, default 25) and `cursor`. When the answer has a `next_cursor`, send it as `cursor` to get the next page. When it is empty, you have everything.", "**Errors**: a refused call answers `{\"error\": {\"code\": ..., \"message\": ...}}`. Codes: `unauthenticated` (401, missing, wrong, expired or revoked token), `forbidden` (403, the token or you may not do this), `api_disabled` and `api_sensitive_disabled` (403, the administrator switched the API or Health and finance off), `not_found` (404, also used when you may not see the item), `validation_failed` (422, with the list of wrong fields), `conflict` (409), `locked` (423) and `too_many_requests` (429).", "**Limits**: each token may make 120 calls per minute, 60 per minute for Finance and Health, and 10 AI runs per hour and 30 per day. After a 429 wait a moment and try again.", "**Language**: send `Accept-Language: sk`, `pl` or `en` to get messages in that language."]},
+        {"type": "tip", "text": "The token can only do what you can do in the app, limited further by the boxes you ticked. A 403 or 404 usually means the box or your own access is missing."}
+      ]
+    },
+    {
+      "id": "api-description",
+      "title": "The API description",
+      "blocks": [
+        {"type": "p", "text": "On [Settings > API access](/settings/api-access), the link **Download API description (OpenAPI)** gives a machine-readable file that lists every action the API offers, with its address, its fields and the scopes a token needs for it. Programs and AI assistants can read it to learn the API."},
+        {"type": "p", "text": "The file contains no data and no tokens. Download it again after an update of the family hub to get new actions."}
+      ]
     }
   ]
 }
