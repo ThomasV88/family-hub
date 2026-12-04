@@ -6,6 +6,7 @@ use App\Models\MedicalVisit;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\ApiActor;
 use Tests\Support\MedicalApiPrivacy;
+use Tests\Support\MedicalApiPrivacyBatches;
 use Tests\Support\MedicalApiPrivacyDocuments;
 use Tests\Support\MedicalPrivacy;
 
@@ -16,6 +17,7 @@ use Tests\Support\MedicalPrivacy;
  */
 
 MedicalApiPrivacyDocuments::register();
+MedicalApiPrivacyBatches::register();
 
 /** @return array<string, mixed> */
 function hlApiScenario(): array

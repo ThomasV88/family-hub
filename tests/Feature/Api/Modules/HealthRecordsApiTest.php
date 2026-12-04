@@ -222,7 +222,7 @@ test('tokens with only other module scopes are refused on every health capabilit
     $h = ApiActor::headers($user, ['finance:read', 'finance:write', 'todo:read', 'todo:write', 'delete']);
     $cap = collect(app(CapabilityRegistry::class)->all())->filter(fn ($c) => $c->module?->value === 'health');
 
-    expect($cap)->toHaveCount(45); // 25 records (17-16) + 20 documents and AI (17-17)
+    expect($cap)->toHaveCount(49); // 25 records (17-16) + 20 documents and AI (17-17) + 4 upload batches (17-27)
     foreach ($cap as $c) {
         hrapiNext();
         $uri = str_replace('{page}', '1', $c->uri);
