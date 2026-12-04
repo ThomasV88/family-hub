@@ -66,10 +66,10 @@ it('has no pending mechanism any more', function () {
     }
 });
 
-it('has all eight capability list classes of the registry', function () {
+it('has all nine capability list classes of the registry', function () {
     $lists = (new ReflectionClassConstant(CapabilityRegistry::class, 'LISTS'))->getValue();
 
-    expect($lists)->toHaveCount(8);
+    expect($lists)->toHaveCount(9);
     foreach ($lists as $class) {
         expect(class_exists($class))->toBeTrue("$class is missing");
     }
