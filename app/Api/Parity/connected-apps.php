@@ -6,5 +6,9 @@
  * never family data operations (those are capabilities).
  */
 return [
-    'excluded' => [],
+    'excluded' => [
+        'settings.connected_apps' => 'Connection administration is web-only, like token administration in phase 17',
+        'settings.connected_apps.destroy' => 'Connection administration is web-only, like token administration in phase 17',
+        'settings.connected_apps.revoke_all' => 'Connection administration is web-only, like token administration in phase 17',
+    ],
 ];
