@@ -131,6 +131,6 @@ it('refuses everyone but the administrator the description download', function (
 
 it('is not an API route and is excluded from parity with a reason', function () {
     $core = require app_path('Api/Parity/core.php');
-    expect($core['excluded']['settings.api_access.openapi'])->toContain('web-only');
+    expect($core['excluded']['settings.api_access.openapi'])->toContain('not a data capability');
     expect(collect(app(CapabilityRegistry::class)->all())->pluck('uri')->contains('settings/api-access/openapi.json'))->toBeFalse();
 });
