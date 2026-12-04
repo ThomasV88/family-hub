@@ -101,7 +101,7 @@ class StagingAudit extends Command
             ['wishlist_group_members', "(user_id not in {$synthetic}) or (added_by_id is not null and added_by_id not in {$synthetic})"],
             // Phase 17: API tokens. A token needs a synthetic holder and creator; Passport's own rows need a synthetic user.
             ['api_grants', "(user_id not in {$synthetic}) or (created_by_id is not null and created_by_id not in {$synthetic})"],
-            ['oauth_access_tokens', "(user_id is not null and user_id not in {$synthetic})"],
+            ['oauth_access_tokens', "(user_id in {$real})"], // dangling id = deleted synthetic user (reseed), accepted like ai_calls
         ];
     }
 
