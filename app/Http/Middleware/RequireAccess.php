@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use App\Access\AccessGate;
 use App\Access\AccessLevel;
 use App\Access\Module;
+use App\Api\ApiContext;
+use App\Api\ApiDenied;
 use App\Audit\AuditEvent;
 use App\Audit\AuditLogger;
 use App\Security\SafeIntended;
@@ -19,6 +21,8 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Route rule guard (alias `access`):
  *   access:public | access:guest | access:authenticated | access:admin | access:module,<module>,<level> | access:recent
+ *   | access:api (a member who may connect AI apps: User::mayUseApi) | access:bearer (a request authenticated by the api guard
+ *   with a bound ApiContext; fail-closed marker for the sessionless /mcp routes)
  * `recent` demands a signed-in member whose last proof of identity is inside the confirm window.
  * Anything unknown or malformed denies (fail closed).
  */
@@ -30,6 +34,15 @@ class RequireAccess
     {
         // Before asking for the user: public routes (the sessionless /s/ links) must not touch the auth guard at all.
         if ($rule === 'public') {
+            return $next($request);
+        }
+
+        if ($rule === 'bearer') {
+            // Sessionless transport: never touches the web guard, never redirects.
+            if ($request->user('api') === null || ! app()->bound(ApiContext::class)) {
+                throw new ApiDenied('unauthenticated', ['WWW-Authenticate' => 'Bearer']);
+            }
+
             return $next($request);
         }
 
@@ -49,6 +62,8 @@ class RequireAccess
             $allowed = $user !== null;
         } elseif ($rule === 'admin') {
             $allowed = $this->gate->isAdmin($user);
+        } elseif ($rule === 'api') {
+            $allowed = $user?->mayUseApi() === true;
         } elseif ($rule === 'recent') {
             $allowed = $user !== null;
         } else {

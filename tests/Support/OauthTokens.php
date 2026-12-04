@@ -2,6 +2,7 @@
 
 namespace Tests\Support;
 
+use App\Api\Tokens\Lifetime;
 use App\Models\ApiGrant;
 use App\Models\OauthClientProfile;
 use App\Models\User;
@@ -46,7 +47,7 @@ final class OauthTokens
             'kind' => 'oauth',
             'name' => 'OAuth test',
             'scopes' => array_values($scopes),
-            'lifetime' => \App\Api\Tokens\Lifetime::Unlimited,
+            'lifetime' => Lifetime::Unlimited,
             'expires_at' => null,
         ]);
         $grant->save();

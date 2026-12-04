@@ -114,6 +114,9 @@ class StagingSeeder extends Seeder
         }
 
         // Synthetic admin: settings access only, no health or finance grants and no membership of anything.
+        // The demo parent may connect AI apps over OAuth: acceptance in phase 19 connects as this member. Nobody else gets it.
+        $users['parent1']->forceFill(['api_access' => true])->save();
+
         $admin = User::factory()->create([
             'name' => 'Admin (demo)',
             'email' => 'admin@example.test',
