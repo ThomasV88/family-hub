@@ -8,6 +8,7 @@ use App\Api\Capability;
 use App\Api\CapabilityList;
 use App\Api\Pagination;
 use App\Api\Resources\Recipes\RecipeImportResource;
+use App\Api\Resources\Recipes\RecipePhotoResource;
 use App\Api\Resources\Recipes\RecipeResource;
 use App\Api\Resources\Recipes\RecipeSummaryResource;
 
@@ -19,6 +20,8 @@ final class RecipesCapabilities implements CapabilityList
         $recipe = ['recipe' => 'int'];
         $import = ['import' => 'uuid'];
         $own = ['recipe' => 'record'];
+        $photo = ['recipe' => 'int', 'photo' => 'int'];
+        $photoIds = $own;
 
         return [
             new Capability(
@@ -52,7 +55,7 @@ final class RecipesCapabilities implements CapabilityList
                 scopes: ['recipes:read'],
                 level: AccessLevel::View,
                 handler: GetRecipe::class,
-                description: 'Read one recipe with its ingredients, steps, the holder\'s own marks (favourite, note, servings, ticks) and abilities. A private recipe of another member is 404. Photo binaries are not offered.',
+                description: 'Read one recipe with its ingredients, steps, the holder\'s own marks (favourite, note, servings, ticks) and abilities. A private recipe of another member is 404. The photo list names ids only; the bytes come from recipes_get_photo.',
                 params: $recipe,
                 resource: RecipeResource::class,
                 covers: ['recipes.show', 'recipes.edit'],
@@ -103,6 +106,82 @@ final class RecipesCapabilities implements CapabilityList
                 destructive: true,
                 successStatus: 204,
                 auditIds: $own,
+            ),
+            new Capability(
+                name: 'recipes_get_photo',
+                module: Module::Recipes,
+                method: 'GET',
+                uri: 'recipes/{recipe}/photos/{photo}',
+                scopes: ['recipes:read'],
+                level: AccessLevel::View,
+                handler: GetRecipePhoto::class,
+                description: 'Download one photo of a recipe the holder can see (size full or thumb) as a non-cacheable JPEG attachment. A photo of a private recipe of another member, or of another recipe, is 404.',
+                rules: ['size' => ['required', 'in:full,thumb']],
+                params: $photo,
+                covers: ['recipes.photos.show'],
+                readOnly: true,
+                auditIds: $photoIds,
+                responseType: 'file',
+            ),
+            new Capability(
+                name: 'recipes_upload_photo',
+                module: Module::Recipes,
+                method: 'POST',
+                uri: 'recipes/{recipe}/photos',
+                scopes: ['recipes:write'],
+                level: AccessLevel::Edit,
+                handler: UploadRecipePhoto::class,
+                description: 'Upload one photo (multipart field image) to a recipe the holder authored. Same size limit, content checks (JPEG, PNG, WebP, HEIC), re-encoding and per-recipe cap as the app. Writes are limited to 30 per minute. Answers the new photo.',
+                rules: ['image' => ['sometimes']],
+                params: $recipe,
+                resource: RecipePhotoResource::class,
+                covers: ['recipes.photos.store'],
+                successStatus: 201,
+                auditIds: $own,
+            ),
+            new Capability(
+                name: 'recipes_set_main_photo',
+                module: Module::Recipes,
+                method: 'POST',
+                uri: 'recipes/{recipe}/photos/{photo}/main',
+                scopes: ['recipes:write'],
+                level: AccessLevel::Edit,
+                handler: SetMainPhoto::class,
+                description: 'Make one photo the main photo of a recipe the holder authored. Answers the recipe\'s photo list.',
+                params: $photo,
+                resource: RecipePhotoResource::class,
+                covers: ['recipes.photos.main'],
+                auditIds: $photoIds,
+            ),
+            new Capability(
+                name: 'recipes_move_photo',
+                module: Module::Recipes,
+                method: 'POST',
+                uri: 'recipes/{recipe}/photos/{photo}/move',
+                scopes: ['recipes:write'],
+                level: AccessLevel::Edit,
+                handler: MoveRecipePhoto::class,
+                description: 'Move one photo one place earlier or later (direction) in a recipe the holder authored. Answers the recipe\'s photo list.',
+                rules: ['direction' => ['required', 'in:earlier,later']],
+                params: $photo,
+                resource: RecipePhotoResource::class,
+                covers: ['recipes.photos.move'],
+                auditIds: $photoIds,
+            ),
+            new Capability(
+                name: 'recipes_delete_photo',
+                module: Module::Recipes,
+                method: 'DELETE',
+                uri: 'recipes/{recipe}/photos/{photo}',
+                scopes: ['recipes:write'],
+                level: AccessLevel::Edit,
+                handler: DeleteRecipePhoto::class,
+                description: 'Delete one photo of a recipe the holder authored (the next photo becomes the main one if needed). Needs the delete grant on the token.',
+                params: $photo,
+                covers: ['recipes.photos.destroy'],
+                destructive: true,
+                successStatus: 204,
+                auditIds: $photoIds,
             ),
             new Capability(
                 name: 'recipes_set_visibility',

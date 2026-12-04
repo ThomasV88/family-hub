@@ -3,6 +3,7 @@
 namespace App\Recipes\Queries;
 
 use App\Models\Recipe;
+use App\Models\RecipePhoto;
 use App\Models\User;
 use App\Recipes\RecipeAccess;
 use App\Recipes\RecipeSearchKey;
@@ -134,6 +135,21 @@ final class RecipeQuery
         abort_if($recipe === null, 404);
 
         return $recipe;
+    }
+
+    /** One photo of the given recipe (a photo of another recipe is a 404). */
+    public function photo(Recipe $recipe, int $photoId): RecipePhoto
+    {
+        $photo = RecipePhoto::query()->where('recipe_id', $recipe->id)->whereKey($photoId)->first();
+        abort_if($photo === null, 404);
+
+        return $photo;
+    }
+
+    /** @return Collection<int, RecipePhoto> */
+    public function photos(Recipe $recipe): Collection
+    {
+        return RecipePhoto::query()->where('recipe_id', $recipe->id)->orderBy('position')->orderBy('id')->get();
     }
 
     /** @return Collection<int, object> */

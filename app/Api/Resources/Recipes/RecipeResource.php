@@ -57,7 +57,7 @@ final class RecipeResource implements ApiResource
                 'id' => $i['id'], 'name' => $i['name'], 'quantity' => $i['quantity'], 'unit_id' => $i['unitId'], 'note' => $i['note'],
             ], $r['ingredients']),
             'steps' => array_map(fn (array $st) => ['id' => $st['id'], 'body' => $st['body']], $r['steps']),
-            // Ids only: photo binaries are not offered through the API.
+            // Ids only: the bytes are downloaded through recipes_get_photo.
             'photos' => array_map(fn (array $ph) => ['id' => $ph['id'], 'position' => $ph['position'], 'is_main' => $ph['isMain']], $r['photos']),
             'state' => [
                 'favourite' => $s['favourite'],
