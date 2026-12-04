@@ -34,7 +34,7 @@ eval "$(php /tmp/test-env.php)"
 php artisan route:cache
 php artisan config:cache
 trap "php artisan route:clear; php artisan config:clear" EXIT
-php -d memory_limit=1G ./vendor/bin/pest tests/Feature/Api tests/Feature/Settings/ApiAccessPageTest.php --compact
+php -d memory_limit=1G ./vendor/bin/pest tests/Feature/Api tests/Feature/Settings/ApiAccessPageTest.php tests/Feature/Oauth/TokenTest.php tests/Feature/Oauth/RefreshRotationTest.php tests/Feature/Oauth/FullFlowTest.php --compact
 INNER_EOF
 
 docker compose -p "$P" run --rm app sh -c "$INNER"
