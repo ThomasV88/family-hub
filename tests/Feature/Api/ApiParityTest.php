@@ -74,3 +74,48 @@ it('has all nine capability list classes of the registry', function () {
         expect(class_exists($class))->toBeTrue("$class is missing");
     }
 });
+
+// Plan 17-32: the owner may keep only share links, administration and non-data entry points excluded.
+
+it('module areas exclude only non-data entry points', function () {
+    foreach (['todo', 'shopping', 'finance', 'health-records', 'health-documents'] as $area) {
+        expect(array_keys((require app_path("Api/Parity/{$area}.php"))['excluded']))->toBe([], "$area must exclude nothing");
+    }
+    expect(array_keys((require app_path('Api/Parity/recipes.php'))['excluded']))->toBe(['recipes.create'])
+        ->and(array_keys((require app_path('Api/Parity/wishlist.php'))['excluded']))->toBe(['wishlist.share']);
+});
+
+it('core excludes no module data route', function () {
+    $keys = array_keys((require app_path('Api/Parity/core.php'))['excluded']);
+
+    foreach ($keys as $key) {
+        expect($key)->not->toStartWith('todo.')->not->toStartWith('recipes.')->not->toStartWith('wishlist.')
+            ->not->toStartWith('finance.')->not->toStartWith('health.');
+        if (str_starts_with($key, 'shopping.')) {
+            expect(str_starts_with($key, 'shopping.share-links.') || str_starts_with($key, 'shopping.shared.'))->toBeTrue("$key is a shopping data route");
+        }
+    }
+});
+
+it('limits core settings exclusions to administration and account categories', function () {
+    $allowed = [
+        'settings.api_access', 'settings.invitations.', 'settings.members', 'settings.security', 'settings.ai_agents',
+        'settings.ai_calls', 'settings.audit', 'settings.help', 'settings.finance_accounts', 'settings.health_people.',
+        'settings.shopping.units.', 'settings.notifications', 'settings.index', 'settings.appearance',
+    ];
+    $keys = array_keys((require app_path('Api/Parity/core.php'))['excluded']);
+
+    foreach (array_filter($keys, fn ($k) => str_starts_with($k, 'settings.')) as $key) {
+        $ok = collect($allowed)->contains(fn ($prefix) => str_starts_with($key, $prefix));
+        expect($ok)->toBeTrue("$key is not in an approved administration category");
+    }
+});
+
+it('gives different exclusion groups different reasons', function () {
+    $reasons = ApiParity::excluded();
+
+    expect(count(array_unique($reasons)))->toBeGreaterThanOrEqual(20);
+    expect($reasons['settings.api_access.tokens.store'])->not->toBe($reasons['settings.security.policy'])
+        ->and($reasons['login'])->not->toBe($reasons['two-factor.enable'])
+        ->and($reasons['settings.ai_agents'])->not->toBe($reasons['settings.audit']);
+});

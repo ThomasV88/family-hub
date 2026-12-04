@@ -1,5 +1,8 @@
 <?php
 
+use App\Api\Capability;
+use App\Api\CapabilityRegistry;
+
 // Static checks of the nginx config for the REST API (plan 17-19): query strings (health search terms) must not reach the
 // access log, and the document upload keeps the same 12m limit as the web upload. No docker needed.
 
@@ -90,11 +93,11 @@ function apiUploadWebLimit(string $path): int
     };
 }
 
-/** @return list<App\Api\Capability> */
+/** @return list<Capability> */
 function apiUploadCapabilities(): array
 {
     return array_values(array_filter(
-        (new App\Api\CapabilityRegistry)->all(),
+        (new CapabilityRegistry)->all(),
         fn ($c) => $c->method === 'POST' && (array_key_exists('file', $c->rules) || array_key_exists('image', $c->rules)),
     ));
 }
