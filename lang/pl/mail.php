@@ -17,6 +17,7 @@ return [
     'google_linked_action' => 'Jeśli to Ty, nie musisz nic robić. Jeśli nie, poproś administratora rodziny o sprawdzenie konta i od razu zmień hasło.',
     'api_token_created_subject' => 'Utworzono nowy token API',
     'api_token_created_line' => 'Dla Twojego konta FamilyHUB właśnie utworzono token API o nazwie „:name”.',
+    'api_token_created_holder' => 'Token utworzono dla członka :holder i działa jako :holder z jego własnymi uprawnieniami.',
     'api_token_created_scopes' => 'Dostęp: :scopes',
     'api_token_created_lifetime' => 'Ważność: :lifetime',
     'api_token_created_time' => 'Utworzono: :time',

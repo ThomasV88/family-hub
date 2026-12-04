@@ -3743,6 +3743,7 @@
     "api": {
         "tokens": {
             "error": {
+                "holder": "Tento člen sa nemôže prihlásiť, takže token pre neho by nefungoval.",
                 "scopes_invalid": "Vyberte aspoň jeden platný prístup.",
                 "name": "Zadajte názov tokenu s najviac 60 znakmi.",
                 "delete_needs_write": "Mazanie vyžaduje aspoň jeden prístup na zápis."

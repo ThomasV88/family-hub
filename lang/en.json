@@ -3743,6 +3743,7 @@
     "api": {
         "tokens": {
             "error": {
+                "holder": "This member cannot sign in, so a token for them would not work.",
                 "scopes_invalid": "Choose at least one valid access.",
                 "name": "Give the token a name of up to 60 characters.",
                 "delete_needs_write": "Deleting needs at least one write access."

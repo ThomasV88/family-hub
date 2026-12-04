@@ -28,28 +28,35 @@ final class ApiTokenService
 
     public function __construct(private readonly AuditLogger $audit) {}
 
-    /** Admin path: validates, mints for the admin, audits and e-mails the admin. */
-    public function create(User $actor, string $name, array $scopes, Lifetime $lifetime): IssuedToken
+    /**
+     * Admin path: validates, mints for the holder (the admin themself by default, or another member who can
+     * sign in; the token then acts with the holder's own live levels), audits and e-mails the creating admin.
+     */
+    public function create(User $actor, string $name, array $scopes, Lifetime $lifetime, ?User $holder = null): IssuedToken
     {
         $this->authorize($actor);
         $name = trim($name);
         $scopes = $this->validated($name, $scopes);
+        $holder ??= $actor;
+        if (! $holder->exists || ! $holder->canSignIn()) {
+            throw ValidationException::withMessages(['holder' => 'api.tokens.error.holder']);
+        }
 
-        $issued = DB::transaction(function () use ($actor, $name, $scopes, $lifetime) {
-            $issued = $this->issue($actor, $name, $scopes, $lifetime, $actor);
+        $issued = DB::transaction(function () use ($actor, $holder, $name, $scopes, $lifetime) {
+            $issued = $this->issue($holder, $name, $scopes, $lifetime, $actor);
             $this->audit->record(AuditEvent::ApiTokenCreated, $actor, [
                 'grant' => $issued->grant->getKey(),
-                'holder' => $actor->getKey(),
+                'holder' => $holder->getKey(),
                 'lifetime' => $lifetime->value,
                 'scopes' => count($scopes),
                 'sensitive' => array_intersect($scopes, ApiScopes::sensitive()) !== [] ? '1' : '0',
-            ]);
+            ], $holder);
 
             return $issued;
         });
 
         // The mail carries the name, scopes and lifetime only, never the token. Sent after the commit.
-        $actor->notify(new ApiTokenCreatedNotification($name, $scopes, $lifetime->value));
+        $actor->notify(new ApiTokenCreatedNotification($name, $scopes, $lifetime->value, $holder->is($actor) ? null : $holder->name));
 
         return $issued;
     }
@@ -105,7 +112,38 @@ final class ApiTokenService
             $this->audit->record(AuditEvent::ApiTokenRevoked, $actor, [
                 'grant' => $grant->getKey(),
                 'holder' => $grant->user_id,
-            ]);
+            ], $grant->holder);
+        });
+    }
+
+    /**
+     * Revokes every active token connected to an admin who lost the admin role: those they hold (user_id) and
+     * those they created for other members (created_by_id), with one audit row. Performs NO admin authorisation:
+     * it is called only by the RevokeTokensOnDemotion observer, never from HTTP; $actor is null for a system change.
+     *
+     * @return int how many tokens were revoked
+     */
+    public function revokeConnectedTo(User $admin, ?User $actor): int
+    {
+        return DB::transaction(function () use ($admin, $actor) {
+            $grants = ApiGrant::query()
+                ->whereNull('revoked_at')
+                ->where(fn ($q) => $q->where('user_id', $admin->getKey())->orWhere('created_by_id', $admin->getKey()))
+                ->lockForUpdate()
+                ->get();
+            if ($grants->isEmpty()) {
+                return 0;
+            }
+            foreach ($grants as $grant) {
+                $this->revokeRow($actor, $grant);
+            }
+            $this->audit->record(AuditEvent::ApiTokensRevokedOnDemotion, $actor, [
+                'holder' => $admin->getKey(),
+                'count' => $grants->count(),
+                'created' => $grants->where('user_id', '!=', $admin->getKey())->count(),
+            ], $admin);
+
+            return $grants->count();
         });
     }
 
@@ -165,10 +203,10 @@ final class ApiTokenService
         $grant->last_used_at = now();
     }
 
-    private function revokeRow(User $actor, ApiGrant $grant): void
+    private function revokeRow(?User $actor, ApiGrant $grant): void
     {
         Token::query()->whereKey($grant->token_id)->update(['revoked' => true]);
-        $grant->forceFill(['revoked_at' => now(), 'revoked_by_id' => $actor->getKey()])->save();
+        $grant->forceFill(['revoked_at' => now(), 'revoked_by_id' => $actor?->getKey()])->save();
     }
 
     private function authorize(User $actor): void

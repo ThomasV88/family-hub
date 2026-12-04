@@ -3743,6 +3743,7 @@
     "api": {
         "tokens": {
             "error": {
+                "holder": "Ten członek nie może się zalogować, więc token dla niego by nie działał.",
                 "scopes_invalid": "Wybierz co najmniej jeden prawidłowy dostęp.",
                 "name": "Podaj nazwę tokenu do 60 znaków.",
                 "delete_needs_write": "Usuwanie wymaga co najmniej jednego dostępu do zapisu."

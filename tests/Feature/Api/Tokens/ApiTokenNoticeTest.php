@@ -80,3 +80,27 @@ test('staging audit flags grants and Passport rows of a real user', function () 
     ApiGrant::factory()->create(['user_id' => $real->id]);
     $this->artisan('staging:audit')->expectsOutputToContain('non-synthetic api_grants')->assertExitCode(1);
 });
+
+test('a token for another member mails the creating admin only and names the holder', function (string $locale) {
+    Notification::fake();
+    $admin = User::factory()->admin()->create(['locale' => $locale]);
+    $peter = User::factory()->create(['name' => 'Peter Novak']);
+
+    app(ApiTokenService::class)->create($admin, 'Peter script', ['todo:read'], Lifetime::D30, $peter);
+
+    Notification::assertSentToTimes($admin, ApiTokenCreatedNotification::class, 1);
+    Notification::assertNotSentTo($peter, ApiTokenCreatedNotification::class);
+    Notification::assertSentTo($admin, ApiTokenCreatedNotification::class, function ($n) use ($admin) {
+        expect(implode(' ', $n->toMail($admin)->introLines))->toContain('Peter Novak');
+
+        return true;
+    });
+})->with(['en', 'sk', 'pl']);
+
+test('a self token has no holder line', function () {
+    $admin = User::factory()->admin()->create(['locale' => 'en']);
+
+    $mail = (new ApiTokenCreatedNotification('n', ['todo:read'], 'd30'))->toMail($admin);
+
+    expect(implode(' ', $mail->introLines))->not->toContain('acts as');
+});

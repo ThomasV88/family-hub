@@ -17,6 +17,7 @@ return [
     'google_linked_action' => 'Ak ste to boli vy, nemusíte robiť nič. Ak nie, požiadajte správcu rodiny o kontrolu účtu a ihneď si zmeňte heslo.',
     'api_token_created_subject' => 'Bol vytvorený nový API token',
     'api_token_created_line' => 'Pre váš účet vo FamilyHUB bol práve vytvorený API token s názvom „:name“.',
+    'api_token_created_holder' => 'Token bol vytvorený pre člena :holder a pôsobí ako :holder s jeho vlastnými oprávneniami.',
     'api_token_created_scopes' => 'Prístup: :scopes',
     'api_token_created_lifetime' => 'Platnosť: :lifetime',
     'api_token_created_time' => 'Vytvorený: :time',

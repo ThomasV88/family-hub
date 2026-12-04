@@ -17,6 +17,7 @@ return [
     'google_linked_action' => 'If this was you, nothing more to do. If it was not, ask your family admin to review your account and change your password right away.',
     'api_token_created_subject' => 'A new API token was created',
     'api_token_created_line' => 'An API token named ":name" was just created for your FamilyHUB account.',
+    'api_token_created_holder' => 'The token was created for :holder and acts as :holder with their own permissions.',
     'api_token_created_scopes' => 'Access: :scopes',
     'api_token_created_lifetime' => 'Valid: :lifetime',
     'api_token_created_time' => 'Created at: :time',
