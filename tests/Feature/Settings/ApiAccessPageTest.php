@@ -158,3 +158,58 @@ it('lists API access in Settings for the administrator only', function () {
     }
     expect($keys(User::factory()->create()))->not->toContain('api_access');
 });
+
+it('lists every member with live levels and no e-mail address', function () {
+    $admin = User::factory()->admin()->create(['name' => 'Mia']);
+    $parent = User::factory()->create(['name' => 'Zora']);
+    $child = User::factory()->child()->create(['name' => 'Adam']);
+    ModulePermission::create(['user_id' => $parent->id, 'module' => Module::Todo->value, 'level' => AccessLevel::View->value]);
+
+    $this->actingAs($admin)->get('/settings/api-access')->assertOk()->assertInertia(fn (Assert $p) => $p
+        ->has('members', 3)
+        ->where('members.0.name', 'Adam')
+        ->where('members.0.canHold', false)
+        ->where('members.0.isSelf', false)
+        ->where('members.2.name', 'Zora')
+        ->where('members.2.canHold', true)
+        ->where('members.2.levels.todo', 'view')
+        ->where('members.2.levels.health', 'none')
+        ->missing('members.0.email')
+        ->where('members.1.isSelf', true)
+        ->where('ownLevels', fn ($own) => $own['todo'] === 'none')
+        ->etc());
+    expect($child->canSignIn())->toBeFalse();
+});
+
+it('creates a token for another member, who holds it, while the admin created it', function () {
+    $admin = aapAdmin();
+    $parent = User::factory()->create();
+
+    $this->actingAs($admin)->postJson('/settings/api-access/tokens', ['name' => 'For parent', 'scopes' => ['todo:read'], 'lifetime' => 'd30', 'holder_id' => $parent->id])
+        ->assertCreated()->assertJsonPath('grant.holder', $parent->name)->assertJsonPath('grant.holderId', $parent->id)->assertJsonPath('grant.createdBy', $admin->name);
+
+    $grant = ApiGrant::query()->firstOrFail();
+    expect($grant->user_id)->toBe($parent->id)->and($grant->created_by_id)->toBe($admin->id);
+
+    $this->actingAs($admin)->get('/settings/api-access')->assertInertia(fn (Assert $p) => $p
+        ->where('tokens.0.holderId', $parent->id)->where('tokens.0.createdBy', $admin->name));
+});
+
+it('defaults the holder to the admin and refuses a holder who cannot sign in or does not exist', function () {
+    $admin = aapAdmin();
+    $child = User::factory()->child()->create();
+
+    $this->actingAs($admin)->postJson('/settings/api-access/tokens', ['name' => 'Own', 'scopes' => ['todo:read'], 'lifetime' => 'd30'])
+        ->assertCreated()->assertJsonPath('grant.holderId', $admin->id)->assertJsonPath('grant.createdBy', $admin->name);
+    $this->actingAs($admin)->postJson('/settings/api-access/tokens', ['name' => 'Kid', 'scopes' => ['todo:read'], 'lifetime' => 'd30', 'holder_id' => $child->id])
+        ->assertUnprocessable()->assertJsonValidationErrors(['holder_id'])->assertJsonPath('errors.holder_id.0', 'api.tokens.error.holder');
+    $this->actingAs($admin)->postJson('/settings/api-access/tokens', ['name' => 'Ghost', 'scopes' => ['todo:read'], 'lifetime' => 'd30', 'holder_id' => 999999])
+        ->assertUnprocessable()->assertJsonValidationErrors(['holder_id']);
+    expect(ApiGrant::count())->toBe(1);
+});
+
+it('does not let a parent create a token for someone else', function () {
+    $users = Roles::make();
+    $this->actingAs($users['parent'])->postJson('/settings/api-access/tokens', ['name' => 'X', 'scopes' => ['todo:read'], 'lifetime' => 'd30', 'holder_id' => $users['child']->id])->assertForbidden();
+    expect(ApiGrant::count())->toBe(0);
+});

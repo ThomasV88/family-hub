@@ -13,11 +13,13 @@ use App\Console\Commands\ExportOpenApi;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\StoreApiTokenRequest;
 use App\Models\ApiGrant;
+use App\Models\User;
 use App\Support\SettingsSections;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -28,11 +30,21 @@ final class ApiAccessController extends Controller
     public function index(Request $request, ApiTokenService $tokens, ApiAccess $access, AccessGate $gate): Response
     {
         $user = $request->user();
+        // Family scale: one AccessGate lookup per member. Only id, name and flags leave; never an e-mail address.
+        $members = User::query()->orderBy('name')->get(['id', 'name', 'email', 'sign_in_disabled'])
+            ->map(fn (User $m) => [
+                'id' => $m->getKey(),
+                'name' => $m->name,
+                'isSelf' => $m->is($user),
+                'canHold' => $m->canSignIn(),
+                'levels' => $gate->levels($m),
+            ])->values()->all();
 
         return Inertia::render('Settings/ApiAccess', [
             'sections' => SettingsSections::for($user),
             'tokens' => $tokens->list($user)->map(fn (ApiGrant $g) => $this->row($g))->all(),
             'scopeCatalogue' => $this->catalogue(),
+            'members' => $members,
             'ownLevels' => $gate->levels($user),
             'lifetimes' => array_map(fn (Lifetime $l) => $l->value, Lifetime::cases()),
             'mode' => $access->mode()->value,
@@ -55,14 +67,22 @@ final class ApiAccessController extends Controller
     /** 201 JSON with the one-time token. No session, flash or Inertia prop ever sees it. */
     public function store(StoreApiTokenRequest $request, ApiTokenService $tokens): JsonResponse
     {
-        $issued = $tokens->create(
-            $request->user(),
-            (string) $request->validated('name'),
-            $request->scopeList(),
-            Lifetime::from($request->validated('lifetime')),
-        );
+        try {
+            $issued = $tokens->create(
+                $request->user(),
+                (string) $request->validated('name'),
+                $request->scopeList(),
+                Lifetime::from($request->validated('lifetime')),
+                $request->holder(),
+            );
+        } catch (ValidationException $e) {
+            if (isset($e->errors()['holder'])) {
+                throw ValidationException::withMessages(['holder_id' => $e->errors()['holder']]);
+            }
+            throw $e;
+        }
 
-        return response()->json(['grant' => $this->row($issued->grant->loadMissing('holder:id,name')), 'token' => $issued->plainText], 201)
+        return response()->json(['grant' => $this->row($issued->grant->loadMissing(['holder:id,name', 'createdBy:id,name'])), 'token' => $issued->plainText], 201)
             ->header('Cache-Control', 'private, no-store');
     }
 
@@ -105,6 +125,8 @@ final class ApiAccessController extends Controller
         return [
             'id' => $g->getKey(),
             'holder' => $g->holder?->name,
+            'holderId' => $g->user_id,
+            'createdBy' => $g->createdBy?->name,
             'name' => $g->name,
             'scopes' => array_values((array) $g->scopes),
             'lifetime' => $g->lifetime->value,

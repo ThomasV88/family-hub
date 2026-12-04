@@ -4,6 +4,7 @@ namespace App\Http\Requests\Settings;
 
 use App\Api\ApiScopes;
 use App\Api\Tokens\Lifetime;
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -30,8 +31,17 @@ class StoreApiTokenRequest extends FormRequest
             'scopes' => ['required', 'array', 'min:1', 'max:'.count(ApiScopes::all())],
             'scopes.*' => ['string', 'distinct', Rule::in(ApiScopes::all())],
             'lifetime' => ['required', Rule::enum(Lifetime::class)],
+            'holder_id' => ['sometimes', 'integer', 'exists:users,id'],
             'allow_delete' => ['sometimes', 'boolean'],
         ];
+    }
+
+    /** The chosen holder, or null for the acting admin. */
+    public function holder(): ?User
+    {
+        $id = $this->validated('holder_id');
+
+        return $id === null ? null : User::query()->find($id);
     }
 
     /** @return list<string> the scopes, plus delete when allowed */
