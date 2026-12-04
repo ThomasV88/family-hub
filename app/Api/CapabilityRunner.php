@@ -150,6 +150,7 @@ class CapabilityRunner
         $this->audit->record(AuditEvent::ApiCall, $user, [
             'via' => 'rest',
             'token' => $ctx->grant->getKey(),
+            ...($ctx->grant->created_by_id !== null ? ['creator' => $ctx->grant->created_by_id] : []),
             'client' => $ctx->client,
             'capability' => $cap->name,
             'outcome' => $outcome,

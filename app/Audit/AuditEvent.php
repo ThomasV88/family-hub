@@ -66,6 +66,8 @@ enum AuditEvent: string
     case ApiTokensRevokedAll = 'api_tokens_revoked_all';
     case ApiCall = 'api_call';
     case ApiAccessChanged = 'api_access_changed';
+    case ApiConsentRecorded = 'api_consent_recorded';
+    case ApiTokensRevokedOnDemotion = 'api_tokens_revoked_on_demotion';
 
     /** UI filter groups, in display order. */
     public const GROUPS = ['login', 'login_failed', 'invite', 'permission', 'session_revoked', 'health', 'finance', 'account', 'security'];
@@ -122,8 +124,13 @@ enum AuditEvent: string
             self::ApiTokenRevoked => ['grant', 'holder'],
             self::ApiTokensRevokedAll => ['count'],
             // Ids and outcome only: never a payload, a token or a name. `via` is rest (phase 18 adds mcp).
-            self::ApiCall => ['via', 'token', 'client', 'capability', 'outcome', 'record', 'subject', 'document'],
+            // `creator` is the id of the member who created the token (differs from the actor when an admin made it for someone else).
+            self::ApiCall => ['via', 'token', 'creator', 'client', 'capability', 'outcome', 'record', 'subject', 'document'],
             self::ApiAccessChanged => ['from', 'to'],
+            // Ids and enums only: kind is recipes_ai_notice, health_ai_consent, health_ai_notice or health_ocr_notice; value is on, off or ack.
+            self::ApiConsentRecorded => ['via', 'token', 'creator', 'kind', 'subject', 'value'],
+            // Counts and ids only: all tokens revoked, and how many of them the demoted administrator had created for others.
+            self::ApiTokensRevokedOnDemotion => ['holder', 'count', 'created'],
             default => [],
         };
     }
@@ -150,8 +157,8 @@ enum AuditEvent: string
             self::TwoFactorEnabled, self::TwoFactorDisabled, self::RecoveryCodesRegenerated, self::RecoveryCodeUsed,
             self::PasskeyAdded, self::PasskeyRenamed, self::PasskeyRemoved, self::SecondFactorFailed,
             self::ReauthConfirmed, self::SecondFactorReset, self::SecurityPolicyChanged,
-            self::ApiTokenCreated, self::ApiTokenRevoked, self::ApiTokensRevokedAll, self::ApiAccessChanged => 'security',
-            self::ApiCall => match ($module) {
+            self::ApiTokenCreated, self::ApiTokenRevoked, self::ApiTokensRevokedAll, self::ApiAccessChanged, self::ApiTokensRevokedOnDemotion => 'security',
+            self::ApiCall, self::ApiConsentRecorded => match ($module) {
                 'health' => 'health',
                 'finance' => 'finance',
                 default => 'security',
