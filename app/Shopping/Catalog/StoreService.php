@@ -15,6 +15,12 @@ final class StoreService
 {
     public function __construct(private readonly ShoppingImageStore $images) {}
 
+    /** A logo lookup for the API: unknown ids are a 404 like the web. */
+    public function find(int $id): ShoppingStore
+    {
+        return ShoppingStore::query()->findOrFail($id);
+    }
+
     public function create(User $actor, string $name): ShoppingStore
     {
         $name = $this->clean($name);

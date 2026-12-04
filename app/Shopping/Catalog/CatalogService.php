@@ -15,6 +15,12 @@ final class CatalogService
 {
     public function __construct(private readonly ShoppingImageStore $images) {}
 
+    /** A picture or logo lookup for the API: unknown ids are a 404 like the web. */
+    public function find(int $id): ShoppingCatalogItem
+    {
+        return ShoppingCatalogItem::query()->findOrFail($id);
+    }
+
     public function create(User $actor, string $name, ?int $defaultUnitId): ShoppingCatalogItem
     {
         $name = $this->clean($name);
