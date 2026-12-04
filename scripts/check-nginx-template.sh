@@ -35,6 +35,21 @@ while read -r v; do
   [ "$n" -le 12 ] || { echo "FAIL: body limit $v exceeds 12m" >&2; exit 1; }
 done < <(grep -rhoE 'client_max_body_size [0-9]+m' docker/nginx | awk '{print $2}')
 
+# Every web upload regex has an API twin with the same limit, and each API upload location writes no access log.
+for pair in \
+  '^/wishlist/wishes/[0-9]+/image$ ^/api/v1/wishlist/wishes/[0-9]+/image$ 8m' \
+  '^/shopping/(catalog|stores)/[0-9]+/image$ ^/api/v1/shopping/(catalog|stores)/[0-9]+/image$ 8m' \
+  '^/recipes/[0-9]+/photos$ ^/api/v1/recipes/[0-9]+/photos$ 8m' \
+  '^/finance/import(/preview)?$ ^/api/v1/finance/import(/preview)?$ 3m'; do
+  read -r web api limit <<<"$pair"
+  for re in "$web" "$api"; do
+    awk -v re="$re" -v lim="$limit" 'index($0, "location ~ " re " {") {f=1} f&&/client_max_body_size/{ if ($0 ~ "client_max_body_size " lim ";") ok=1 } f&&/^ *\}/{exit} END{exit ok?0:1}' "$SNIP" \
+      || { echo "FAIL: upload location $re lacks the $limit limit" >&2; exit 1; }
+  done
+  awk -v re="$api" 'index($0, "location ~ " re " {") {f=1} f&&/access_log off;/{ok=1} f&&/^ *\}/{exit} END{exit ok?0:1}' "$SNIP" \
+    || { echo "FAIL: API upload location $api logs access" >&2; exit 1; }
+done
+
 # Public shopping links carry a secret in the path: the /s/ location must exist and must not write an access log.
 awk '/location ~ \^\/s\/\[A-Za-z0-9_-\]\+\(\/\.\*\)\?\$ \{/{f=1} f&&/access_log off;/{ok=1} f&&/^\}/{exit} END{exit ok?0:1}' "$SNIP" \
   || { echo "FAIL: the /s/ location is missing or logs access" >&2; exit 1; }
