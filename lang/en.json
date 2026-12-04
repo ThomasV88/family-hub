@@ -816,7 +816,7 @@
     },
     "audit": {
         "title": "Audit log",
-        "intro": "Who did what and when. Content of records is never logged. Entries are kept for 2 years.",
+        "intro": "Who did what and when. Content of records is never logged. Entries are kept for 2 years, API calls for 1 year.",
         "filter": {
             "member": "Member",
             "all_members": "All members",
@@ -944,6 +944,13 @@
             "api_token_revoked": "Revoked an API token",
             "api_tokens_revoked_all": "Revoked all API tokens",
             "api_call": "Used the API",
+            "api_call_creator": "Used the API with a token created by {creator}",
+            "api_consent_recorded_recipes_ai_notice": "Acknowledged the recipe AI notice through an API token",
+            "api_consent_recorded_health_ai_consent_on": "Turned the AI setting for a person in Health on through an API token",
+            "api_consent_recorded_health_ai_consent_off": "Turned the AI setting for a person in Health off through an API token",
+            "api_consent_recorded_health_ai_notice": "Acknowledged the Health AI notice through an API token",
+            "api_consent_recorded_health_ocr_notice": "Acknowledged the Health OCR notice through an API token",
+            "api_tokens_revoked_on_demotion": "API tokens revoked automatically because the administrator role was removed: {count}",
             "api_access_changed": "Changed API access"
         },
         "page": "Page {n} of {total}",

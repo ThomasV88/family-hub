@@ -816,7 +816,7 @@
     },
     "audit": {
         "title": "Záznam aktivity",
-        "intro": "Kto čo urobil a kedy. Obsah záznamov sa nikdy neukladá. Záznamy sa uchovávajú 2 roky.",
+        "intro": "Kto čo urobil a kedy. Obsah záznamov sa nikdy neukladá. Záznamy sa uchovávajú 2 roky, volania API 1 rok.",
         "filter": {
             "member": "Člen",
             "all_members": "Všetci členovia",
@@ -944,6 +944,13 @@
             "api_token_revoked": "Zrušenie API tokenu",
             "api_tokens_revoked_all": "Zrušenie všetkých API tokenov",
             "api_call": "Použitie API",
+            "api_call_creator": "Použitie API s tokenom, ktorý vytvoril(a) {creator}",
+            "api_consent_recorded_recipes_ai_notice": "Potvrdil(a) upozornenie o AI pri receptoch cez API token",
+            "api_consent_recorded_health_ai_consent_on": "Zapol(a) nastavenie AI pre osobu v Zdraví cez API token",
+            "api_consent_recorded_health_ai_consent_off": "Vypol(a) nastavenie AI pre osobu v Zdraví cez API token",
+            "api_consent_recorded_health_ai_notice": "Potvrdil(a) upozornenie o AI v Zdraví cez API token",
+            "api_consent_recorded_health_ocr_notice": "Potvrdil(a) upozornenie o OCR v Zdraví cez API token",
+            "api_tokens_revoked_on_demotion": "API tokeny boli automaticky zrušené, lebo bola odobratá rola správcu: {count}",
             "api_access_changed": "Zmena prístupu cez API"
         },
         "page": "Strana {n} z {total}",

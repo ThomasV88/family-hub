@@ -816,7 +816,7 @@
     },
     "audit": {
         "title": "Dziennik zdarzeń",
-        "intro": "Kto, co i kiedy zrobił. Treść rekordów nigdy nie jest zapisywana. Wpisy są przechowywane przez 2 lata.",
+        "intro": "Kto, co i kiedy zrobił. Treść rekordów nigdy nie jest zapisywana. Wpisy są przechowywane przez 2 lata, wywołania API przez 1 rok.",
         "filter": {
             "member": "Członek",
             "all_members": "Wszyscy członkowie",
@@ -944,6 +944,13 @@
             "api_token_revoked": "Unieważnienie tokenu API",
             "api_tokens_revoked_all": "Unieważnienie wszystkich tokenów API",
             "api_call": "Użycie API",
+            "api_call_creator": "Użycie API z tokenem utworzonym przez {creator}",
+            "api_consent_recorded_recipes_ai_notice": "Potwierdził(a) informację o AI przy przepisach przez token API",
+            "api_consent_recorded_health_ai_consent_on": "Włączył(a) ustawienie AI dla osoby w Zdrowiu przez token API",
+            "api_consent_recorded_health_ai_consent_off": "Wyłączył(a) ustawienie AI dla osoby w Zdrowiu przez token API",
+            "api_consent_recorded_health_ai_notice": "Potwierdził(a) informację o AI w Zdrowiu przez token API",
+            "api_consent_recorded_health_ocr_notice": "Potwierdził(a) informację o OCR w Zdrowiu przez token API",
+            "api_tokens_revoked_on_demotion": "Tokeny API zostały automatycznie unieważnione, bo odebrano rolę administratora: {count}",
             "api_access_changed": "Zmiana dostępu przez API"
         },
         "page": "Strona {n} z {total}",
