@@ -48,6 +48,7 @@ class User extends Authenticatable implements HasLocalePreference, OAuthenticata
             'two_factor_confirmed_at' => 'datetime',
             'password_set' => 'boolean',
             'sign_in_disabled' => 'boolean',
+            'api_access' => 'boolean',
             'photo_version' => 'integer',
         ];
     }
@@ -103,6 +104,15 @@ class User extends Authenticatable implements HasLocalePreference, OAuthenticata
     public function canSignIn(): bool
     {
         return ! $this->sign_in_disabled && $this->email !== null;
+    }
+
+    /**
+     * May this member connect AI apps over OAuth: only someone who can sign in and is an administrator or was given API access.
+     * api_access is not mass assignable; ApiAccessGrantService writes it.
+     */
+    public function mayUseApi(): bool
+    {
+        return $this->canSignIn() && ($this->is_admin || $this->api_access);
     }
 
     public function routeNotificationForMail($notification = null): ?string

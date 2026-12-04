@@ -6,6 +6,7 @@ use App\Api\Tokens\Lifetime;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Laravel\Passport\Client;
 
 /** One API token's ledger row. Every column is set with forceFill by ApiTokenService (empty $fillable). Never holds the token. */
 class ApiGrant extends Model
@@ -40,6 +41,21 @@ class ApiGrant extends Model
     public function revokedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'revoked_by_id');
+    }
+
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class, 'client_id');
+    }
+
+    public function profile(): BelongsTo
+    {
+        return $this->belongsTo(OauthClientProfile::class, 'client_id');
+    }
+
+    public function isOauth(): bool
+    {
+        return $this->kind === 'oauth';
     }
 
     public function isActive(): bool
