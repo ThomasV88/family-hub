@@ -9,6 +9,7 @@ use App\Api\ApiDenied;
 use App\Api\ApiScopes;
 use App\Medical\Ai\Agents\AgentRegistry;
 use App\Models\Task;
+use App\Oauth\RotatingRefreshTokenRepository;
 use App\Observers\TaskReminderObserver;
 use App\Push\PushSender;
 use App\Push\WebPushSender;
@@ -24,6 +25,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Passport\Bridge\RefreshTokenRepository;
 use Laravel\Passport\Passport;
 use LogicException;
 
@@ -43,6 +45,9 @@ class AppServiceProvider extends ServiceProvider
 
         // The API is Bearer-token only and mounts its own routes (Phase 17); Passport's OAuth routes stay off.
         Passport::ignoreRoutes();
+
+        // Rotating refresh tokens with a 10 s grace and reuse detection (phase 18). Passport resolves the repository from the container.
+        $this->app->bind(RefreshTokenRepository::class, RotatingRefreshTokenRepository::class);
     }
 
     /**
