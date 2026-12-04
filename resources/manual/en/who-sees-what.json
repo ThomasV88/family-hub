@@ -54,7 +54,7 @@
       "id": "api-tokens",
       "title": "A token sees exactly what its holder may see",
       "blocks": [
-        { "type": "p", "text": "An API token (see [API access](api-access#what)) acts as the administrator who created it and sees exactly what that person may see in the app, never more. Health and Finances are included only if their boxes were ticked when the token was created and the administrator personally has access to them. Rules such as a wish reservation staying hidden from the list owner apply to a token too." }
+        { "type": "p", "text": "An API token (see [API access](api-access#what)) acts as the member it was created for and sees exactly what that member may see in the app, never more. Health and Finances are included only if their boxes were ticked when the token was created and that member personally has access to them. Rules such as a wish reservation staying hidden from the list owner apply to a token too." }
       ]
     }
   ]

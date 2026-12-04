@@ -138,7 +138,7 @@
       "id": "audit-log",
       "title": "The audit log",
       "blocks": [
-        { "type": "p", "text": "[Settings > Audit log](/settings/audit) records who did what and when: sign-ins, invitations, permission changes, security changes, and access to Health and Finance data. It never records the content of any record. Entries are kept for 2 years. Calls made with an API token are listed too, with the token and the action (see [API access](api-access#audit))." },
+        { "type": "p", "text": "[Settings > Audit log](/settings/audit) records who did what and when: sign-ins, invitations, permission changes, security changes, and access to Health and Finance data. It never records the content of any record. Entries are kept for 2 years, API calls for 1 year. Calls made with an API token are listed too, with the token and the action (see [API access](api-access#audit))." },
         { "type": "p", "text": "Use the filters **Member**, **Event type** and the dates, and press **Apply filters**. Use it to answer questions like who changed a permission, or who opened a record." }
       ]
     },

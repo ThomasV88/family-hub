@@ -14,7 +14,7 @@
         { "type": "p", "text": "Osobisty token to długi tajny tekst, dzięki któremu skrypt lub inny program może korzystać z family hub **jako Ty**, bez Twojego hasła. Przydaje się na przykład skryptowi automatyki domowej, który dodaje pozycje do zakupów." },
         { "type": "list", "items": [
           "Tokeny tworzy i zarządza nimi tylko administrator, w [Ustawienia > Dostęp do API](/settings/api-access).",
-          "Token nigdy nie może więcej, niż możesz Ty sam. Sama rola administratora nie daje dostępu do żadnego modułu, więc token może używać tylko modułów, do których **osobiście** masz dostęp. Strona pokazuje przy każdym module **Twój dostęp** i informuje, gdy moduł nie ma dostępu albo jest tylko do odczytu.",
+          "Token działa jako jeden członek (domyślnie Ty) i nigdy nie może więcej, niż **ten członek** może w aplikacji. Sama rola administratora nie daje dostępu do żadnego modułu, więc token może używać tylko modułów, do których jego członek ma dostęp. Strona pokazuje przy każdym module dostęp tego członka i informuje, gdy moduł nie ma dostępu albo jest tylko do odczytu.",
           "Dla tokenu obowiązują te same zasady co w aplikacji: na przykład rezerwacja życzenia pozostaje ukryta przed właścicielem listy."
         ] }
       ]
@@ -26,12 +26,13 @@
         { "type": "steps", "title": "Gdzie kliknąć", "items": [
           "Otwórz [Ustawienia > Dostęp do API](/settings/api-access).",
           "W sekcji **Utwórz token** wpisz **Nazwa tokenu**, na przykład \"Skrypt domowy\".",
+          "W polu **Token dla** wybierz, dla kogo jest token. Domyślnie to Ty. Członkowie, którzy nie mogą się zalogować, nie mogą mieć tokenu.",
           "Wybierz **Co token może robić** i **Ważność** (patrz kolejne części).",
           "Naciśnij **Utwórz token**. Jeśli aplikacja poprosi o potwierdzenie, że to Ty, potwierdź i naciśnij przycisk ponownie.",
           "Skopiuj token przez **Kopiuj token**, zapisz go w bezpiecznym miejscu i naciśnij **Zapisałem go**."
         ] },
         { "type": "warning", "text": "Token jest pokazywany tylko raz. Nie da się go pokazać ponownie, nawet Tobie. Jeśli go zgubisz, unieważnij go i utwórz nowy." },
-        { "type": "p", "text": "Utworzenie tokenu wymaga niedawnego potwierdzenia tożsamości. Dostajesz też e-mail o utworzeniu tokenu, więc token utworzony bez Twojej wiedzy nie umknie uwadze." }
+        { "type": "p", "text": "Utworzenie tokenu wymaga niedawnego potwierdzenia tożsamości. Dostajesz też e-mail o utworzeniu tokenu, z imieniem członka, dla którego jest, więc token utworzony bez Twojej wiedzy nie umknie uwadze." }
       ]
     },
     {
@@ -42,7 +43,8 @@
         { "type": "list", "items": [
           "**Dane wrażliwe**: Finanse i Zdrowie są prywatne, więc ich pola są **domyślnie niezaznaczone**. Zaznacz je tylko wtedy, gdy token naprawdę tego potrzebuje. Zdrowie ma osobne pola **Odczyt**, **Zapis** i **Dokumenty**.",
           "**Zezwól na usuwanie**: pozwala tokenowi usuwać dane w modułach, do których może zapisywać. Wymaga pola Zapis i jest domyślnie wyłączone.",
-          "Pole, którego nie możesz użyć (nie masz dostępu do modułu albo tylko go przeglądasz), jest wyjaśnione obok. Token nie może zyskać dostępu, którego nie masz."
+          "Poziom pokazany przy każdym uprawnieniu to poziom wybranego członka. Token nigdy nie dostaje więcej, co jest sprawdzane przy każdym wywołaniu. Zdrowie i Finanse nadal wymagają zaznaczonych pól.",
+          "Pole, którego ten członek nie może użyć (nie ma dostępu do modułu albo tylko go przegląda), jest wyjaśnione obok. Token nie może zyskać dostępu, którego jego członek nie ma."
         ] },
         { "type": "tip", "text": "Daj tokenowi tylko to, czego potrzebuje jego program. Skrypt zakupowy potrzebuje Zakupów, nie Zdrowia." }
       ]
@@ -59,9 +61,10 @@
       "id": "list-revoke",
       "title": "Lista i unieważnianie",
       "blocks": [
-        { "type": "p", "text": "W sekcji **Tokeny** widzisz tokeny wszystkich członków: **Właściciel**, **Dostęp**, **Ważność**, **Utworzony**, **Ostatnio użyty** i **Wygasa**. Unieważnione tokeny zostają na liście około 30 dni." },
+        { "type": "p", "text": "W sekcji **Tokeny** widzisz tokeny wszystkich członków: członek, **Dla** kogo jest, kto go **Utworzył**, **Dostęp**, **Ważność**, **Utworzony**, **Ostatnio użyty** i **Wygasa**. Unieważnione tokeny zostają na liście około 30 dni." },
         { "type": "list", "items": [
-          "**Unieważnij** natychmiast zatrzymuje jeden token. Programy, które go używają, przestają działać.",
+          "**Unieważnij** natychmiast zatrzymuje jeden token. Programy, które go używają, przestają działać. Każdy administrator może unieważnić każdy token.",
+          "Gdy administrator straci rolę administratora, wszystkie powiązane z nim tokeny są unieważniane automatycznie: tokeny, które posiada, i tokeny, które utworzył dla innych członków.",
           "**Odłącz wszystko** (w sekcji **Odłącz wszystko**) unieważnia wszystkie tokeny naraz. Użyj tego, jeśli podejrzewasz wyciek tokenu. Potwierdź przyciskiem **Unieważnij wszystkie tokeny**."
         ] }
       ]
@@ -83,7 +86,7 @@
       "id": "audit",
       "title": "Co jest zapisywane",
       "blocks": [
-        { "type": "p", "text": "Każde wywołanie API pojawia się w [Dzienniku zdarzeń](/settings/audit) z tokenem i czynnością, tak samo jak czynność wykonana w aplikacji. Zapisywane jest też tworzenie, unieważnianie i przełączanie. Dziennik zdarzeń nigdy nie zapisuje treści żadnego rekordu." }
+        { "type": "p", "text": "Każde wywołanie API pojawia się w [Dzienniku zdarzeń](/settings/audit) z tokenem i czynnością, tak samo jak czynność wykonana w aplikacji. Przy tokenie, który dla członka utworzył ktoś inny, wpis podaje także jego twórcę. Zapisywane jest też tworzenie, unieważnianie i przełączanie. Dziennik zdarzeń nigdy nie zapisuje treści żadnego rekordu. Wpisy o wywołaniach API są przechowywane 1 rok, pozostałe 2 lata." }
       ]
     },
     {
@@ -99,12 +102,21 @@
       ]
     },
     {
+      "id": "consent-actions",
+      "title": "Zgody przez token",
+      "blocks": [
+        { "type": "p", "text": "API może też potwierdzać powiadomienia i zgody, o które aplikacja prosi człowieka: powiadomienie o AI przy imporcie przepisów, ustawienie **AI w Zdrowiu** osoby oraz powiadomienia o AI w Zdrowiu i o rozpoznanym tekście, potwierdzane przed uruchomieniem AI lub wysłaniem dokumentów." },
+        { "type": "p", "text": "Te czynności są **wrażliwe**. Każda jest zapisywana w dzienniku zdarzeń jako zgoda udzielona przez token, z tokenem i jego członkiem." },
+        { "type": "warning", "text": "Ostrzeżenie: asystent AI, który czyta niezaufane strony, wiadomości lub dokumenty, mógłby dać się oszukać ukrytym w nich tekstem i wywołać te czynności. Pola zapisu Przepisów lub Zdrowia (łącznie z Dokumentami) dawaj tylko programom, którym ufasz, i wybieraj krótką ważność." }
+      ]
+    },
+    {
       "id": "using-the-api",
       "title": "Wywoływanie API",
       "blocks": [
         {"type": "p", "text": "API używa wyłącznie JSON. Adres bazowy to `https://TWOJ-ADRES/api/v1`. Token wysyłaj w nagłówku `Authorization: Bearer TWÓJ_TOKEN` przy każdym żądaniu."},
         {"type": "steps", "title": "Pierwsze wywołanie", "items": ["W [Ustawienia > Dostęp do API](/settings/api-access) utwórz token i skopiuj go.", "Wywołaj `GET /api/v1/me` z tym nagłówkiem. Potwierdzi, że token działa, i pokaże, co może w poszczególnych modułach.", "Wywołaj listę, na przykład listę zadań, i odczytaj pole `data` w odpowiedzi."]},
-        {"type": "list", "items": ["**Stronicowanie**: listy przyjmują `limit` (od 1 do 100, domyślnie 25) i `cursor`. Jeśli odpowiedź zawiera `next_cursor`, wyślij go jako `cursor`, aby dostać następną stronę. Gdy jest pusty, masz wszystko.", "**Błędy**: odrzucone wywołanie zwraca `{\"error\": {\"code\": ..., \"message\": ...}}`. Kody: `unauthenticated` (401, brak, zły, wygasły lub unieważniony token), `forbidden` (403, token lub Ty nie możecie tego zrobić), `api_disabled` i `api_sensitive_disabled` (403, administrator wyłączył API albo Zdrowie i finanse), `not_found` (404, używany także gdy nie wolno Ci widzieć pozycji), `validation_failed` (422, z listą błędnych pól), `conflict` (409), `locked` (423) i `too_many_requests` (429).", "**Limity**: każdy token może wykonać 120 wywołań na minutę, 60 na minutę dla Finansów i Zdrowia oraz 10 przebiegów AI na godzinę i 30 na dobę. Po błędzie 429 chwilę poczekaj i spróbuj ponownie.", "**Język**: wyślij `Accept-Language: sk`, `pl` lub `en`, aby dostać komunikaty w tym języku."]},
+        {"type": "list", "items": ["**Stronicowanie**: listy przyjmują `limit` (od 1 do 100, domyślnie 25) i `cursor`. Jeśli odpowiedź zawiera `next_cursor`, wyślij go jako `cursor`, aby dostać następną stronę. Gdy jest pusty, masz wszystko.", "**Błędy**: odrzucone wywołanie zwraca `{\"error\": {\"code\": ..., \"message\": ...}}`. Kody: `unauthenticated` (401, brak, zły, wygasły lub unieważniony token), `forbidden` (403, token lub Ty nie możecie tego zrobić), `api_disabled` i `api_sensitive_disabled` (403, administrator wyłączył API albo Zdrowie i finanse), `not_found` (404, używany także gdy nie wolno Ci widzieć pozycji), `validation_failed` (422, z listą błędnych pól), `conflict` (409), `locked` (423) i `too_many_requests` (429).", "**Limity**: każdy token może wykonać 120 wywołań na minutę, 60 na minutę dla Finansów i Zdrowia oraz 10 przebiegów AI na godzinę i 30 na dobę. Po błędzie 429 chwilę poczekaj i spróbuj ponownie.", "**Pliki**: obrazy (katalog, sklepy, życzenia, zdjęcia przepisów) i dokumenty są pobierane jako pliki. Wysyłanie odbywa się jako multipart. Import CSV z banku i partie wysyłania w Zdrowiu działają jak w aplikacji.", "**E-mail i pobieranie**: wysłanie listy zakupów e-mailem przez API zużywa ten sam godzinowy i dobowy limit e-maili co aplikacja, a oba liczą się razem. Podglądy linków i pobieranie obrazu życzenia liczą się do ścisłego limitu AI. Linki udostępniania i administracja pozostają tylko w aplikacji.", "**Język**: wyślij `Accept-Language: sk`, `pl` lub `en`, aby dostać komunikaty w tym języku."]},
         {"type": "tip", "text": "Token może tylko to, co Ty możesz w aplikacji, a jeszcze mniej według zaznaczonych pól. Błąd 403 lub 404 zwykle oznacza brak pola albo Twojego własnego dostępu."}
       ]
     },

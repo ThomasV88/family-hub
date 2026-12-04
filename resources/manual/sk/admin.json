@@ -138,7 +138,7 @@
       "id": "audit-log",
       "title": "Záznam aktivity",
       "blocks": [
-        { "type": "p", "text": "[Nastavenia > Záznam aktivity](/settings/audit) zapisuje, kto čo urobil a kedy: prihlásenia, pozvánky, zmeny oprávnení, zmeny zabezpečenia a prístup k údajom v Zdraví a Financiách. Nikdy nezapisuje obsah žiadneho záznamu. Záznamy sa uchovávajú 2 roky. Zapisujú sa aj volania cez API token, s tokenom a akciou (pozrite [API prístup](api-access#audit))." },
+        { "type": "p", "text": "[Nastavenia > Záznam aktivity](/settings/audit) zapisuje, kto čo urobil a kedy: prihlásenia, pozvánky, zmeny oprávnení, zmeny zabezpečenia a prístup k údajom v Zdraví a Financiách. Nikdy nezapisuje obsah žiadneho záznamu. Záznamy sa uchovávajú 2 roky, volania API 1 rok. Zapisujú sa aj volania cez API token, s tokenom a akciou (pozrite [API prístup](api-access#audit))." },
         { "type": "p", "text": "Použite filtre **Člen**, **Typ udalosti** a dátumy a stlačte **Použiť filtre**. Hodí sa na otázky ako kto zmenil oprávnenie alebo kto otvoril záznam." }
       ]
     },

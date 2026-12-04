@@ -54,7 +54,7 @@
       "id": "api-tokens",
       "title": "Token widzi dokładnie to, co może jego właściciel",
       "blocks": [
-        { "type": "p", "text": "Token API (patrz [Dostęp do API](api-access#what)) działa jako administrator, który go utworzył, i widzi dokładnie to, co ta osoba może widzieć w aplikacji, nigdy więcej. Zdrowie i Finanse są uwzględnione tylko wtedy, gdy ich pola były zaznaczone przy tworzeniu tokenu, a administrator ma do nich osobiście dostęp. Zasady, na przykład ukrycie rezerwacji życzenia przed właścicielem listy, obowiązują także token." }
+        { "type": "p", "text": "Token API (patrz [Dostęp do API](api-access#what)) działa jako członek, dla którego został utworzony, i widzi dokładnie to, co ten członek może widzieć w aplikacji, nigdy więcej. Zdrowie i Finanse są uwzględnione tylko wtedy, gdy ich pola były zaznaczone przy tworzeniu tokenu, a ten członek ma do nich osobiście dostęp. Zasady, na przykład ukrycie rezerwacji życzenia przed właścicielem listy, obowiązują także token." }
       ]
     }
   ]

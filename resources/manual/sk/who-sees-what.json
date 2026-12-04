@@ -54,7 +54,7 @@
       "id": "api-tokens",
       "title": "Token vidí presne to, čo smie jeho držiteľ",
       "blocks": [
-        { "type": "p", "text": "API token (pozrite [API prístup](api-access#what)) koná ako správca, ktorý ho vytvoril, a vidí presne to, čo táto osoba smie vidieť v aplikácii, nikdy viac. Zdravie a Financie sú zahrnuté, iba ak boli ich políčka pri vytvorení tokenu zaškrtnuté a správca k nim má osobne prístup. Pravidlá, napríklad že rezervácia želania zostane skrytá pred majiteľom zoznamu, platia aj pre token." }
+        { "type": "p", "text": "API token (pozrite [API prístup](api-access#what)) koná ako člen, pre ktorého bol vytvorený, a vidí presne to, čo tento člen smie vidieť v aplikácii, nikdy viac. Zdravie a Financie sú zahrnuté, iba ak boli ich políčka pri vytvorení tokenu zaškrtnuté a tento člen k nim má osobne prístup. Pravidlá, napríklad že rezervácia želania zostane skrytá pred majiteľom zoznamu, platia aj pre token." }
       ]
     }
   ]
