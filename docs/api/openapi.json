@@ -1929,6 +1929,1037 @@
                 }
             }
         },
+        "/shopping/catalog/{item}/image": {
+            "get": {
+                "operationId": "shopping_get_catalog_image",
+                "summary": "Shopping get catalog image",
+                "description": "Download the catalog item picture as a JPEG attachment (variant full or thumb), never a URL. No picture answers 404.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:read"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:read"
+                ],
+                "x-required-level": "view",
+                "x-read-only": true,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "variant",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "full",
+                                "thumb"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The file, sent as an attachment (type depends on the stored file)",
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "shopping_upload_catalog_image",
+                "summary": "Shopping upload catalog image",
+                "description": "Set the catalog item picture as multipart (image). Same size limit and content checks as the web (the file is sniffed and re-encoded); at most 20 uploads a minute per member. Answers the catalog with has_image.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "image": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/CatalogItem"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "shopping_delete_catalog_image",
+                "summary": "Shopping delete catalog image",
+                "description": "Remove the catalog item picture. Needs the delete grant on the token.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/shopping/stores/{store}/image": {
+            "get": {
+                "operationId": "shopping_get_store_image",
+                "summary": "Shopping get store image",
+                "description": "Download the store logo picture as a JPEG attachment (variant full or thumb), never a URL. No picture answers 404.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:read"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:read"
+                ],
+                "x-required-level": "view",
+                "x-read-only": true,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "store",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "variant",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "full",
+                                "thumb"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The file, sent as an attachment (type depends on the stored file)",
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "shopping_upload_store_image",
+                "summary": "Shopping upload store image",
+                "description": "Set the store logo picture as multipart (image). Same size limit and content checks as the web (the file is sniffed and re-encoded); at most 20 uploads a minute per member. Answers the store with has_image.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "image": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "store",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Store"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "shopping_delete_store_image",
+                "summary": "Shopping delete store image",
+                "description": "Remove the store logo picture. Needs the delete grant on the token.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "store",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/shopping/lists/{list}/mail": {
+            "post": {
+                "operationId": "shopping_mail_list",
+                "summary": "Shopping mail list",
+                "description": "E-mail the list as plain text to addresses[] (same address rules and per-send limit as the web). Needs the right to e-mail the list. Shares the per-member hourly and daily mail budget with the web: over it answers 429 with Retry-After. Answers sent (the number of e-mails).",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "addresses": {
+                                        "type": "array",
+                                        "items": {}
+                                    }
+                                },
+                                "required": [
+                                    "addresses"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "list",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/shopping/catalog": {
+            "get": {
+                "operationId": "shopping_list_catalog",
+                "summary": "Shopping list catalog",
+                "description": "List the shared catalog items, the stores and the units (units are read-only reference data). Like the Settings page this needs Shopping edit: a view-only holder gets 404.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:read"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:read"
+                ],
+                "x-required-level": "view",
+                "x-read-only": true,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "shopping_create_catalog_item",
+                "summary": "Shopping create catalog item",
+                "description": "Add a catalog item (name, optional default_unit_id). A duplicate name is refused.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 80
+                                    },
+                                    "default_unit_id": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/CatalogItem"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/shopping/catalog/{item}": {
+            "patch": {
+                "operationId": "shopping_update_catalog_item",
+                "summary": "Shopping update catalog item",
+                "description": "Rename a catalog item and set its default unit (both name and default_unit_id are replaced, as in Settings).",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 80
+                                    },
+                                    "default_unit_id": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/CatalogItem"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "shopping_delete_catalog_item",
+                "summary": "Shopping delete catalog item",
+                "description": "Delete a catalog item and its picture; list items keep their name and quantity. Needs the delete grant on the token.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/shopping/stores": {
+            "post": {
+                "operationId": "shopping_create_store",
+                "summary": "Shopping create store",
+                "description": "Add a store (name). A duplicate name is refused.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Store"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/shopping/stores/{store}": {
+            "patch": {
+                "operationId": "shopping_update_store",
+                "summary": "Shopping update store",
+                "description": "Rename a store.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 60
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "store",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Store"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "shopping_delete_store",
+                "summary": "Shopping delete store",
+                "description": "Delete a store; open lists lose their store, finished lists keep the stored name. Needs the delete grant on the token.",
+                "tags": [
+                    "shopping"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "shopping:write",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "shopping:write",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "store",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
         "/recipes": {
             "get": {
                 "operationId": "recipes_list_recipes",
@@ -2311,7 +3342,7 @@
             "get": {
                 "operationId": "recipes_get_recipe",
                 "summary": "Recipes get recipe",
-                "description": "Read one recipe with its ingredients, steps, the holder's own marks (favourite, note, servings, ticks) and abilities. A private recipe of another member is 404. Photo binaries are not offered.",
+                "description": "Read one recipe with its ingredients, steps, the holder's own marks (favourite, note, servings, ticks) and abilities. A private recipe of another member is 404. The photo list names ids only; the bytes come from recipes_get_photo.",
                 "tags": [
                     "recipes"
                 ],
@@ -2644,6 +3675,415 @@
                 "responses": {
                     "204": {
                         "description": "Done, no content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/recipes/{recipe}/photos/{photo}": {
+            "get": {
+                "operationId": "recipes_get_photo",
+                "summary": "Recipes get photo",
+                "description": "Download one photo of a recipe the holder can see (size full or thumb) as a non-cacheable JPEG attachment. A photo of a private recipe of another member, or of another recipe, is 404.",
+                "tags": [
+                    "recipes"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "recipes:read"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "recipes:read"
+                ],
+                "x-required-level": "view",
+                "x-read-only": true,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "photo",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "full",
+                                "thumb"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The file, sent as an attachment (type depends on the stored file)",
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "recipes_delete_photo",
+                "summary": "Recipes delete photo",
+                "description": "Delete one photo of a recipe the holder authored (the next photo becomes the main one if needed). Needs the delete grant on the token.",
+                "tags": [
+                    "recipes"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "recipes:write",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "recipes:write",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "photo",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/recipes/{recipe}/photos": {
+            "post": {
+                "operationId": "recipes_upload_photo",
+                "summary": "Recipes upload photo",
+                "description": "Upload one photo (multipart field image) to a recipe the holder authored. Same size limit, content checks (JPEG, PNG, WebP, HEIC), re-encoding and per-recipe cap as the app. Writes are limited to 30 per minute. Answers the new photo.",
+                "tags": [
+                    "recipes"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "recipes:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "recipes:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "image": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/RecipePhoto"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/recipes/{recipe}/photos/{photo}/main": {
+            "post": {
+                "operationId": "recipes_set_main_photo",
+                "summary": "Recipes set main photo",
+                "description": "Make one photo the main photo of a recipe the holder authored. Answers the recipe's photo list.",
+                "tags": [
+                    "recipes"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "recipes:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "recipes:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "photo",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/RecipePhoto"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/recipes/{recipe}/photos/{photo}/move": {
+            "post": {
+                "operationId": "recipes_move_photo",
+                "summary": "Recipes move photo",
+                "description": "Move one photo one place earlier or later (direction) in a recipe the holder authored. Answers the recipe's photo list.",
+                "tags": [
+                    "recipes"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "recipes:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "recipes:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "direction": {
+                                        "type": "string",
+                                        "enum": [
+                                            "earlier",
+                                            "later"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "direction"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "photo",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/RecipePhoto"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "401": {
                         "$ref": "#/components/responses/Unauthorized"
@@ -3472,6 +4912,74 @@
                                 }
                             }
                         }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/recipes/imports/notice": {
+            "post": {
+                "operationId": "recipes_acknowledge_import_notice",
+                "summary": "Recipes acknowledge import notice",
+                "description": "SENSITIVE consent action: acknowledges the recipe AI notice for the holder (providers must equal the enabled set, else notice_changed). Audited as a consent event; an agent fed untrusted content could be tricked into calling it (prompt-injection risk).",
+                "tags": [
+                    "recipes"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "recipes:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "recipes:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "providers": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "maxLength": 20
+                                        },
+                                        "maxItems": 5
+                                    }
+                                },
+                                "required": [
+                                    "providers"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
                     },
                     "401": {
                         "$ref": "#/components/responses/Unauthorized"
@@ -5145,6 +6653,502 @@
                                     "required": [
                                         "data"
                                     ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/wishlist/wishes/{wish}/image": {
+            "get": {
+                "operationId": "wishlist_get_wish_image",
+                "summary": "Wishlist get wish image",
+                "description": "Download the picture of a wish the holder may see (own list, a managed list, a list they give to) as a JPEG attachment, variant full or thumb, never a URL. No picture, a hidden wish and an unknown id all answer 404. Outputs carry has_image.",
+                "tags": [
+                    "wishlist"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "wishlist:read"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "wishlist:read"
+                ],
+                "x-required-level": "view",
+                "x-read-only": true,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "wish",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "variant",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "full",
+                                "thumb"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The file, sent as an attachment (type depends on the stored file)",
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "wishlist_upload_wish_image",
+                "summary": "Wishlist upload wish image",
+                "description": "Set the picture of a wish the holder may edit as multipart (image). Same size limit and content checks as the web (the file is sniffed and re-encoded); at most 20 uploads a minute per member. Answers id and has_image.",
+                "tags": [
+                    "wishlist"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "wishlist:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "wishlist:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "image": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "wish",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "wishlist_delete_wish_image",
+                "summary": "Wishlist delete wish image",
+                "description": "Remove the picture of a wish the holder may edit. Needs the delete grant on the token.",
+                "tags": [
+                    "wishlist"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "wishlist:write",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "wishlist:write",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "wish",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/wishlist/wishes/{wish}/image/fetch": {
+            "post": {
+                "operationId": "wishlist_fetch_wish_image",
+                "summary": "Wishlist fetch wish image",
+                "description": "Ask the server to look for a picture on the wish links (a server-side fetch of a remote address, so it uses the strict per-token limit of 10 an hour and 30 a day). Answers 202; poll the wish for has_image. A picture uploaded by hand is never replaced (409).",
+                "tags": [
+                    "wishlist"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "wishlist:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "wishlist:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "ai",
+                "parameters": [
+                    {
+                        "name": "wish",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Accepted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/wishlist/link-preview": {
+            "post": {
+                "operationId": "wishlist_start_link_preview",
+                "summary": "Wishlist start link preview",
+                "description": "Start a link preview (title, description, picture) for an http(s) url (a server-side fetch of a remote address, so it uses the strict per-token limit). Answers 202 with a token to poll.",
+                "tags": [
+                    "wishlist"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "wishlist:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "wishlist:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "ai",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "url": {
+                                        "type": "string",
+                                        "pattern": "^https?://\\S+$",
+                                        "maxLength": 2048
+                                    }
+                                },
+                                "required": [
+                                    "url"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "Accepted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "get": {
+                "operationId": "wishlist_get_link_preview",
+                "summary": "Wishlist get link preview",
+                "description": "Status and result of a link preview the holder started (token): status pending|done, title, description, has_image, failures. Results live 5 minutes; another member token answers 404.",
+                "tags": [
+                    "wishlist"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "wishlist:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "wishlist:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9]{40}$"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/wishlist/link-preview/image": {
+            "get": {
+                "operationId": "wishlist_get_link_preview_image",
+                "summary": "Wishlist get link preview image",
+                "description": "The thumbnail (JPEG) a finished link preview found, by token (read scope: a file download is always a read, and the token only opens the holder own preview). No thumbnail or another member token answers 404.",
+                "tags": [
+                    "wishlist"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "wishlist:read"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "wishlist:read"
+                ],
+                "x-required-level": "view",
+                "x-read-only": true,
+                "x-destructive": false,
+                "x-sensitive": false,
+                "x-throttle": "default",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9]{40}$"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The file, sent as an attachment (type depends on the stored file)",
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
                                 }
                             }
                         }
@@ -7661,6 +9665,566 @@
                 }
             }
         },
+        "/finance/import": {
+            "get": {
+                "operationId": "finance_get_import_options",
+                "summary": "Finance get import options",
+                "description": "Start of the bank CSV import: the accounts the holder may import into (id, name, currency), the saved column-mapping profiles, recent import batches, the file limits and the allowed settings (encodings, date formats, delimiters). Needs finance:write like the web wizard.",
+                "tags": [
+                    "finance"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "finance:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "finance:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "finance_stage_import",
+                "summary": "Finance stage import",
+                "description": "Stage a bank CSV as a draft batch. Multipart: file, account_id and profile_id (saved profile) or settings (the column mapping, as a JSON string or settings[...] fields); optional save_profile, profile_name. Answers batch_id. Limit 10 per minute.",
+                "tags": [
+                    "finance"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "finance:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "finance:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "file": {
+                                        "type": "string"
+                                    },
+                                    "account_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 64
+                                    },
+                                    "profile_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 64
+                                    },
+                                    "settings": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "save_profile": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "profile_name": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 60
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/finance/import/preview": {
+            "post": {
+                "operationId": "finance_preview_import",
+                "summary": "Finance preview import",
+                "description": "Preview a bank CSV for the column mapping. Multipart: file (csv or txt, 2 MB) and optional encoding, delimiter, header_row. Answers the detected encoding and delimiter, the header row, the first sample rows and the record count; nothing is stored. Limit 30 per minute.",
+                "tags": [
+                    "finance"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "finance:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "finance:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "file": {
+                                        "type": "string"
+                                    },
+                                    "encoding": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 20
+                                    },
+                                    "delimiter": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 4
+                                    },
+                                    "header_row": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ],
+                                        "minimum": 0,
+                                        "maximum": 1000
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/finance/import/{batch}": {
+            "get": {
+                "operationId": "finance_get_import",
+                "summary": "Finance get import",
+                "description": "Review an import batch: a draft lists every staged row (date, amount in minor units, description, counterparty, state, probable match) and the counts; a committed batch its result. Another member's draft, a hidden account's batch and an unknown id answer 404.",
+                "tags": [
+                    "finance"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "finance:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "finance:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "parameters": [
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ImportBatch"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "finance_discard_import",
+                "summary": "Finance discard import",
+                "description": "Delete the holder's own draft batch. A committed, foreign, hidden or unknown batch answers 404. Needs the delete grant on the token. Limit 20 per minute.",
+                "tags": [
+                    "finance"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "finance:write",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "finance:write",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "parameters": [
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/finance/import/{batch}/commit": {
+            "post": {
+                "operationId": "finance_commit_import",
+                "summary": "Finance commit import",
+                "description": "Commit a draft batch: include is the list of staged row ids to import (at least one, no invalid rows), categories optionally maps a row id to a category id of the same kind. Creates the transactions and applies recurring matches. A batch that is already committed answers 409. Limit 20 per minute.",
+                "tags": [
+                    "finance"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "finance:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "finance:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "include": {
+                                        "type": "array",
+                                        "items": {}
+                                    },
+                                    "categories": {
+                                        "type": [
+                                            "array",
+                                            "null"
+                                        ],
+                                        "items": {}
+                                    }
+                                },
+                                "required": [
+                                    "include"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ImportBatch"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/finance/import/{batch}/undo": {
+            "post": {
+                "operationId": "finance_undo_import",
+                "summary": "Finance undo import",
+                "description": "Undo a committed batch: its untouched imported transactions are removed, edited ones are kept. A draft batch answers 404; an already undone batch changes nothing. Needs the delete grant on the token. Limit 20 per minute.",
+                "tags": [
+                    "finance"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "finance:write",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "finance:write",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "parameters": [
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ImportBatch"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
         "/health/people": {
             "get": {
                 "operationId": "health_list_people",
@@ -8309,6 +10873,95 @@
                     },
                     {
                         "name": "record",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/ai-consent": {
+            "patch": {
+                "operationId": "health_set_ai_consent",
+                "summary": "Health set ai consent",
+                "description": "SENSITIVE consent action: turns the per-person AI setting on or off (value) for a person the holder may change. Audited as a consent event; an agent fed untrusted content could be tricked into calling it (prompt-injection risk). Other people answer 404.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:write"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:write"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "value": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "value"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "person",
                         "in": "path",
                         "required": true,
                         "schema": {
@@ -10214,7 +12867,7 @@
             "post": {
                 "operationId": "health_upload_document",
                 "summary": "Health upload document",
-                "description": "Upload one file for a person as multipart (file, optional title and visit_id). Same limits and content checks as the web: PDF, JPEG, PNG, WebP or HEIC. Answers the new document. Needs the documents scope.",
+                "description": "Upload one file for a person as multipart (file, optional title and visit_id, or upload_batch_id to add it to the person's open upload batch). Same limits and content checks as the web: PDF, JPEG, PNG, WebP or HEIC. Answers the new document. Needs the documents scope.",
                 "tags": [
                     "health"
                 ],
@@ -10258,6 +12911,13 @@
                                             "null"
                                         ],
                                         "maxLength": 64
+                                    },
+                                    "upload_batch_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 64
                                     }
                                 }
                             }
@@ -10293,6 +12953,989 @@
                                 }
                             }
                         }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/upload-batches": {
+            "post": {
+                "operationId": "health_create_upload_batch",
+                "summary": "Health create upload batch",
+                "description": "SENSITIVE consent action: acknowledged lets documents leave the server for an AI provider; audited, prompt-injection risk. Person AI consent still needed. 409 notice_required lists providers, text_notice; resend with acknowledged true. Starts the batch or answers the open one. 10/hour.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:write",
+                            "health:documents"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:write",
+                    "health:documents"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "ai",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "acknowledged": {
+                                        "type": "boolean"
+                                    },
+                                    "providers": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "codex",
+                                                "copilot"
+                                            ]
+                                        },
+                                        "maxItems": 5
+                                    },
+                                    "text_notice": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/upload-batches/{batch}": {
+            "get": {
+                "operationId": "health_get_upload_batch",
+                "summary": "Health get upload batch",
+                "description": "An upload batch with its items (id, document id, title, kind, state), counts, limits and whether AI is usable. The right to change the person is needed; a hidden or unknown batch answers 404. Needs the documents scope.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:read",
+                            "health:documents"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:read",
+                    "health:documents"
+                ],
+                "x-required-level": "view",
+                "x-read-only": true,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UploadBatch"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "health_delete_upload_batch",
+                "summary": "Health delete upload batch",
+                "description": "Delete an upload batch with its unfinished documents. Answers the number of documents removed. Needs the documents scope and the delete grant on the token.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:write",
+                            "health:documents",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:write",
+                    "health:documents",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/upload-batches/{batch}/status": {
+            "get": {
+                "operationId": "health_get_upload_batch_status",
+                "summary": "Health get upload batch status",
+                "description": "The polling view of an upload batch: counts and the state of every item. The right to change the person is needed; a hidden or unknown batch answers 404. Needs the documents scope.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:read",
+                            "health:documents"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:read",
+                    "health:documents"
+                ],
+                "x-required-level": "view",
+                "x-read-only": true,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UploadBatch"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/upload-batches/{batch}/current": {
+            "put": {
+                "operationId": "health_set_batch_current",
+                "summary": "Health set batch current",
+                "description": "Move the review cursor of an upload batch to one of its items (item_id). Answers 204. Needs the documents scope. A hidden, foreign or unknown batch or item answers 404.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:write",
+                            "health:documents"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:write",
+                    "health:documents"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "item_id": {
+                                        "type": "string",
+                                        "maxLength": 64
+                                    }
+                                },
+                                "required": [
+                                    "item_id"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/upload-batches/{batch}/items/{item}/choices": {
+            "put": {
+                "operationId": "health_set_batch_choices",
+                "summary": "Health set batch choices",
+                "description": "Save the approve or reject choice per proposed finding of one item: choices is keyed by finding key with decision and optional edited values. Answers the stored choices; 409 not_ready without a ready proposal. Needs the documents scope. A hidden or unknown batch or item is 404.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:write",
+                            "health:documents"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:write",
+                    "health:documents"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "choices": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "decision": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "approve",
+                                                        "reject"
+                                                    ]
+                                                },
+                                                "values": {
+                                                    "type": [
+                                                        "array",
+                                                        "null"
+                                                    ],
+                                                    "items": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "maxLength": 2000
+                                                    },
+                                                    "maxItems": 12
+                                                }
+                                            },
+                                            "required": [
+                                                "decision"
+                                            ]
+                                        },
+                                        "maxItems": 200
+                                    }
+                                },
+                                "required": [
+                                    "choices"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/upload-batches/{batch}/items/{item}/adjustments": {
+            "put": {
+                "operationId": "health_set_batch_adjustments",
+                "summary": "Health set batch adjustments",
+                "description": "Save the brightness (50 to 150), contrast (50 to 200) and black-and-white choice of the AI copy of one item. The file is untouched. Needs the documents scope. A hidden, foreign or unknown batch or item answers 404.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:write",
+                            "health:documents"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:write",
+                    "health:documents"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "brightness": {
+                                        "type": "integer",
+                                        "minimum": 50,
+                                        "maximum": 150
+                                    },
+                                    "contrast": {
+                                        "type": "integer",
+                                        "minimum": 50,
+                                        "maximum": 200
+                                    },
+                                    "bw": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "brightness",
+                                    "contrast",
+                                    "bw"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/upload-batches/{batch}/items/{item}/rescan": {
+            "post": {
+                "operationId": "health_rescan_batch_item",
+                "summary": "Health rescan batch item",
+                "description": "SENSITIVE consent action: acknowledged lets documents leave the server for an AI provider; audited, prompt-injection risk. Person AI consent still needed. 409 notice_required lists providers, text_notice; resend with acknowledged true. Rescans one item. 10/hour.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:write",
+                            "health:documents"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:write",
+                    "health:documents"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "ai",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "acknowledged": {
+                                        "type": "boolean"
+                                    },
+                                    "providers": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "codex",
+                                                "copilot"
+                                            ]
+                                        },
+                                        "maxItems": 5
+                                    },
+                                    "text_notice": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Accepted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/upload-batches/{batch}/items/{item}/continue": {
+            "post": {
+                "operationId": "health_continue_batch_item",
+                "summary": "Health continue batch item",
+                "description": "Finish one item: approved findings become records, rejected ones are decided; the next document may start AI work (10 per hour per token). Answers result, next_item_id and counts; 409 not_ready, 422 for invalid values. Needs the documents scope. A hidden item is 404.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:write",
+                            "health:documents"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:write",
+                    "health:documents"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": false,
+                "x-sensitive": true,
+                "x-throttle": "ai",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationFailed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/health/people/{person}/upload-batches/{batch}/items/{item}": {
+            "delete": {
+                "operationId": "health_remove_batch_item",
+                "summary": "Health remove batch item",
+                "description": "Remove one unfinished document of an upload batch with its files. Answers 204; 409 for a finished item. Needs the documents scope and the delete grant on the token. Needs the documents scope. A hidden, foreign or unknown batch or item answers 404.",
+                "tags": [
+                    "health"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": [
+                            "health:write",
+                            "health:documents",
+                            "delete"
+                        ]
+                    }
+                ],
+                "x-scopes": [
+                    "health:write",
+                    "health:documents",
+                    "delete"
+                ],
+                "x-required-level": "edit",
+                "x-read-only": false,
+                "x-destructive": true,
+                "x-sensitive": true,
+                "x-throttle": "sensitive",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "batch",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, no content"
                     },
                     "401": {
                         "$ref": "#/components/responses/Unauthorized"
@@ -10991,7 +14634,7 @@
             "post": {
                 "operationId": "health_start_ai_run",
                 "summary": "Health start ai run",
-                "description": "Queue an AI extraction for a document. Limited to 10 per hour and 30 per day per token. Needs the person's AI consent and the notice acknowledged in the app, otherwise 409. Answers 202 with the run id.",
+                "description": "SENSITIVE consent action: acknowledged lets documents leave the server for an AI provider; audited, prompt-injection risk. Person AI consent still needed. 409 notice_required lists providers, text_notice; resend with acknowledged true. Queues a run (202). 10/hour, 30/day.",
                 "tags": [
                     "health"
                 ],
@@ -11012,6 +14655,35 @@
                 "x-destructive": false,
                 "x-sensitive": true,
                 "x-throttle": "ai",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "acknowledged": {
+                                        "type": "boolean"
+                                    },
+                                    "providers": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "codex",
+                                                "copilot"
+                                            ]
+                                        },
+                                        "maxItems": 5
+                                    },
+                                    "text_notice": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
                 "parameters": [
                     {
                         "name": "person",
@@ -11951,6 +15623,11 @@
                                 "items": {
                                     "type": "string"
                                 }
+                            },
+                            "details": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "description": "machine-readable context for some refusals, never input values"
                             }
                         }
                     }
@@ -12193,6 +15870,51 @@
                     "catalog_item_id"
                 ]
             },
+            "CatalogItem": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "default_unit_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "has_image": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "default_unit_id",
+                    "has_image"
+                ]
+            },
+            "Store": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "has_image": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "has_image"
+                ]
+            },
             "RecipeSummary": {
                 "type": "object",
                 "properties": {
@@ -12345,6 +16067,25 @@
                     "abilities"
                 ]
             },
+            "RecipePhoto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "position": {
+                        "type": "integer"
+                    },
+                    "is_main": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "id",
+                    "position",
+                    "is_main"
+                ]
+            },
             "RecipeImport": {
                 "type": "object",
                 "properties": {
@@ -12418,6 +16159,9 @@
                     "urls": {
                         "type": "array"
                     },
+                    "has_image": {
+                        "type": "boolean"
+                    },
                     "received": {
                         "type": "boolean"
                     },
@@ -12437,6 +16181,7 @@
                     "size_notes",
                     "priority",
                     "urls",
+                    "has_image",
                     "received",
                     "received_by"
                 ]
@@ -12549,6 +16294,9 @@
                     "urls": {
                         "type": "array"
                     },
+                    "has_image": {
+                        "type": "boolean"
+                    },
                     "received": {
                         "type": "boolean"
                     },
@@ -12574,6 +16322,7 @@
                     "size_notes",
                     "priority",
                     "urls",
+                    "has_image",
                     "received",
                     "received_by",
                     "reservation"
@@ -12865,6 +16614,48 @@
                     "window_days"
                 ]
             },
+            "ImportBatch": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "account_id": {
+                        "type": "string"
+                    },
+                    "account_name": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "counts": {
+                        "type": "object"
+                    },
+                    "rows": {
+                        "type": "array"
+                    },
+                    "result": {
+                        "type": [
+                            "object",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "status",
+                    "account_id",
+                    "account_name",
+                    "currency",
+                    "counts",
+                    "rows",
+                    "result"
+                ]
+            },
             "Person": {
                 "type": "object",
                 "properties": {
@@ -13134,6 +16925,35 @@
                     "uploaded_on",
                     "size_bytes",
                     "permanent_delete"
+                ]
+            },
+            "UploadBatch": {
+                "type": "object",
+                "properties": {
+                    "batch": {
+                        "type": "object"
+                    },
+                    "items": {
+                        "type": "array"
+                    },
+                    "limits": {
+                        "type": [
+                            "object",
+                            "null"
+                        ]
+                    },
+                    "ai": {
+                        "type": [
+                            "object",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "batch",
+                    "items",
+                    "limits",
+                    "ai"
                 ]
             },
             "DocumentText": {

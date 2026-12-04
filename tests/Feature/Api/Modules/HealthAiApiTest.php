@@ -29,7 +29,7 @@ function haiapiSetup(bool $consent = true, bool $ack = true, AccessLevel $level 
     return [$user, $person, $doc];
 }
 
-test('starting a run needs the person\'s consent and the in-app notice, then queues one run and audits ids only', function () {
+test('starting a run needs the person\'s consent and the acknowledged notice, then queues one run and audits ids only', function () {
     [$user, $person, $doc] = haiapiSetup(consent: false);
     $url = "/api/v1/health/people/{$person->id}/documents/{$doc->id}/ai";
     $scopes = ['health:write', 'health:documents'];
@@ -44,8 +44,8 @@ test('starting a run needs the person\'s consent and the in-app notice, then que
     DB::table('medical_subjects')->where('id', $person->id)->update(['ai_consent' => true]);
     DB::table('ai_notice_acks')->delete();
     hdapiNext();
-    // The token cannot acknowledge the notice for the member, even when it sends the flag.
-    $r = $this->postJson($url, ['acknowledged' => true, 'providers' => ['codex']], hdapiHeaders($user, $scopes))->assertStatus(409);
+    // Without the flag the notice is refused (acknowledging through a token: HealthNoticeApiTest).
+    $r = $this->postJson($url, [], hdapiHeaders($user, $scopes))->assertStatus(409);
     expect($r->json('error.errors'))->toBe(['notice_required'])->and(MedicalAiExtraction::count())->toBe(0)->and(DB::table('ai_notice_acks')->count())->toBe(0);
 
     HealthDocApi::acknowledge($user);

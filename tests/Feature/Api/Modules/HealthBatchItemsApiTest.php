@@ -119,7 +119,7 @@ test('a rescan needs the in-app notice, and an acknowledged member starts it and
     $url = "/api/v1/health/people/{$person->id}/upload-batches/$batch/items/$item/rescan";
     $h = fn () => ApiActor::headers($user, ['health:write', 'health:documents']);
 
-    $r = $this->postJson($url, ['acknowledged' => true, 'providers' => ['codex']], $h())->assertStatus(409);
+    $r = $this->postJson($url, [], $h())->assertStatus(409);
     expect($r->json('error.errors'))->toBe(['notice_required'])
         ->and(DB::table('medical_upload_batch_items')->where('id', $item)->value('rescan_count'))->toBe(0)
         ->and(DB::table('ai_notice_acks')->count())->toBe(0);
