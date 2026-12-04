@@ -637,11 +637,11 @@
             "orphans_body": "Tieto kľúče sú stále uložené, ale aplikácia ich už nepoužíva. Ostávajú zachované, nič sa nestráca; nikde sa nezobrazujú."
         },
         "api": {
-            "intro": "Osobné API tokeny umožňujú skriptu alebo inému programu používať rodinný hub vo vašom mene. Token môže používať len moduly, ku ktorým máte prístup vy sami. Zobrazí sa raz, preto ho uchovajte ako heslo.",
+            "intro": "Osobné API tokeny umožňujú skriptu alebo inému programu používať rodinný hub vo vašom mene alebo, ako správca, v mene iného člena. Token môže používať len to, na čo má prístup jeho držiteľ. Zobrazí sa raz, preto ho uchovajte ako heslo.",
             "openapi_link": "Stiahnuť popis API (OpenAPI)",
             "openapi_note": "Strojovo čitateľný popis všetkých operácií, ktoré API ponúka. Neobsahuje žiadne dáta ani tokeny.",
             "create_title": "Vytvoriť token",
-            "create_intro": "Vyberte názov, čo smie token robiť a ako dlho platí.",
+            "create_intro": "Vyberte, pre koho je token, názov, čo smie token robiť a ako dlho platí.",
             "name_label": "Názov tokenu",
             "name_hint": "Napríklad „Domáci skript“. Najviac 60 znakov.",
             "scopes_legend": "Čo smie token robiť",
@@ -738,7 +738,17 @@
                 "revoked": "Token zrušený",
                 "revoked_all": "Zrušené tokeny: {count}",
                 "mode_saved": "API prístup zmenený"
-            }
+            },
+            "holder_label": "Token pre",
+            "holder_self": "Ja ({name})",
+            "holder_cannot_sign_in": "{name} (nemôže sa prihlásiť)",
+            "member_access": "Prístup člena {name}: {level}",
+            "holder_no_access_hint": "Tento člen nemá prístup k modulu {module}: token tam bude odmietnutý.",
+            "holder_view_only_hint": "Tento člen môže modul {module} len zobraziť: zápisy budú odmietnuté.",
+            "token_for": "Token pre {name}",
+            "list_for": "Pre {name}",
+            "list_created_by": "Vytvoril {name}",
+            "list_creator_gone": "Vytvoril bývalý člen"
         }
     },
     "permissions": {

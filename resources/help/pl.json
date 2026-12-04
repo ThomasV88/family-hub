@@ -390,13 +390,17 @@
             "title": "Członkowie listy wspólnej",
             "text": "Członkowie to członkowie rodziny z uprawnieniem do edycji Listy życzeń. Każdy członek może dodawać życzenia i zarządzać listą. Członek usunięty z listy Prezenty od innych widzi potem jej rezerwacje jak każdy inny darczyńca."
         },
+        "api.holder": {
+            "title": "Dla kogo jest token",
+            "text": "Wybierz, w czyim imieniu działa token. Ma uprawnienia tego członka, sprawdzane przy każdym wywołaniu, nigdy Twoje. Zdrowie i finanse nadal wymagają zaznaczonych zakresów. Członek, który nie może się zalogować, nie może mieć tokenu."
+        },
         "api.token_name": {
             "title": "Nazwa tokenu",
             "text": "Etykieta widoczna tylko dla Ciebie, aby później odróżnić tokeny, na przykład po programie, który go używa. Nie wpływa na to, co token może robić."
         },
         "api.scopes": {
             "title": "Co token może robić",
-            "text": "Odczyt pozwala programowi widzieć dane, zapis pozwala je tworzyć i zmieniać. Token może używać tylko modułów, do których Ty sam masz dostęp; sama rola administratora nie daje dostępu do modułów. Przy każdym module widzisz swój poziom."
+            "text": "Odczyt pozwala programowi widzieć dane, zapis pozwala je tworzyć i zmieniać. Token działa z dostępem swojego posiadacza, więc moduł, którego wybrany członek nie może używać, pozostaje zamknięty. Przy każdym module widzisz poziom wybranego członka."
         },
         "api.sensitive_scopes": {
             "title": "Dane wrażliwe",

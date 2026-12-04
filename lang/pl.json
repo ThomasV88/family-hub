@@ -637,11 +637,11 @@
             "orphans_body": "Te klucze są nadal zapisane, ale aplikacja już ich nie używa. Zostają zachowane, nic nie ginie; nigdzie się nie wyświetlają."
         },
         "api": {
-            "intro": "Osobiste tokeny API pozwalają skryptowi lub innemu programowi korzystać z family hub w Twoim imieniu. Token może używać tylko modułów, do których Ty sam masz dostęp. Pokazuje się raz, więc przechowuj go jak hasło.",
+            "intro": "Osobiste tokeny API pozwalają skryptowi lub innemu programowi korzystać z family hub w Twoim imieniu lub, jako administrator, w imieniu innego członka. Token może używać tylko tego, do czego ma dostęp jego posiadacz. Pokazuje się raz, więc przechowuj go jak hasło.",
             "openapi_link": "Pobierz opis API (OpenAPI)",
             "openapi_note": "Opis wszystkich operacji API w formacie czytelnym dla maszyn. Nie zawiera danych ani tokenów.",
             "create_title": "Utwórz token",
-            "create_intro": "Wybierz nazwę, co token może robić i jak długo ważny.",
+            "create_intro": "Wybierz, dla kogo jest token, nazwę, co token może robić i jak długo ważny.",
             "name_label": "Nazwa tokenu",
             "name_hint": "Na przykład „Domowy skrypt”. Maksymalnie 60 znaków.",
             "scopes_legend": "Co token może robić",
@@ -738,7 +738,17 @@
                 "revoked": "Token unieważniony",
                 "revoked_all": "Unieważnione tokeny: {count}",
                 "mode_saved": "Dostęp do API zmieniony"
-            }
+            },
+            "holder_label": "Token dla",
+            "holder_self": "Ja ({name})",
+            "holder_cannot_sign_in": "{name} (nie może się zalogować)",
+            "member_access": "Dostęp członka {name}: {level}",
+            "holder_no_access_hint": "Ten członek nie ma dostępu do modułu {module}: token zostanie tam odrzucony.",
+            "holder_view_only_hint": "Ten członek może tylko przeglądać moduł {module}: zapisy zostaną odrzucone.",
+            "token_for": "Token dla {name}",
+            "list_for": "Dla {name}",
+            "list_created_by": "Utworzył {name}",
+            "list_creator_gone": "Utworzył były członek"
         }
     },
     "permissions": {

@@ -390,13 +390,17 @@
             "title": "Group list members",
             "text": "Members are family members with Wishlist edit access. Every member can add wishes and manage the list. A member removed from a Gifts from others list can afterwards see its reservations like any other giver."
         },
+        "api.holder": {
+            "title": "Who the token is for",
+            "text": "Choose who the token acts as. It gets that member's own permissions, checked on every call, never yours. Health and finance still need their scopes ticked. Members who cannot sign in cannot hold a token."
+        },
         "api.token_name": {
             "title": "Token name",
             "text": "A label only you see, so you can tell tokens apart later, for example the program that uses it. It has no effect on what the token can do."
         },
         "api.scopes": {
             "title": "What the token may do",
-            "text": "Read lets a program see data, Write lets it create and change data. A token can only use modules you yourself have access to; the administrator role alone gives no module access. Next to each module you see your own level."
+            "text": "Read lets a program see data, Write lets it create and change data. A token acts with its holder's own access, so a module the chosen member cannot use stays closed. Next to each module you see the chosen member's level."
         },
         "api.sensitive_scopes": {
             "title": "Sensitive data",

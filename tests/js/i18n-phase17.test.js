@@ -14,6 +14,9 @@ describe('phase 17 locale parity (lang)', () => {
     it('has the API access keys', () => {
         expect(KEYS.length).toBeGreaterThan(80);
         expect(get(lang.en, 'settings.api.hint.none')).toBeTruthy();
+        for (const k of ['holder_label', 'holder_self', 'holder_cannot_sign_in', 'member_access', 'holder_no_access_hint', 'holder_view_only_hint', 'token_for', 'list_for', 'list_created_by', 'list_creator_gone']) {
+            expect(KEYS).toContain(`settings.api.${k}`);
+        }
     });
 
     it('every key exists and is non-empty in en, sk and pl, and sk and pl add nothing', () => {

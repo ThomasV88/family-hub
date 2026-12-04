@@ -18,6 +18,7 @@ const props = defineProps({
     sections: { type: Array, default: () => [] },
     tokens: { type: Array, default: () => [] },
     scopeCatalogue: { type: Array, default: () => [] },
+    members: { type: Array, default: () => [] },
     ownLevels: { type: Object, default: () => ({}) },
     lifetimes: { type: Array, default: () => ['d30', 'd90', 'y1', 'unlimited'] },
     mode: { type: String, default: 'on' },
@@ -41,7 +42,7 @@ function reload() {
 }
 
 function onCreated(data) {
-    shown.value = { name: data.grant?.name ?? '', token: data.token };
+    shown.value = { name: data.grant?.name ?? '', token: data.token, holder: data.holder && !data.holder.isSelf ? data.holder.name : '' };
     copied.value = false;
     reload();
 }
@@ -106,7 +107,7 @@ async function saveMode() {
             <p class="api__intro">{{ t('settings.api.intro') }}</p>
 
             <UiCard>
-                <TokenForm :catalogue="scopeCatalogue" :own-levels="ownLevels" :lifetimes="lifetimes" @created="onCreated" />
+                <TokenForm :catalogue="scopeCatalogue" :members="members" :own-levels="ownLevels" :lifetimes="lifetimes" @created="onCreated" />
             </UiCard>
 
             <UiCard :title="t('settings.api.list_title')">
@@ -144,6 +145,7 @@ async function saveMode() {
         </div>
 
         <UiDialog :open="shown !== null" :title="t('settings.api.token_title')" :dismissable="false">
+            <p v-if="shown?.holder" class="api__note" data-testid="token-for">{{ t('settings.api.token_for', { name: shown.holder }) }}</p>
             <p class="api__note">{{ t('settings.api.token_body', { name: shown?.name ?? '' }) }}</p>
             <p class="api__token" data-testid="one-time-token"><code>{{ shown?.token }}</code></p>
             <p class="api__note" role="status">{{ copied ? t('settings.api.token_copied') : '' }}</p>

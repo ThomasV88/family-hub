@@ -637,11 +637,11 @@
             "orphans_body": "These keys are still stored but no longer used in the app. They are kept, so nothing is lost; they are not shown anywhere."
         },
         "api": {
-            "intro": "Personal API tokens let a script or another program use the family hub for you. A token can only use modules you yourself have access to. It is shown once, so keep it like a password.",
+            "intro": "Personal API tokens let a script or another program use the family hub for you or, as an administrator, for another member. A token can only use what its holder has access to. It is shown once, so keep it like a password.",
             "openapi_link": "Download API description (OpenAPI)",
             "openapi_note": "The machine-readable description of every operation the API offers. It contains no data and no tokens.",
             "create_title": "Create a token",
-            "create_intro": "Choose a name, what the token may do and how long it lasts.",
+            "create_intro": "Choose who the token is for, a name, what the token may do and how long it lasts.",
             "name_label": "Token name",
             "name_hint": "For example \"Home script\". Up to 60 characters.",
             "scopes_legend": "What the token may do",
@@ -738,7 +738,17 @@
                 "revoked": "Token revoked",
                 "revoked_all": "All tokens revoked: {count}",
                 "mode_saved": "API access changed"
-            }
+            },
+            "holder_label": "Token for",
+            "holder_self": "Me ({name})",
+            "holder_cannot_sign_in": "{name} (cannot sign in)",
+            "member_access": "Access of {name}: {level}",
+            "holder_no_access_hint": "This member has no access to {module}: the token will be refused there.",
+            "holder_view_only_hint": "This member can only view {module}: writes will be refused.",
+            "token_for": "Token for {name}",
+            "list_for": "For {name}",
+            "list_created_by": "Created by {name}",
+            "list_creator_gone": "Created by a former member"
         }
     },
     "permissions": {

@@ -500,6 +500,12 @@
             "field": "rescan"
         },
         {
+            "key": "api.holder",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "holder"
+        },
+        {
             "key": "api.token_name",
             "area": "settings",
             "screen": "api_access",

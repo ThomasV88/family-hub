@@ -8,7 +8,7 @@ import UiTag from '../../Components/ui/UiTag.vue';
 import { KeyRound } from '@lucide/vue';
 
 defineProps({
-    // [{ id, holder, name, scopes, lifetime, created_at, last_used_at, expires_at, revoked_at }]
+    // [{ id, holder, holderId, createdBy, name, scopes, lifetime, created_at, last_used_at, expires_at, revoked_at }]
     tokens: { type: Array, default: () => [] },
     busy: { type: Boolean, default: false },
 });
@@ -18,6 +18,11 @@ const { t, locale } = useI18n();
 const asking = ref(null);
 
 const date = (iso) => (iso ? new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(iso)) : '');
+// Hidden when the creator is the holder; "former member" when the creator account is gone.
+const creatorLine = (row) => {
+    if (row.createdBy == null) return t('settings.api.list_creator_gone');
+    return row.createdBy === row.holder ? '' : t('settings.api.list_created_by', { name: row.createdBy });
+};
 const expired = (row) => !row.revoked_at && row.expires_at && new Date(row.expires_at).getTime() <= Date.now();
 </script>
 
@@ -39,11 +44,14 @@ const expired = (row) => !row.revoked_at && row.expires_at && new Date(row.expir
                         @click="asking = row"
                     >{{ t('settings.api.revoke') }}</UiButton>
                 </div>
+                <p class="tl__who">
+                    <span data-holder>{{ t('settings.api.list_for', { name: row.holder ?? '' }) }}</span>
+                    <span v-if="creatorLine(row)" data-creator>{{ creatorLine(row) }}</span>
+                </p>
                 <ul class="tl__scopes" :aria-label="t('settings.api.col_scopes')">
                     <li v-for="scope in row.scopes" :key="scope" class="tl__scope"><code>{{ scope }}</code></li>
                 </ul>
                 <dl class="tl__meta">
-                    <div><dt>{{ t('settings.api.col_holder') }}</dt><dd>{{ row.holder }}</dd></div>
                     <div><dt>{{ t('settings.api.col_lifetime') }}</dt><dd>{{ t(`settings.api.lifetime.${row.lifetime}`) }}</dd></div>
                     <div><dt>{{ t('settings.api.col_created') }}</dt><dd>{{ date(row.created_at) }}</dd></div>
                     <div><dt>{{ t('settings.api.col_last_used') }}</dt><dd>{{ row.last_used_at ? date(row.last_used_at) : t('settings.api.never') }}</dd></div>
@@ -70,6 +78,8 @@ const expired = (row) => !row.revoked_at && row.expires_at && new Date(row.expir
 .tl__item.is-revoked { color: var(--color-text-muted); }
 .tl__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .tl__name { margin: 0; font-size: var(--text-base); flex: 1 1 10rem; overflow-wrap: anywhere; }
+.tl__who { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--text-sm); }
+.tl__who [data-creator] { color: var(--color-text-muted); }
 .tl__scopes { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .tl__scope code { font-size: var(--text-sm); padding: 2px var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow-wrap: anywhere; }
 .tl__meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-2) var(--space-4); margin: 0; font-size: var(--text-sm); }

@@ -14,7 +14,9 @@ import { buildScopes, groupModules, hasWrite, isRead, isWrite, levelHint, toggle
 const props = defineProps({
     // [{ module, sensitive, scopes: [...] }] in the published order.
     catalogue: { type: Array, required: true },
-    // module => 'none' | 'view' | 'edit': the admin's own live level.
+    // [{ id, name, isSelf, canHold, levels: { module: 'none' | 'view' | 'edit' } }]: who a token can be for, with live levels.
+    members: { type: Array, default: () => [] },
+    // module => level of the admin: used when no member list is passed.
     ownLevels: { type: Object, default: () => ({}) },
     lifetimes: { type: Array, default: () => ['d30', 'd90', 'y1', 'unlimited'] },
 });
@@ -25,6 +27,7 @@ const uid = useId();
 const name = ref('');
 const selected = ref([]); // nothing ticked on mount: health and finance start off
 const lifetime = ref('d30');
+const holderId = ref(props.members.find((m) => m.isSelf)?.id ?? null);
 const allowDelete = ref(false);
 const busy = ref(false);
 const nameError = ref('');
@@ -36,13 +39,34 @@ const canDelete = computed(() => hasWrite(selected.value));
 const warn = computed(() => unlimitedSensitive(selected.value, lifetime.value, props.catalogue));
 const lifetimeOptions = computed(() => props.lifetimes.map((value) => ({ value, label: t(`settings.api.lifetime.${value}`) })));
 
+const holder = computed(() => props.members.find((m) => String(m.id) === String(holderId.value)) ?? null);
+const isSelf = computed(() => !holder.value || holder.value.isSelf);
+const levels = computed(() => (holder.value ? holder.value.levels : props.ownLevels) ?? {});
+const holderOptions = computed(() =>
+    props.members.map((m) => ({
+        value: m.id,
+        label: m.isSelf ? t('settings.api.holder_self', { name: m.name }) : m.canHold ? m.name : t('settings.api.holder_cannot_sign_in', { name: m.name }),
+        disabled: !m.canHold,
+    })),
+);
+const holderError = ref('');
+
 const has = (scope) => selected.value.includes(scope);
 const scopeLabel = (scope) => (isRead(scope) ? t('settings.api.read') : isWrite(scope) ? t('settings.api.write') : t('settings.api.documents'));
 const moduleName = (mod) => t(`settings.api.module.${mod}`);
-const levelText = (mod) => t(`settings.api.level.${props.ownLevels?.[mod] ?? 'none'}`);
-const hintText = (scope) => {
-    const hint = levelHint(scope, props.ownLevels);
-    return hint ? t(`settings.api.hint.${hint}`) : '';
+const levelText = (mod) => t(`settings.api.level.${levels.value?.[mod] ?? 'none'}`);
+const accessText = (mod) =>
+    isSelf.value ? t('settings.api.your_access', { level: levelText(mod) }) : t('settings.api.member_access', { name: holder.value.name, level: levelText(mod) });
+// A hint shows for a module only when one of its boxes is ticked: the token will be refused there.
+const hintText = (mod, scopes) => {
+    const ticked = scopes.filter(has);
+    for (const scope of scopes) {
+        const hint = levelHint(scope, levels.value);
+        if (!hint || (!isSelf.value && !ticked.includes(scope))) continue;
+        if (isSelf.value) return t(`settings.api.hint.${hint}`);
+        return t(hint === 'none' ? 'settings.api.holder_no_access_hint' : 'settings.api.holder_view_only_hint', { module: moduleName(mod) });
+    }
+    return '';
 };
 
 function tick(scope, on) {
@@ -60,6 +84,7 @@ async function submit() {
     nameError.value = '';
     scopesError.value = '';
     failed.value = '';
+    holderError.value = '';
     const trimmed = name.value.trim();
     if (!trimmed || trimmed.length > 60) {
         nameError.value = t('api.tokens.error.name');
@@ -74,22 +99,24 @@ async function submit() {
         method: 'POST',
         replay: true,
         cache: 'no-store',
-        body: { name: trimmed, scopes: buildScopes(selected.value, allowDelete.value && canDelete.value), lifetime: lifetime.value },
+        body: { name: trimmed, scopes: buildScopes(selected.value, allowDelete.value && canDelete.value), lifetime: lifetime.value, ...(holder.value ? { holder_id: holder.value.id } : {}) },
     });
     busy.value = false;
     if (result.ok) {
-        emit('created', result.data);
+        emit('created', { ...result.data, holder: holder.value });
         name.value = '';
         selected.value = [];
         allowDelete.value = false;
         lifetime.value = 'd30';
+        holderId.value = props.members.find((m) => m.isSelf)?.id ?? null;
         return;
     }
     if (result.error === 'cancelled') return;
     const errors = result.errors ?? result.data?.errors ?? {};
     nameError.value = reasonText(errors.name?.[0] ?? errors.name, '');
     scopesError.value = reasonText(errors.scopes?.[0] ?? errors.scopes, '');
-    if (!nameError.value && !scopesError.value) failed.value = t('settings.api.create_error');
+    holderError.value = reasonText(errors.holder_id?.[0] ?? errors.holder_id, '');
+    if (!nameError.value && !scopesError.value && !holderError.value) failed.value = t('settings.api.create_error');
 }
 </script>
 
@@ -97,6 +124,10 @@ async function submit() {
     <form class="tf" novalidate :aria-labelledby="`${uid}-title`" @submit.prevent="submit">
         <h2 :id="`${uid}-title`" class="tf__title">{{ t('settings.api.create_title') }}</h2>
         <p class="tf__intro">{{ t('settings.api.create_intro') }}</p>
+
+        <UiField v-if="members.length" :label="t('settings.api.holder_label')" :error="holderError" help="api.holder">
+            <UiSelect v-model="holderId" :options="holderOptions" />
+        </UiField>
 
         <UiField :label="t('settings.api.name_label')" :hint="t('settings.api.name_hint')" :error="nameError" help="api.token_name" required>
             <UiInput v-model="name" maxlength="60" autocomplete="off" />
@@ -108,7 +139,7 @@ async function submit() {
             <div v-for="m in groups.normal" :key="m.module" class="tf__row" :data-module="m.module">
                 <div class="tf__module">
                     <span class="tf__module-name">{{ moduleName(m.module) }}</span>
-                    <span class="tf__level">{{ t('settings.api.your_access', { level: levelText(m.module) }) }}</span>
+                    <span class="tf__level">{{ accessText(m.module) }}</span>
                 </div>
                 <div class="tf__boxes">
                     <UiCheckbox
@@ -120,7 +151,7 @@ async function submit() {
                         @update:model-value="tick(scope, $event)"
                     >{{ scopeLabel(scope) }}</UiCheckbox>
                 </div>
-                <p v-if="hintText(m.scopes[0]) || hintText(m.scopes[1])" class="tf__hint" :data-hint="m.module">{{ hintText(m.scopes[0]) || hintText(m.scopes[1]) }}</p>
+                <p v-if="hintText(m.module, m.scopes)" class="tf__hint" :data-hint="m.module">{{ hintText(m.module, m.scopes) }}</p>
             </div>
 
             <div class="tf__sensitive">
@@ -129,7 +160,7 @@ async function submit() {
                 <div v-for="m in groups.sensitive" :key="m.module" class="tf__row" :data-module="m.module">
                     <div class="tf__module">
                         <span class="tf__module-name">{{ moduleName(m.module) }}</span>
-                        <span class="tf__level">{{ t('settings.api.your_access', { level: levelText(m.module) }) }}</span>
+                        <span class="tf__level">{{ accessText(m.module) }}</span>
                     </div>
                     <div class="tf__boxes">
                         <UiCheckbox
@@ -141,7 +172,7 @@ async function submit() {
                             @update:model-value="tick(scope, $event)"
                         >{{ scopeLabel(scope) }}</UiCheckbox>
                     </div>
-                    <p v-if="hintText(m.scopes[0]) || hintText(m.scopes[1])" class="tf__hint" :data-hint="m.module">{{ hintText(m.scopes[0]) || hintText(m.scopes[1]) }}</p>
+                    <p v-if="hintText(m.module, m.scopes)" class="tf__hint" :data-hint="m.module">{{ hintText(m.module, m.scopes) }}</p>
                 </div>
             </div>
             <p v-if="scopesError" class="tf__error" role="alert">{{ scopesError }}</p>

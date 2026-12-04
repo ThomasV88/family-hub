@@ -390,13 +390,17 @@
             "title": "Členovia spoločného zoznamu",
             "text": "Členovia sú členovia rodiny s oprávnením upravovať Zoznam želaní. Každý člen môže pridávať želania a spravovať zoznam. Člen odstránený zo zoznamu Darčeky od ostatných potom vidí jeho rezervácie ako každý iný darca."
         },
+        "api.holder": {
+            "title": "Pre koho je token",
+            "text": "Vyberte, v mene koho token koná. Má oprávnenia tohto člena, kontrolované pri každom volaní, nikdy nie vaše. Zdravie a financie stále vyžadujú zaškrtnuté oprávnenia. Člen, ktorý sa nemôže prihlásiť, nemôže mať token."
+        },
         "api.token_name": {
             "title": "Názov tokenu",
             "text": "Označenie, ktoré vidíte len vy, aby ste tokeny neskôr rozlíšili, napríklad podľa programu, ktorý ho používa. Neovplyvňuje, čo token smie."
         },
         "api.scopes": {
             "title": "Čo smie token robiť",
-            "text": "Čítanie umožní programu vidieť dáta, zápis umožní dáta vytvárať a meniť. Token môže používať len moduly, ku ktorým máte prístup vy sami; rola správcu sama o sebe prístup k modulom nedáva. Pri každom module vidíte svoju úroveň."
+            "text": "Čítanie umožní programu vidieť dáta, zápis umožní dáta vytvárať a meniť. Token koná s prístupom svojho držiteľa, takže modul, ktorý vybraný člen nemôže používať, zostane zatvorený. Pri každom module vidíte úroveň vybraného člena."
         },
         "api.sensitive_scopes": {
             "title": "Citlivé údaje",

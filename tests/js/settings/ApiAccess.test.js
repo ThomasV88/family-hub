@@ -32,6 +32,11 @@ const CATALOGUE = [
     { module: 'health', sensitive: true, scopes: ['health:read', 'health:write', 'health:documents'] },
 ];
 const LEVELS = { todo: 'edit', shopping: 'view', recipes: 'none', wishlist: 'edit', finance: 'none', health: 'none' };
+const MEMBERS = [
+    { id: 1, name: 'Anna', isSelf: true, canHold: true, levels: LEVELS },
+    { id: 2, name: 'Peter', isSelf: false, canHold: true, levels: { todo: 'view', shopping: 'none', recipes: 'edit', wishlist: 'none', finance: 'none', health: 'none' } },
+    { id: 3, name: 'Kid', isSelf: false, canHold: false, levels: { todo: 'none', shopping: 'none', recipes: 'none', wishlist: 'none', finance: 'none', health: 'none' } },
+];
 const SECTIONS = [{ key: 'api_access', href: '/settings/api-access', labelKey: 'settings.section.api_access', icon: 'bot' }];
 const TOKENS = [
     { id: 1, holder: 'Anna', name: 'Home script', scopes: ['todo:read', 'todo:write'], lifetime: 'd90', created_at: '2026-12-01T10:00:00+00:00', last_used_at: null, expires_at: null, revoked_at: null },
@@ -137,6 +142,96 @@ describe('API access page: form', () => {
         await current.find('form').trigger('submit');
         expect(fetchMock).not.toHaveBeenCalled();
         expect(current.text()).toContain('Give the token a name');
+    });
+});
+
+describe('API access page: token for another member', () => {
+    const holder = () => current.findAll('select')[0];
+
+    it('lists members, defaults to the admin and disables members who cannot sign in', () => {
+        mountPage({ members: MEMBERS });
+        const options = holder().findAll('option');
+        expect(options.map((o) => o.text())).toEqual(['Me (Anna)', 'Peter', 'Kid (cannot sign in)']);
+        expect(holder().element.value).toBe('1');
+        expect(options[2].element.disabled).toBe(true);
+        expect(options[1].element.disabled).toBe(false);
+    });
+
+    it("shows the chosen member's live level and updates it when the member changes", async () => {
+        mountPage({ members: MEMBERS });
+        expect(current.find('[data-module="todo"] .tf__level').text()).toBe('Your access: edit');
+        await holder().setValue('2');
+        expect(current.find('[data-module="todo"] .tf__level').text()).toBe('Access of Peter: view');
+        expect(current.find('[data-module="recipes"] .tf__level').text()).toBe('Access of Peter: edit');
+        expect(current.find('[data-module="shopping"] .tf__level').text()).toBe('Access of Peter: none');
+    });
+
+    it('hints only for ticked scopes: no access and view only', async () => {
+        mountPage({ members: MEMBERS });
+        await holder().setValue('2');
+        expect(current.find('[data-hint="shopping"]').exists()).toBe(false);
+        await box('shopping:read').setValue(true);
+        expect(current.find('[data-hint="shopping"]').text()).toBe('This member has no access to Shopping: the token will be refused there.');
+        await box('todo:write').setValue(true);
+        expect(current.find('[data-hint="todo"]').text()).toBe('This member can only view Tasks: writes will be refused.');
+        await holder().setValue('1');
+        expect(current.find('[data-hint="todo"]').exists()).toBe(false);
+    });
+
+    it('sends holder_id and names the holder in the one-time dialog', async () => {
+        fetchMock.mockResolvedValue({ ok: true, status: 201, data: { grant: { id: 9, name: 'Script' }, token: 'aaa.bbb.ccc' } });
+        mountPage({ members: MEMBERS });
+        await holder().setValue('2');
+        await current.find('input[type="text"], input:not([type])').setValue('Script');
+        await box('todo:read').setValue(true);
+        await current.find('form').trigger('submit');
+        await flushPromises();
+        expect(fetchMock.mock.calls[0][1].body.holder_id).toBe(2);
+        expect(body().querySelector('[data-testid="token-for"]').textContent).toBe('Token for Peter');
+        expect(body().querySelector('[data-testid="one-time-token"]').textContent).toContain('aaa.bbb.ccc');
+    });
+
+    it('does not name a holder when the token is for the admin', async () => {
+        fetchMock.mockResolvedValue({ ok: true, status: 201, data: { grant: { id: 9, name: 'Script' }, token: 'aaa.bbb.ccc' } });
+        mountPage({ members: MEMBERS });
+        await current.find('input[type="text"], input:not([type])').setValue('Script');
+        await box('todo:read').setValue(true);
+        await current.find('form').trigger('submit');
+        await flushPromises();
+        expect(fetchMock.mock.calls[0][1].body.holder_id).toBe(1);
+        expect(body().querySelector('[data-testid="token-for"]')).toBeNull();
+    });
+
+    it('still warns for unlimited and sensitive when the token is for someone else', async () => {
+        mountPage({ members: MEMBERS });
+        await holder().setValue('2');
+        await current.findAll('select')[1].setValue('unlimited');
+        await box('health:read').setValue(true);
+        expect(current.find('[data-testid="unlimited-warning"]').exists()).toBe(true);
+    });
+
+    it('shows holder and creator per token, hides the creator when equal, and a gone creator', () => {
+        mountPage({
+            members: MEMBERS,
+            tokens: [
+                { ...TOKENS[0], holder: 'Peter', holderId: 2, createdBy: 'Anna' },
+                { ...TOKENS[0], id: 5, holder: 'Anna', holderId: 1, createdBy: 'Anna' },
+                { ...TOKENS[0], id: 6, holder: 'Peter', holderId: 2, createdBy: null },
+            ],
+        });
+        const one = current.find('[data-token="1"]');
+        expect(one.find('[data-holder]').text()).toBe('For Peter');
+        expect(one.find('[data-creator]').text()).toBe('Created by Anna');
+        expect(current.find('[data-token="5"] [data-creator]').exists()).toBe(false);
+        expect(current.find('[data-token="6"] [data-creator]').text()).toBe('Created by a former member');
+        expect(one.findAll('button').map((b) => b.text())).toContain('Revoke');
+    });
+
+    it.each(['en', 'sk', 'pl'])('has no axe violations with the member picker in %s', async (locale) => {
+        mountPage({ locale, members: MEMBERS });
+        await holder().setValue('2');
+        await box('shopping:read').setValue(true);
+        await expectNoAxeViolations(current.element);
     });
 });
 
