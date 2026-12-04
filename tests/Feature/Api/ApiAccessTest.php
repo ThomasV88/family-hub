@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
 use Tests\Support\FailingAuditLogger;
 
 test('api audit events have meta keys, groups and labels in all languages', function () {
-    expect(AuditEvent::ApiCall->metaKeys())->toBe(['via', 'token', 'client', 'capability', 'outcome', 'record', 'subject', 'document'])
+    expect(AuditEvent::ApiCall->metaKeys())->toBe(['via', 'token', 'creator', 'client', 'capability', 'outcome', 'record', 'subject', 'document'])
         ->and(AuditEvent::ApiAccessChanged->metaKeys())->toBe(['from', 'to'])
         ->and(AuditEvent::ApiCall->group('health'))->toBe('health')
         ->and(AuditEvent::ApiCall->group('finance'))->toBe('finance')
