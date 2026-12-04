@@ -1,10 +1,13 @@
 <?php
 
 /*
- * Phase 18, owned by plan 18-08 (consent screen).
- * Route names added here are web-only protocol or settings routes, excluded with a reason of at least 15 characters;
- * never family data operations (those are capabilities).
+ * Phase 18, plan 18-08: the interactive OAuth consent in the browser. A member decides there whether an assistant may
+ * connect; it is never exposed through the API.
  */
 return [
-    'excluded' => [],
+    'excluded' => [
+        'oauth.authorize' => 'Interactive OAuth consent in the browser, never exposed through the API',
+        'oauth.authorize.approve' => 'Interactive OAuth consent in the browser, never exposed through the API',
+        'oauth.authorize.deny' => 'Interactive OAuth consent in the browser, never exposed through the API',
+    ],
 ];
