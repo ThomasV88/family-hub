@@ -125,7 +125,7 @@ test('a 204 style success answers ok', function () {
     $created = mcpCall(mcpTool('todo_create_task'), ['title' => 'Milk']);
     $id = $created['structured']['data']['id'];
 
-    $out = mcpCall(mcpTool('todo_delete_task'), ['task' => $id]);
+    $out = mcpCall(mcpTool('todo_delete_task'), ['task' => $id, 'idempotency_key' => 'delete-key-0001']);
 
     expect($out)->toBe(['error' => false, 'structured' => null, 'text' => 'ok']);
 });

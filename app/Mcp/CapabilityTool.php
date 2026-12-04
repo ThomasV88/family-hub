@@ -9,6 +9,7 @@ use App\Api\ApiContext;
 use App\Api\ApiDenied;
 use App\Api\Capability;
 use App\Api\CapabilityRunner;
+use App\Api\Idempotency;
 use App\Api\OpenApi\Exporter;
 use App\Api\OpenApi\RuleMapper;
 use App\Models\User;
@@ -115,6 +116,12 @@ final class CapabilityTool extends Tool
             $object['properties'][$param] = $type === 'uuid' ? ['type' => 'string', 'format' => 'uuid'] : ['type' => 'integer'];
             $object['required'][] = $param;
         }
+        if (Idempotency::accepted($this->cap)) {
+            $object['properties']['idempotency_key'] = ['type' => 'string', 'minLength' => 8, 'maxLength' => 80, 'pattern' => '^[A-Za-z0-9._:-]+$', 'description' => Idempotency::DESCRIPTION];
+            if (Idempotency::requiredForMcp($this->cap)) {
+                $object['required'][] = 'idempotency_key';
+            }
+        }
         $object['properties'] = (object) ($object['properties'] ?? []);
         $object['additionalProperties'] = false;
 
@@ -160,6 +167,8 @@ final class CapabilityTool extends Tool
         $locale = $user->preferredLocale();
 
         $arguments = $request->all();
+        $idempotencyKey = $arguments['idempotency_key'] ?? null;
+        unset($arguments['idempotency_key']);
         $params = array_intersect_key($arguments, $this->cap->params);
         $input = array_diff_key($arguments, $params);
 
@@ -168,7 +177,7 @@ final class CapabilityTool extends Tool
             return $this->failure((new ApiDenied('too_many_requests', [], [], ['retry_after' => $retryAfter]))->body($locale));
         }
 
-        $result = app(CapabilityRunner::class)->run($this->cap, $user, $ctx->withVia('mcp'), $input, $params);
+        $result = app(CapabilityRunner::class)->run($this->cap, $user, $ctx->withVia('mcp'), $input, $params, $idempotencyKey);
         $body = $result['body'];
 
         if ($result['status'] >= 400) {

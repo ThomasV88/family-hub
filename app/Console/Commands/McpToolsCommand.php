@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Api\ApiScopes;
+use App\Api\Idempotency;
 use App\Mcp\CapabilityTool;
 use App\Mcp\McpExposure;
 use Illuminate\Console\Command;
@@ -86,12 +87,13 @@ class McpToolsCommand extends Command
         $md .= '- Tools offered: **'.count($tools).'** of '.(count($tools) + count($excluded))." capabilities.\n";
         $md .= '- Visible with the default consent ticks (to-do, shopping, recipes and wishlist read and write; no delete, no finance, no health): **'.count($visible)."** tools.\n";
         $md .= "- A tool is visible only when the token has every required scope (plus `delete` for destructive tools), the member's live level allows the module (and secondary modules) and the admin kill switch allows the module. A hidden tool is unknown to `tools/call` as well.\n";
+        $md .= "- Write tools take an `idempotency_key` argument (8 to 80 characters, letters, digits and `. _ : -`). It is **required** for every destructive tool and every finance write, optional for the other writes. Send the same key when you retry the same action: the stored result comes back and nothing runs twice (kept 24 hours). The same key with different arguments is refused with `idempotency_conflict`; while the first call still runs, `idempotency_in_progress`.\n";
         $md .= "- Results larger than `api.mcp.max_result_bytes` are refused with `validation_failed` / `result.too_large` (call again with a smaller `limit`); only `health_get_document_text` is cut and flagged `truncated: true`.\n";
         $md .= "- Health over MCP offers only reading records and adding or updating records. File, upload, AI-run, human attestation (`verify`), consent and health delete capabilities can never be tools.\n\n";
 
-        $md .= "## Tools\n\n| Tool | Module | Read-only | Destructive | Required scopes |\n|---|---|---|---|---|\n";
+        $md .= "## Tools\n\n| Tool | Module | Read-only | Destructive | Idempotency key | Required scopes |\n|---|---|---|---|---|---|\n";
         foreach ($tools as $c) {
-            $md .= '| `'.$c->name.'` | '.($c->module?->value ?? 'meta').' | '.$yes($c->readOnly).' | '.$yes($c->destructive).' | '.($c->requiredScopes() === [] ? '-' : '`'.implode('`, `', $c->requiredScopes()).'`')." |\n";
+            $md .= '| `'.$c->name.'` | '.($c->module?->value ?? 'meta').' | '.$yes($c->readOnly).' | '.$yes($c->destructive).' | '.($c->readOnly ? '-' : (Idempotency::requiredForMcp($c) ? 'required' : 'optional')).' | '.($c->requiredScopes() === [] ? '-' : '`'.implode('`, `', $c->requiredScopes()).'`')." |\n";
         }
 
         $md .= "\n## REST-only\n\nCapabilities that exist on the REST API but are not MCP tools, with the reason.\n\n| Capability | Reason |\n|---|---|\n";

@@ -7,77 +7,78 @@ Every tool is one capability of the REST API, run through the same runner (scope
 - Tools offered: **64** of 175 capabilities.
 - Visible with the default consent ticks (to-do, shopping, recipes and wishlist read and write; no delete, no finance, no health): **36** tools.
 - A tool is visible only when the token has every required scope (plus `delete` for destructive tools), the member's live level allows the module (and secondary modules) and the admin kill switch allows the module. A hidden tool is unknown to `tools/call` as well.
+- Write tools take an `idempotency_key` argument (8 to 80 characters, letters, digits and `. _ : -`). It is **required** for every destructive tool and every finance write, optional for the other writes. Send the same key when you retry the same action: the stored result comes back and nothing runs twice (kept 24 hours). The same key with different arguments is refused with `idempotency_conflict`; while the first call still runs, `idempotency_in_progress`.
 - Results larger than `api.mcp.max_result_bytes` are refused with `validation_failed` / `result.too_large` (call again with a smaller `limit`); only `health_get_document_text` is cut and flagged `truncated: true`.
 - Health over MCP offers only reading records and adding or updating records. File, upload, AI-run, human attestation (`verify`), consent and health delete capabilities can never be tools.
 
 ## Tools
 
-| Tool | Module | Read-only | Destructive | Required scopes |
-|---|---|---|---|---|
-| `api_whoami` | meta | yes | no | - |
-| `finance_create_transaction` | finance | no | no | `finance:write` |
-| `finance_delete_transaction` | finance | no | yes | `finance:write`, `delete` |
-| `finance_get_overview` | finance | yes | no | `finance:read` |
-| `finance_list_accounts` | finance | yes | no | `finance:read` |
-| `finance_list_categories` | finance | yes | no | `finance:read` |
-| `finance_list_recurring` | finance | yes | no | `finance:read` |
-| `finance_list_transactions` | finance | yes | no | `finance:read` |
-| `finance_update_transaction` | finance | no | no | `finance:write` |
-| `health_create_allergy` | health | no | no | `health:write` |
-| `health_create_medication` | health | no | no | `health:write` |
-| `health_create_vaccination` | health | no | no | `health:write` |
-| `health_create_visit` | health | no | no | `health:write` |
-| `health_get_document_text` | health | yes | no | `health:read`, `health:documents` |
-| `health_get_emergency_card` | health | yes | no | `health:read` |
-| `health_get_person` | health | yes | no | `health:read` |
-| `health_list_documents` | health | yes | no | `health:read` |
-| `health_list_people` | health | yes | no | `health:read` |
-| `health_mark_vaccination_given` | health | no | no | `health:write` |
-| `health_search` | health | yes | no | `health:read`, `health:documents` |
-| `health_update_allergy` | health | no | no | `health:write` |
-| `health_update_medication` | health | no | no | `health:write` |
-| `health_update_vaccination` | health | no | no | `health:write` |
-| `health_update_visit` | health | no | no | `health:write` |
-| `recipes_add_to_shopping` | recipes | no | no | `recipes:read`, `shopping:write` |
-| `recipes_create_recipe` | recipes | no | no | `recipes:write` |
-| `recipes_delete_recipe` | recipes | no | yes | `recipes:write`, `delete` |
-| `recipes_get_recipe` | recipes | yes | no | `recipes:read` |
-| `recipes_list_recipes` | recipes | yes | no | `recipes:read` |
-| `recipes_preview_shopping` | recipes | yes | no | `recipes:read`, `shopping:read` |
-| `recipes_set_favourite` | recipes | no | no | `recipes:write` |
-| `recipes_update_recipe` | recipes | no | no | `recipes:write` |
-| `shopping_add_items` | shopping | no | no | `shopping:write` |
-| `shopping_copy_list` | shopping | no | no | `shopping:write` |
-| `shopping_create_list` | shopping | no | no | `shopping:write` |
-| `shopping_delete_item` | shopping | no | yes | `shopping:write`, `delete` |
-| `shopping_delete_list` | shopping | no | yes | `shopping:write`, `delete` |
-| `shopping_finish_list` | shopping | no | no | `shopping:write` |
-| `shopping_get_list` | shopping | yes | no | `shopping:read` |
-| `shopping_list_catalog` | shopping | yes | no | `shopping:read` |
-| `shopping_list_lists` | shopping | yes | no | `shopping:read` |
-| `shopping_set_item_state` | shopping | no | no | `shopping:write` |
-| `shopping_update_item` | shopping | no | no | `shopping:write` |
-| `shopping_update_list` | shopping | no | no | `shopping:write` |
-| `todo_create_task` | todo | no | no | `todo:write` |
-| `todo_delete_task` | todo | no | yes | `todo:write`, `delete` |
-| `todo_get_task` | todo | yes | no | `todo:read` |
-| `todo_list_members` | todo | yes | no | `todo:read` |
-| `todo_list_tasks` | todo | yes | no | `todo:read` |
-| `todo_set_task_status` | todo | no | no | `todo:write` |
-| `todo_skip_task` | todo | no | no | `todo:write` |
-| `todo_update_task` | todo | no | no | `todo:write` |
-| `wishlist_cancel_reservation` | wishlist | no | no | `wishlist:write` |
-| `wishlist_create_occasion` | wishlist | no | no | `wishlist:write` |
-| `wishlist_create_wish` | wishlist | no | no | `wishlist:write` |
-| `wishlist_delete_wish` | wishlist | no | yes | `wishlist:write`, `delete` |
-| `wishlist_get_group_list` | wishlist | yes | no | `wishlist:read` |
-| `wishlist_get_member_list` | wishlist | yes | no | `wishlist:read` |
-| `wishlist_get_own_list` | wishlist | yes | no | `wishlist:read` |
-| `wishlist_list_gift_shopping` | wishlist | yes | no | `wishlist:read` |
-| `wishlist_list_occasions` | wishlist | yes | no | `wishlist:read` |
-| `wishlist_mark_received` | wishlist | no | no | `wishlist:write` |
-| `wishlist_reserve_wish` | wishlist | no | no | `wishlist:write` |
-| `wishlist_update_wish` | wishlist | no | no | `wishlist:write` |
+| Tool | Module | Read-only | Destructive | Idempotency key | Required scopes |
+|---|---|---|---|---|---|
+| `api_whoami` | meta | yes | no | - | - |
+| `finance_create_transaction` | finance | no | no | required | `finance:write` |
+| `finance_delete_transaction` | finance | no | yes | required | `finance:write`, `delete` |
+| `finance_get_overview` | finance | yes | no | - | `finance:read` |
+| `finance_list_accounts` | finance | yes | no | - | `finance:read` |
+| `finance_list_categories` | finance | yes | no | - | `finance:read` |
+| `finance_list_recurring` | finance | yes | no | - | `finance:read` |
+| `finance_list_transactions` | finance | yes | no | - | `finance:read` |
+| `finance_update_transaction` | finance | no | no | required | `finance:write` |
+| `health_create_allergy` | health | no | no | optional | `health:write` |
+| `health_create_medication` | health | no | no | optional | `health:write` |
+| `health_create_vaccination` | health | no | no | optional | `health:write` |
+| `health_create_visit` | health | no | no | optional | `health:write` |
+| `health_get_document_text` | health | yes | no | - | `health:read`, `health:documents` |
+| `health_get_emergency_card` | health | yes | no | - | `health:read` |
+| `health_get_person` | health | yes | no | - | `health:read` |
+| `health_list_documents` | health | yes | no | - | `health:read` |
+| `health_list_people` | health | yes | no | - | `health:read` |
+| `health_mark_vaccination_given` | health | no | no | optional | `health:write` |
+| `health_search` | health | yes | no | - | `health:read`, `health:documents` |
+| `health_update_allergy` | health | no | no | optional | `health:write` |
+| `health_update_medication` | health | no | no | optional | `health:write` |
+| `health_update_vaccination` | health | no | no | optional | `health:write` |
+| `health_update_visit` | health | no | no | optional | `health:write` |
+| `recipes_add_to_shopping` | recipes | no | no | optional | `recipes:read`, `shopping:write` |
+| `recipes_create_recipe` | recipes | no | no | optional | `recipes:write` |
+| `recipes_delete_recipe` | recipes | no | yes | required | `recipes:write`, `delete` |
+| `recipes_get_recipe` | recipes | yes | no | - | `recipes:read` |
+| `recipes_list_recipes` | recipes | yes | no | - | `recipes:read` |
+| `recipes_preview_shopping` | recipes | yes | no | - | `recipes:read`, `shopping:read` |
+| `recipes_set_favourite` | recipes | no | no | optional | `recipes:write` |
+| `recipes_update_recipe` | recipes | no | no | optional | `recipes:write` |
+| `shopping_add_items` | shopping | no | no | optional | `shopping:write` |
+| `shopping_copy_list` | shopping | no | no | optional | `shopping:write` |
+| `shopping_create_list` | shopping | no | no | optional | `shopping:write` |
+| `shopping_delete_item` | shopping | no | yes | required | `shopping:write`, `delete` |
+| `shopping_delete_list` | shopping | no | yes | required | `shopping:write`, `delete` |
+| `shopping_finish_list` | shopping | no | no | optional | `shopping:write` |
+| `shopping_get_list` | shopping | yes | no | - | `shopping:read` |
+| `shopping_list_catalog` | shopping | yes | no | - | `shopping:read` |
+| `shopping_list_lists` | shopping | yes | no | - | `shopping:read` |
+| `shopping_set_item_state` | shopping | no | no | optional | `shopping:write` |
+| `shopping_update_item` | shopping | no | no | optional | `shopping:write` |
+| `shopping_update_list` | shopping | no | no | optional | `shopping:write` |
+| `todo_create_task` | todo | no | no | optional | `todo:write` |
+| `todo_delete_task` | todo | no | yes | required | `todo:write`, `delete` |
+| `todo_get_task` | todo | yes | no | - | `todo:read` |
+| `todo_list_members` | todo | yes | no | - | `todo:read` |
+| `todo_list_tasks` | todo | yes | no | - | `todo:read` |
+| `todo_set_task_status` | todo | no | no | optional | `todo:write` |
+| `todo_skip_task` | todo | no | no | optional | `todo:write` |
+| `todo_update_task` | todo | no | no | optional | `todo:write` |
+| `wishlist_cancel_reservation` | wishlist | no | no | optional | `wishlist:write` |
+| `wishlist_create_occasion` | wishlist | no | no | optional | `wishlist:write` |
+| `wishlist_create_wish` | wishlist | no | no | optional | `wishlist:write` |
+| `wishlist_delete_wish` | wishlist | no | yes | required | `wishlist:write`, `delete` |
+| `wishlist_get_group_list` | wishlist | yes | no | - | `wishlist:read` |
+| `wishlist_get_member_list` | wishlist | yes | no | - | `wishlist:read` |
+| `wishlist_get_own_list` | wishlist | yes | no | - | `wishlist:read` |
+| `wishlist_list_gift_shopping` | wishlist | yes | no | - | `wishlist:read` |
+| `wishlist_list_occasions` | wishlist | yes | no | - | `wishlist:read` |
+| `wishlist_mark_received` | wishlist | no | no | optional | `wishlist:write` |
+| `wishlist_reserve_wish` | wishlist | no | no | optional | `wishlist:write` |
+| `wishlist_update_wish` | wishlist | no | no | optional | `wishlist:write` |
 
 ## REST-only
 

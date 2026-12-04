@@ -6,6 +6,7 @@ use App\Api\ApiDenied;
 use App\Api\ApiResource;
 use App\Api\Capability;
 use App\Api\CapabilityRegistry;
+use App\Api\Idempotency;
 use LogicException;
 
 /**
@@ -85,6 +86,9 @@ final class Exporter
                 $op['requestBody'] = ['required' => ($object['required'] ?? []) !== [], 'content' => [$media => ['schema' => $object]]];
             }
         }
+        if (Idempotency::accepted($c)) {
+            $parameters[] = ['name' => 'Idempotency-Key', 'in' => 'header', 'required' => false, 'description' => 'A unique value you choose for this action (8 to 80 characters: letters, digits, . _ : -). Send the same value when you retry the same request: the stored result is returned and nothing runs twice. The same value with a different request is refused with 409 idempotency_conflict; while the first request still runs, 409 idempotency_in_progress.', 'schema' => ['type' => 'string', 'minLength' => 8, 'maxLength' => 80, 'pattern' => '^[A-Za-z0-9._:-]+$']];
+        }
         if ($parameters !== []) {
             $op['parameters'] = $parameters;
         }
@@ -132,6 +136,10 @@ final class Exporter
         $responses = [(string) $c->successStatus => $ok];
         foreach (['401' => 'Unauthorized', '403' => 'Forbidden', '404' => 'NotFound', '422' => 'ValidationFailed', '429' => 'TooManyRequests'] as $status => $name) {
             $responses[$status] = ['$ref' => '#/components/responses/'.$name];
+        }
+
+        if (Idempotency::accepted($c)) {
+            $responses['409'] = ['description' => 'idempotency_conflict (the key was used for a different request) or idempotency_in_progress (the same request is still running; retry shortly)', 'content' => [self::TEXT => ['schema' => ['$ref' => '#/components/schemas/Error']]]];
         }
 
         return $responses;
