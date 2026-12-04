@@ -62,6 +62,9 @@ it('excludes the administration, auth and share-link routes', function () {
 it('has no pending mechanism any more', function () {
     expect(method_exists(ApiParity::class, 'pending'))->toBeFalse();
     foreach (glob(app_path('Api/Parity/*.php')) as $file) {
+        if (basename($file) === 'mcp-exclusions.php') {
+            continue; // phase 18: a flat capability name => reason map, not a web route area (see McpParityTest)
+        }
         expect(array_keys(require $file))->toBe(['excluded']);
     }
 });
