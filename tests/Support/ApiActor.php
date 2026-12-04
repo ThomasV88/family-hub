@@ -15,7 +15,25 @@ final class ApiActor
     {
         app(ApiClientProvisioner::class)->ensure();
 
-        return app(ApiTokenService::class)->issue($user, 'test token', $scopes, $lifetime)->plainText;
+        return self::settle(app(ApiTokenService::class)->issue($user, 'test token', $scopes, $lifetime)->plainText);
+    }
+
+    /**
+     * Waits until the system clock has passed the token's `nbf`. In some Docker/WSL2 environments PHP's DateTimeImmutable
+     * clock is not monotonic (it was measured to jump back by seconds on an idle container), so a token minted a few
+     * milliseconds ago can look "not yet valid" to the guard and answer a spurious 401. Tests only: production tokens are
+     * used long after they are issued.
+     */
+    public static function settle(string $jwt): string
+    {
+        $payload = json_decode((string) base64_decode(strtr(explode('.', $jwt)[1] ?? '', '-_', '+/')), true);
+        $nbf = (float) ($payload['nbf'] ?? 0);
+        $deadline = microtime(true) + 6;
+        while ((float) (new \DateTimeImmutable)->format('U.u') < $nbf + 0.001 && microtime(true) < $deadline) {
+            usleep(20000);
+        }
+
+        return $jwt;
     }
 
     /**

@@ -13,6 +13,7 @@ use App\Models\ModulePermission;
 use App\Models\User;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
+use Tests\Support\ApiActor;
 use Tests\Support\Roles;
 
 beforeEach(function () {
@@ -26,7 +27,7 @@ function holderBearer(IssuedToken $t): array
     app()->forgetScopedInstances();
     app('cache')->store()->flush();
 
-    return ['Authorization' => 'Bearer '.$t->plainText, 'Accept' => 'application/json'];
+    return ['Authorization' => 'Bearer '.ApiActor::settle($t->plainText), 'Accept' => 'application/json'];
 }
 
 function holderToken(User $holder, array $scopes = ['todo:read', 'todo:write', 'finance:read']): IssuedToken
