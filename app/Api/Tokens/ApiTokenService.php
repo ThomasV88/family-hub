@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Laravel\Passport\Passport;
+use Laravel\Passport\RefreshToken;
 use Laravel\Passport\Token;
 use League\OAuth2\Server\Exception\OAuthServerException;
 
@@ -158,6 +159,10 @@ final class ApiTokenService
                 $this->revokeRow($actor, $grant);
             }
             $this->audit->record(AuditEvent::ApiTokensRevokedAll, $actor, ['count' => $grants->count()]);
+            $oauth = $grants->where('kind', 'oauth')->count();
+            if ($oauth > 0) {
+                $this->audit->record(AuditEvent::OauthGrantsRevoked, $actor, ['holder' => $actor->getKey(), 'count' => $oauth, 'reason' => 'disconnect_all']);
+            }
 
             return $grants->count();
         });
@@ -174,6 +179,7 @@ final class ApiTokenService
 
         return ApiGrant::query()
             ->with(['holder:id,name', 'createdBy:id,name'])
+            ->where('kind', 'personal')
             ->where(fn ($q) => $q->whereNull('revoked_at')->orWhere('revoked_at', '>=', now()->subDays(30)))
             ->orderByRaw('revoked_at is not null')
             ->orderByDesc('created_at')
@@ -186,10 +192,22 @@ final class ApiTokenService
         return ApiGrant::query()->find($id);
     }
 
-    /** The grant of a Passport token id while it is neither revoked nor past our own expires_at. */
-    public function activeGrantFor(string $tokenId): ?ApiGrant
+    /**
+     * The grant of a Passport token id while it is neither revoked nor past our own expires_at. A personal token is found by
+     * its token id; an OAuth token has no row of its own (every refresh issues a new id), so its grant is the active
+     * kind oauth grant of (member, client).
+     */
+    public function activeGrantFor(string $tokenId, ?User $user = null, ?string $clientId = null): ?ApiGrant
     {
         $grant = ApiGrant::query()->where('token_id', $tokenId)->first();
+        if ($grant === null && $user !== null && $clientId !== null && $clientId !== '') {
+            $grant = ApiGrant::query()
+                ->where('kind', 'oauth')
+                ->where('user_id', $user->getKey())
+                ->where('client_id', $clientId)
+                ->whereNull('revoked_at')
+                ->first();
+        }
 
         return $grant !== null && $grant->isActive() ? $grant : null;
     }
@@ -203,10 +221,136 @@ final class ApiTokenService
         $grant->last_used_at = now();
     }
 
+    /**
+     * Family-wide OAuth connections (admin, $all) or the viewer's own. Active first, then revoked within 30 days; newest first.
+     *
+     * @return Collection<int, ApiGrant>
+     */
+    public function listOauth(User $viewer, bool $all): Collection
+    {
+        if (! $viewer->mayUseApi() || ($all && ! $viewer->is_admin)) {
+            throw new AuthorizationException;
+        }
+
+        return ApiGrant::query()
+            ->with(['holder:id,name', 'profile'])
+            ->where('kind', 'oauth')
+            ->when(! $all, fn ($q) => $q->where('user_id', $viewer->getKey()))
+            ->where(fn ($q) => $q->whereNull('revoked_at')->orWhere('revoked_at', '>=', now()->subDays(30)))
+            ->orderByRaw('revoked_at is not null')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
+    }
+
+    /** Disconnects one assistant: the admin, or the holder while they may still use the API. */
+    public function revokeOauth(User $actor, ApiGrant $grant): void
+    {
+        $isHolder = (int) $grant->user_id === (int) $actor->getKey();
+        $allowed = $grant->isOauth() && (($actor->is_admin && $actor->canSignIn()) || ($isHolder && $actor->mayUseApi()));
+        if (! $allowed) {
+            throw new AuthorizationException;
+        }
+
+        DB::transaction(function () use ($actor, $grant) {
+            $this->revokeRow($actor, $grant);
+            $this->audit->record(AuditEvent::OauthDisconnected, $actor, [
+                'grant' => $grant->getKey(),
+                'holder' => $grant->user_id,
+                'client' => $grant->client_id,
+            ], $grant->holder);
+        });
+    }
+
+    /**
+     * Revokes every active OAuth grant of a member (API access switched off). No authorisation: called by services only.
+     *
+     * @return int how many grants were revoked
+     */
+    public function revokeOauthFor(User $member, ?User $actor, string $reason): int
+    {
+        return DB::transaction(function () use ($member, $actor, $reason) {
+            $grants = ApiGrant::query()->where('kind', 'oauth')->where('user_id', $member->getKey())
+                ->whereNull('revoked_at')->lockForUpdate()->get();
+            if ($grants->isEmpty()) {
+                return 0;
+            }
+            foreach ($grants as $grant) {
+                $this->revokeRow($actor, $grant);
+            }
+            $this->audit->record(AuditEvent::OauthGrantsRevoked, $actor, [
+                'holder' => $member->getKey(),
+                'count' => $grants->count(),
+                'reason' => $reason,
+            ], $member);
+
+            return $grants->count();
+        });
+    }
+
+    /** Disconnects every assistant of every member; personal tokens keep working. */
+    public function revokeAllOauth(User $admin): int
+    {
+        $this->authorize($admin);
+
+        return DB::transaction(function () use ($admin) {
+            $grants = ApiGrant::query()->where('kind', 'oauth')->whereNull('revoked_at')->lockForUpdate()->get();
+            foreach ($grants as $grant) {
+                $this->revokeRow($admin, $grant);
+            }
+            if ($grants->isNotEmpty()) {
+                $this->audit->record(AuditEvent::OauthGrantsRevoked, $admin, [
+                    'holder' => $admin->getKey(),
+                    'count' => $grants->count(),
+                    'reason' => 'disconnect_all',
+                ]);
+            }
+
+            return $grants->count();
+        });
+    }
+
+    /**
+     * System path for refresh-token reuse detection: revokes the one (member, client) grant and all its tokens.
+     * No authorisation and no audit row; the caller records its own.
+     *
+     * @return bool whether a grant was active
+     */
+    public function revokeOauthClient(int $userId, string $clientId, string $reason): bool
+    {
+        return DB::transaction(function () use ($userId, $clientId) {
+            $grant = ApiGrant::query()->where('kind', 'oauth')->where('user_id', $userId)->where('client_id', $clientId)
+                ->whereNull('revoked_at')->lockForUpdate()->first();
+            // Tokens die even when no ledger row is active (belt and braces for a reused refresh token).
+            $this->revokeOauthTokens($userId, $clientId);
+            if ($grant === null) {
+                return false;
+            }
+            $grant->forceFill(['revoked_at' => now(), 'revoked_by_id' => null])->save();
+
+            return true;
+        });
+    }
+
     private function revokeRow(?User $actor, ApiGrant $grant): void
     {
-        Token::query()->whereKey($grant->token_id)->update(['revoked' => true]);
+        if ($grant->isOauth()) {
+            $this->revokeOauthTokens((int) $grant->user_id, (string) $grant->client_id);
+        } else {
+            Token::query()->whereKey($grant->token_id)->update(['revoked' => true]);
+        }
         $grant->forceFill(['revoked_at' => now(), 'revoked_by_id' => $actor?->getKey()])->save();
+    }
+
+    /** Every access token of (member, client) and every refresh token hanging on them. */
+    private function revokeOauthTokens(int $userId, string $clientId): void
+    {
+        $ids = Token::query()->where('user_id', (string) $userId)->where('client_id', $clientId)->pluck('id')->all();
+        if ($ids === []) {
+            return;
+        }
+        Token::query()->whereIn('id', $ids)->update(['revoked' => true]);
+        RefreshToken::query()->whereIn('access_token_id', $ids)->update(['revoked' => true]);
     }
 
     private function authorize(User $actor): void
