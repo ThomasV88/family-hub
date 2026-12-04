@@ -56,6 +56,7 @@
         "upload_batch": "Wysyłanie wielu dokumentów",
         "group_panel": "Panel listy wspólnej",
         "api_access": "Dostęp do API",
+        "connected_apps": "Połączone aplikacje",
         "oauth_consent": "Łączenie asystenta (ekran zgody)"
     },
     "topics": {
@@ -421,7 +422,15 @@
         },
         "api.disconnect_all": {
             "title": "Odłącz wszystko",
-            "text": "Unieważnia wszystkie tokeny naraz, na przykład gdy sądzisz, że któryś wyciekł. Programy, które ich używają, przestaną działać przy następnym wywołaniu. Potem możesz utworzyć nowe tokeny."
+            "text": "Unieważnia naraz wszystkie tokeny i odłącza wszystkich połączonych asystentów, na przykład gdy sądzisz, że któryś wyciekł. Programy i asystenci, którzy ich używają, przestaną działać przy następnym wywołaniu. Potem możesz utworzyć nowe tokeny i połączyć asystentów ponownie."
+        },
+        "connected_apps.list": {
+            "title": "Połączone aplikacje",
+            "text": "Każdy asystent tutaj może działać w Twoim imieniu w pokazanych modułach, z odczytem lub zapisem. Zawsze używa Twoich aktualnych uprawnień: jeśli Twój dostęp do modułu się zmniejszy, zmniejszy się też dostęp asystenta. Po odłączeniu przestaje działać natychmiast."
+        },
+        "connected_apps.disconnect_all": {
+            "title": "Odłącz wszystkich asystentów",
+            "text": "Odłącza naraz wszystkich asystentów wszystkich członków. Osobiste tokeny API nadal działają; unieważnisz je w części Dostęp do API. Członkowie mogą potem połączyć swoich asystentów ponownie."
         },
         "oauth.scopes": {
             "title": "Co asystent może robić",

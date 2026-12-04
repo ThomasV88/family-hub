@@ -56,6 +56,7 @@
         "upload_batch": "Upload batch",
         "group_panel": "Group list panel",
         "api_access": "API access",
+        "connected_apps": "Connected apps",
         "oauth_consent": "Connecting an assistant (consent screen)"
     },
     "topics": {
@@ -421,7 +422,15 @@
         },
         "api.disconnect_all": {
             "title": "Disconnect all",
-            "text": "Revokes every token at once, for example if you think one leaked. Programs using them stop working on their next call. You can create new tokens afterwards."
+            "text": "Revokes every token and disconnects every connected assistant at once, for example if you think one leaked. Programs and assistants using them stop working on their next call. You can create new tokens and connect assistants again afterwards."
+        },
+        "connected_apps.list": {
+            "title": "Connected apps",
+            "text": "Each assistant here can act for you in the modules shown, with Read or Write. It always uses your own live permissions: if your access to a module is reduced, so is the assistant's. Disconnecting it stops it at once."
+        },
+        "connected_apps.disconnect_all": {
+            "title": "Disconnect all assistants",
+            "text": "Disconnects every assistant of every member at once. Personal API tokens keep working; revoke those under API access. Members can connect their assistants again afterwards."
         },
         "oauth.scopes": {
             "title": "What the assistant may do",

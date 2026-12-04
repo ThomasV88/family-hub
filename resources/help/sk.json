@@ -56,6 +56,7 @@
         "upload_batch": "Hromadné nahrávanie",
         "group_panel": "Panel spoločného zoznamu",
         "api_access": "API prístup",
+        "connected_apps": "Pripojené aplikácie",
         "oauth_consent": "Pripojenie asistenta (obrazovka súhlasu)"
     },
     "topics": {
@@ -421,7 +422,15 @@
         },
         "api.disconnect_all": {
             "title": "Odpojiť všetko",
-            "text": "Zruší všetky tokeny naraz, napríklad ak si myslíte, že nejaký unikol. Programy, ktoré ich používajú, prestanú fungovať pri najbližšom volaní. Potom môžete vytvoriť nové tokeny."
+            "text": "Zruší všetky tokeny a odpojí všetkých pripojených asistentov naraz, napríklad ak si myslíte, že nejaký unikol. Programy a asistenti, ktorí ich používajú, prestanú fungovať pri najbližšom volaní. Potom môžete vytvoriť nové tokeny a asistentov pripojiť znova."
+        },
+        "connected_apps.list": {
+            "title": "Pripojené aplikácie",
+            "text": "Každý asistent tu môže konať vo vašom mene v zobrazených moduloch, s čítaním alebo zápisom. Vždy používa vaše aktuálne oprávnenia: ak sa váš prístup k modulu zníži, zníži sa aj asistentov. Odpojením prestane fungovať okamžite."
+        },
+        "connected_apps.disconnect_all": {
+            "title": "Odpojiť všetkých asistentov",
+            "text": "Odpojí všetkých asistentov všetkých členov naraz. Osobné API tokeny fungujú ďalej; zrušíte ich v časti API prístup. Členovia môžu svojich asistentov potom pripojiť znova."
         },
         "oauth.scopes": {
             "title": "Čo smie asistent robiť",

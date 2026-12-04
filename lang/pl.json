@@ -327,7 +327,8 @@
             "ai_agents": "Agenci AI",
             "help": "Pomoc kontekstowa",
             "shopping": "Zakupy",
-            "api_access": "Dostęp do API"
+            "api_access": "Dostęp do API",
+            "connected_apps": "Połączone aplikacje"
         },
         "back": "Wróć do ustawień",
         "members": {
@@ -637,6 +638,51 @@
             "orphans_title": "Nieużywane klucze",
             "orphans_body": "Te klucze są nadal zapisane, ale aplikacja już ich nie używa. Zostają zachowane, nic nie ginie; nigdzie się nie wyświetlają."
         },
+        "connected_apps": {
+            "intro": "Asystenci AI połączeni przez Ciebie z FamilyHUB. Każdy może robić tylko to, na co zezwoliłeś(-aś) przy łączeniu i na co pozwala Twój własny dostęp. Każde połączenie możesz w dowolnej chwili odłączyć.",
+            "intro_admin": "Asystenci AI połączeni przez członków rodziny. Możesz odłączyć każdego z nich.",
+            "empty_heading": "Brak połączonych asystentów",
+            "empty_body": "Nie ma połączonych asystentów. Aby połączyć jednego, dodaj Family Hub w ChatGPT lub Claude i zaloguj się, gdy zostaniesz o to poproszony(-a).",
+            "active_title": "Aktywne",
+            "revoked_title": "Odłączone w ciągu ostatnich 30 dni",
+            "list_label": "Połączeni asystenci",
+            "revoked_list_label": "Niedawno odłączeni asystenci",
+            "holder": "Połączył(a) {name}",
+            "returns_to": "Wraca na {host}",
+            "platform": {
+                "chatgpt": "ChatGPT",
+                "claude": "Claude",
+                "other": "Inny asystent"
+            },
+            "access_read": "Odczyt",
+            "access_write": "Odczyt i zapis",
+            "chip": "{module}: {access}",
+            "chip_sensitive": "{module} (wrażliwe): {access}",
+            "health_documents": "Dokumenty zdrowotne",
+            "can_delete": "Może usuwać",
+            "scopes_label": "Co może robić",
+            "connected": "Połączono",
+            "last_used": "Ostatnio użyto",
+            "never": "nigdy",
+            "revoked_on": "Odłączono {date}",
+            "disconnect": "Odłącz",
+            "disconnect_aria": "Odłącz {name}",
+            "confirm_title": "Odłącz asystenta",
+            "confirm_body": "Odłączyć {name}? Natychmiast przestanie działać i przed dalszym użyciem trzeba go połączyć ponownie.",
+            "confirm": "Odłącz asystenta",
+            "keep": "Zostaw połączone",
+            "disconnect_all": "Odłącz wszystkich asystentów",
+            "disconnect_all_title": "Odłącz wszystkich asystentów",
+            "disconnect_all_intro": "Odłącza naraz wszystkich asystentów wszystkich członków. Osobiste tokeny API nie są naruszone; unieważnisz je w Ustawienia > Dostęp do API.",
+            "disconnect_all_body": "Odłączyć wszystkich asystentów wszystkich członków? Natychmiast przestaną działać. Osobiste tokeny API nie są naruszone.",
+            "disconnect_all_confirm": "Odłącz ich wszystkich",
+            "disconnect_all_keep": "Zostaw asystentów",
+            "action_error": "Nie udało się. Spróbuj ponownie.",
+            "toast": {
+                "disconnected": "Asystent odłączony",
+                "disconnected_all": "Odłączeni asystenci: {count}"
+            }
+        },
         "api": {
             "intro": "Osobiste tokeny API pozwalają skryptowi lub innemu programowi korzystać z family hub w Twoim imieniu lub, jako administrator, w imieniu innego członka. Token może używać tylko tego, do czego ma dostęp jego posiadacz. Pokazuje się raz, więc przechowuj go jak hasło.",
             "openapi_link": "Pobierz opis API (OpenAPI)",
@@ -728,16 +774,16 @@
             "mode_confirm_label": "Zmień dostęp do API",
             "mode_keep": "Zostaw bez zmian",
             "disconnect_title": "Odłącz wszystko",
-            "disconnect_intro": "Unieważnia wszystkie tokeny naraz. Użyj tego, gdy podejrzewasz wyciek tokenu.",
+            "disconnect_intro": "Unieważnia naraz wszystkie tokeny i wszystkich połączonych asystentów. Użyj tego, gdy podejrzewasz wyciek tokenu.",
             "disconnect_all": "Odłącz wszystko",
             "disconnect_confirm_title": "Odłącz wszystko",
-            "disconnect_confirm_body": "Unieważnić wszystkie tokeny? Programy, które ich używają, natychmiast przestaną działać.",
-            "disconnect_confirm": "Unieważnij wszystkie tokeny",
-            "disconnect_keep": "Zachowaj tokeny",
+            "disconnect_confirm_body": "Unieważnić wszystkie tokeny i odłączyć wszystkich połączonych asystentów? Programy i asystenci, którzy ich używają, natychmiast przestaną działać.",
+            "disconnect_confirm": "Unieważnij wszystko i odłącz",
+            "disconnect_keep": "Zachowaj wszystko",
             "action_error": "Nie udało się. Spróbuj ponownie.",
             "toast": {
                 "revoked": "Token unieważniony",
-                "revoked_all": "Unieważnione tokeny: {count}",
+                "revoked_all": "Unieważnione tokeny i asystenci: {count}",
                 "mode_saved": "Dostęp do API zmieniony"
             },
             "holder_label": "Token dla",

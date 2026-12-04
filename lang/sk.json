@@ -327,7 +327,8 @@
             "ai_agents": "Agenti AI",
             "help": "Kontextová nápoveda",
             "shopping": "Nákupy",
-            "api_access": "API prístup"
+            "api_access": "API prístup",
+            "connected_apps": "Pripojené aplikácie"
         },
         "back": "Späť do nastavení",
         "members": {
@@ -637,6 +638,51 @@
             "orphans_title": "Nepoužívané kľúče",
             "orphans_body": "Tieto kľúče sú stále uložené, ale aplikácia ich už nepoužíva. Ostávajú zachované, nič sa nestráca; nikde sa nezobrazujú."
         },
+        "connected_apps": {
+            "intro": "AI asistenti, ktorých ste pripojili k FamilyHUB. Každý môže robiť iba to, čo ste povolili pri pripojení a čo dovoľuje váš vlastný prístup. Ktorékoľvek pripojenie môžete kedykoľvek odpojiť.",
+            "intro_admin": "AI asistenti pripojení členmi rodiny. Môžete odpojiť ktoréhokoľvek z nich.",
+            "empty_heading": "Žiadni pripojení asistenti",
+            "empty_body": "Nie sú pripojení žiadni asistenti. Ak chcete jedného pripojiť, pridajte Family Hub v ChatGPT alebo Claude a prihláste sa, keď sa to od vás vyžiada.",
+            "active_title": "Aktívne",
+            "revoked_title": "Odpojené za posledných 30 dní",
+            "list_label": "Pripojení asistenti",
+            "revoked_list_label": "Nedávno odpojení asistenti",
+            "holder": "Pripojil(a) {name}",
+            "returns_to": "Vracia sa na {host}",
+            "platform": {
+                "chatgpt": "ChatGPT",
+                "claude": "Claude",
+                "other": "Iný asistent"
+            },
+            "access_read": "Čítanie",
+            "access_write": "Čítanie a zápis",
+            "chip": "{module}: {access}",
+            "chip_sensitive": "{module} (citlivé): {access}",
+            "health_documents": "Zdravotné dokumenty",
+            "can_delete": "Môže mazať",
+            "scopes_label": "Čo môže robiť",
+            "connected": "Pripojené",
+            "last_used": "Naposledy použité",
+            "never": "nikdy",
+            "revoked_on": "Odpojené {date}",
+            "disconnect": "Odpojiť",
+            "disconnect_aria": "Odpojiť {name}",
+            "confirm_title": "Odpojiť asistenta",
+            "confirm_body": "Odpojiť {name}? Okamžite prestane fungovať a pred ďalším použitím sa musí pripojiť znova.",
+            "confirm": "Odpojiť asistenta",
+            "keep": "Ponechať pripojené",
+            "disconnect_all": "Odpojiť všetkých asistentov",
+            "disconnect_all_title": "Odpojiť všetkých asistentov",
+            "disconnect_all_intro": "Odpojí všetkých asistentov všetkých členov naraz. Osobné API tokeny to neovplyvní; zrušíte ich v Nastavenia > API prístup.",
+            "disconnect_all_body": "Odpojiť všetkých asistentov všetkých členov? Okamžite prestanú fungovať. Osobné API tokeny to neovplyvní.",
+            "disconnect_all_confirm": "Odpojiť ich všetkých",
+            "disconnect_all_keep": "Ponechať asistentov",
+            "action_error": "Nepodarilo sa. Skúste to znova.",
+            "toast": {
+                "disconnected": "Asistent odpojený",
+                "disconnected_all": "Odpojení asistenti: {count}"
+            }
+        },
         "api": {
             "intro": "Osobné API tokeny umožňujú skriptu alebo inému programu používať rodinný hub vo vašom mene alebo, ako správca, v mene iného člena. Token môže používať len to, na čo má prístup jeho držiteľ. Zobrazí sa raz, preto ho uchovajte ako heslo.",
             "openapi_link": "Stiahnuť popis API (OpenAPI)",
@@ -728,16 +774,16 @@
             "mode_confirm_label": "Zmeniť API prístup",
             "mode_keep": "Nechať tak",
             "disconnect_title": "Odpojiť všetko",
-            "disconnect_intro": "Zruší všetky tokeny naraz. Použite to, ak máte podozrenie, že token unikol.",
+            "disconnect_intro": "Zruší všetky tokeny a všetkých pripojených asistentov naraz. Použite to, ak máte podozrenie, že token unikol.",
             "disconnect_all": "Odpojiť všetko",
             "disconnect_confirm_title": "Odpojiť všetko",
-            "disconnect_confirm_body": "Zrušiť všetky tokeny? Programy, ktoré ich používajú, hneď prestanú fungovať.",
-            "disconnect_confirm": "Zrušiť všetky tokeny",
-            "disconnect_keep": "Ponechať tokeny",
+            "disconnect_confirm_body": "Zrušiť všetky tokeny a odpojiť všetkých pripojených asistentov? Programy a asistenti, ktorí ich používajú, hneď prestanú fungovať.",
+            "disconnect_confirm": "Zrušiť všetko a odpojiť",
+            "disconnect_keep": "Ponechať všetko",
             "action_error": "Nepodarilo sa. Skúste to znova.",
             "toast": {
                 "revoked": "Token zrušený",
-                "revoked_all": "Zrušené tokeny: {count}",
+                "revoked_all": "Zrušené tokeny a asistenti: {count}",
                 "mode_saved": "API prístup zmenený"
             },
             "holder_label": "Token pre",

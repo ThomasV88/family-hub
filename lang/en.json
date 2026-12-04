@@ -327,7 +327,8 @@
             "ai_agents": "AI agents",
             "help": "Contextual help",
             "shopping": "Shopping",
-            "api_access": "API access"
+            "api_access": "API access",
+            "connected_apps": "Connected apps"
         },
         "back": "Back to settings",
         "members": {
@@ -637,6 +638,51 @@
             "orphans_title": "Unused keys",
             "orphans_body": "These keys are still stored but no longer used in the app. They are kept, so nothing is lost; they are not shown anywhere."
         },
+        "connected_apps": {
+            "intro": "AI assistants you have connected to FamilyHUB. Each one can only do what you allowed when connecting and what your own access allows. You can disconnect any of them at any time.",
+            "intro_admin": "AI assistants connected by family members. You can disconnect any of them.",
+            "empty_heading": "No assistants connected",
+            "empty_body": "No assistants are connected. To connect one, add Family Hub in ChatGPT or Claude and sign in when asked.",
+            "active_title": "Active",
+            "revoked_title": "Disconnected in the last 30 days",
+            "list_label": "Connected assistants",
+            "revoked_list_label": "Recently disconnected assistants",
+            "holder": "Connected by {name}",
+            "returns_to": "Returns to {host}",
+            "platform": {
+                "chatgpt": "ChatGPT",
+                "claude": "Claude",
+                "other": "Other assistant"
+            },
+            "access_read": "Read",
+            "access_write": "Read and write",
+            "chip": "{module}: {access}",
+            "chip_sensitive": "{module} (sensitive): {access}",
+            "health_documents": "Health documents",
+            "can_delete": "Can delete",
+            "scopes_label": "What it may do",
+            "connected": "Connected",
+            "last_used": "Last used",
+            "never": "never",
+            "revoked_on": "Disconnected {date}",
+            "disconnect": "Disconnect",
+            "disconnect_aria": "Disconnect {name}",
+            "confirm_title": "Disconnect assistant",
+            "confirm_body": "Disconnect {name}? It stops working at once and has to be connected again before it can be used.",
+            "confirm": "Disconnect assistant",
+            "keep": "Keep connected",
+            "disconnect_all": "Disconnect all assistants",
+            "disconnect_all_title": "Disconnect all assistants",
+            "disconnect_all_intro": "Disconnects every assistant of every member at once. Personal API tokens are not affected; revoke those in Settings > API access.",
+            "disconnect_all_body": "Disconnect all assistants of all members? They stop working at once. Personal API tokens are not affected.",
+            "disconnect_all_confirm": "Disconnect them all",
+            "disconnect_all_keep": "Keep assistants",
+            "action_error": "That did not work. Try again.",
+            "toast": {
+                "disconnected": "Assistant disconnected",
+                "disconnected_all": "Assistants disconnected: {count}"
+            }
+        },
         "api": {
             "intro": "Personal API tokens let a script or another program use the family hub for you or, as an administrator, for another member. A token can only use what its holder has access to. It is shown once, so keep it like a password.",
             "openapi_link": "Download API description (OpenAPI)",
@@ -728,16 +774,16 @@
             "mode_confirm_label": "Change API access",
             "mode_keep": "Keep as it is",
             "disconnect_title": "Disconnect all",
-            "disconnect_intro": "Revokes every token at once. Use it if you suspect a token leaked.",
+            "disconnect_intro": "Revokes every token and every connected assistant at once. Use it if you suspect a token leaked.",
             "disconnect_all": "Disconnect all",
             "disconnect_confirm_title": "Disconnect all",
-            "disconnect_confirm_body": "Revoke all tokens? Programs using them stop working at once.",
-            "disconnect_confirm": "Revoke all tokens",
-            "disconnect_keep": "Keep tokens",
+            "disconnect_confirm_body": "Revoke all tokens and disconnect all connected assistants? Programs and assistants using them stop working at once.",
+            "disconnect_confirm": "Revoke all and disconnect",
+            "disconnect_keep": "Keep everything",
             "action_error": "That did not work. Try again.",
             "toast": {
                 "revoked": "Token revoked",
-                "revoked_all": "All tokens revoked: {count}",
+                "revoked_all": "Tokens and assistants revoked: {count}",
                 "mode_saved": "API access changed"
             },
             "holder_label": "Token for",

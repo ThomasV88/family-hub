@@ -548,6 +548,18 @@
             "field": "disconnect_all"
         },
         {
+            "key": "connected_apps.list",
+            "area": "settings",
+            "screen": "connected_apps",
+            "field": "list"
+        },
+        {
+            "key": "connected_apps.disconnect_all",
+            "area": "settings",
+            "screen": "connected_apps",
+            "field": "disconnect_all"
+        },
+        {
             "key": "oauth.scopes",
             "area": "account",
             "screen": "oauth_consent",

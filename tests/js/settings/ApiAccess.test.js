@@ -281,7 +281,7 @@ describe('API access page: list and switches', () => {
         await [...current.findAll('button')].find((b) => b.text() === 'Disconnect all').trigger('click');
         await flushPromises();
         expect(fetchMock).not.toHaveBeenCalled();
-        buttonIn(body(), 'Revoke all tokens').click();
+        buttonIn(body(), 'Revoke all and disconnect').click();
         await flushPromises();
         expect(fetchMock).toHaveBeenCalledWith('/settings/api-access/tokens/revoke-all', { method: 'POST' });
     });
