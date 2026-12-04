@@ -11,6 +11,7 @@ final class ApiParity
 {
     private const AREAS = [
         'core', 'todo', 'shopping', 'recipes', 'wishlist', 'finance', 'health-records', 'health-documents',
+        'oauth', 'oauth-authorize', 'mcp-transport', 'connected-apps',
     ];
 
     /** @return array<string, string> route name => reason */

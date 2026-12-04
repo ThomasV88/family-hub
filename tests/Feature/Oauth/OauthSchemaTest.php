@@ -1,7 +1,10 @@
 <?php
 
 use App\Api\Tokens\Lifetime;
+use App\Audit\AuditEvent;
+use App\Audit\AuditLogger;
 use App\Models\ApiGrant;
+use App\Models\AuditEntry;
 use App\Models\OauthClientProfile;
 use App\Models\User;
 use Illuminate\Database\QueryException;
@@ -101,4 +104,35 @@ it('accepts rotated_at on refresh tokens', function () {
     $db->table('oauth_refresh_tokens')->insert(['id' => 'r2', 'access_token_id' => 'a2', 'revoked' => true, 'rotated_at' => now()]);
     expect($db->table('oauth_refresh_tokens')->where('id', 'r1')->value('rotated_at'))->toBeNull()
         ->and($db->table('oauth_refresh_tokens')->where('id', 'r2')->value('rotated_at'))->not->toBeNull();
+});
+
+it('knows the phase 18 audit events with id-only meta, security group and labels in every language', function () {
+    $expected = [
+        'member_api_access_changed' => ['member', 'value'],
+        'oauth_client_registered' => ['client', 'platform', 'source'],
+        'oauth_connected' => ['grant', 'client', 'platform', 'scopes', 'sensitive'],
+        'oauth_disconnected' => ['grant', 'holder', 'client'],
+        'oauth_grants_revoked' => ['holder', 'count', 'reason'],
+        'oauth_refresh_reuse' => ['grant', 'client'],
+    ];
+    foreach ($expected as $value => $keys) {
+        $event = AuditEvent::from($value);
+        expect($event->metaKeys())->toBe($keys)->and($event->group())->toBe('security');
+        foreach (['en', 'sk', 'pl'] as $locale) {
+            $lang = json_decode(file_get_contents(base_path("lang/{$locale}.json")), true);
+            expect($lang['audit']['detail'][$value] ?? null)->toBeString()->not->toBe('');
+        }
+    }
+});
+
+it('refuses meta keys outside the allowlist for the new events', function () {
+    $actor = User::factory()->admin()->create();
+    foreach (['member_api_access_changed', 'oauth_client_registered', 'oauth_connected', 'oauth_disconnected', 'oauth_grants_revoked', 'oauth_refresh_reuse'] as $value) {
+        $event = AuditEvent::from($value);
+        app(AuditLogger::class)->record($event, $actor, array_fill_keys($event->metaKeys(), 1));
+        foreach (['token', 'client_name', 'redirect_uri', 'code'] as $bad) {
+            expect(fn () => app(AuditLogger::class)->record($event, $actor, [$bad => 'x']))->toThrow(InvalidArgumentException::class);
+        }
+    }
+    expect(AuditEntry::whereIn('event', ['oauth_connected', 'oauth_refresh_reuse'])->count())->toBe(2);
 });

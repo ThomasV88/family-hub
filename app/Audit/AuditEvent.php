@@ -68,6 +68,12 @@ enum AuditEvent: string
     case ApiAccessChanged = 'api_access_changed';
     case ApiConsentRecorded = 'api_consent_recorded';
     case ApiTokensRevokedOnDemotion = 'api_tokens_revoked_on_demotion';
+    case MemberApiAccessChanged = 'member_api_access_changed';
+    case OauthClientRegistered = 'oauth_client_registered';
+    case OauthConnected = 'oauth_connected';
+    case OauthDisconnected = 'oauth_disconnected';
+    case OauthGrantsRevoked = 'oauth_grants_revoked';
+    case OauthRefreshReuse = 'oauth_refresh_reuse';
 
     /** UI filter groups, in display order. */
     public const GROUPS = ['login', 'login_failed', 'invite', 'permission', 'session_revoked', 'health', 'finance', 'account', 'security'];
@@ -123,7 +129,7 @@ enum AuditEvent: string
             self::ApiTokenCreated => ['grant', 'holder', 'lifetime', 'scopes', 'sensitive'],
             self::ApiTokenRevoked => ['grant', 'holder'],
             self::ApiTokensRevokedAll => ['count'],
-            // Ids and outcome only: never a payload, a token or a name. `via` is rest (phase 18 adds mcp).
+            // Ids and outcome only: never a payload, a token or a name. `via` is rest or mcp; `outcome` may also be replayed.
             // `creator` is the id of the member who created the token (differs from the actor when an admin made it for someone else).
             self::ApiCall => ['via', 'token', 'creator', 'client', 'capability', 'outcome', 'record', 'subject', 'document'],
             self::ApiAccessChanged => ['from', 'to'],
@@ -131,6 +137,16 @@ enum AuditEvent: string
             self::ApiConsentRecorded => ['via', 'token', 'creator', 'kind', 'subject', 'value'],
             // Counts and ids only: all tokens revoked, and how many of them the demoted administrator had created for others.
             self::ApiTokensRevokedOnDemotion => ['holder', 'count', 'created'],
+            // Ids and enums only (value is on or off): never a name.
+            self::MemberApiAccessChanged => ['member', 'value'],
+            // Never the client-supplied name, a redirect URI or a secret: platform is chatgpt, claude, local or other; source is dcr or manual.
+            self::OauthClientRegistered => ['client', 'platform', 'source'],
+            // Ids and counts only (scopes and sensitive mean the same as in ApiTokenCreated): never a code or a token.
+            self::OauthConnected => ['grant', 'client', 'platform', 'scopes', 'sensitive'],
+            self::OauthDisconnected => ['grant', 'holder', 'client'],
+            // reason is api_access_off, demotion, disconnect_all or refresh_reuse.
+            self::OauthGrantsRevoked => ['holder', 'count', 'reason'],
+            self::OauthRefreshReuse => ['grant', 'client'],
             default => [],
         };
     }
@@ -157,7 +173,9 @@ enum AuditEvent: string
             self::TwoFactorEnabled, self::TwoFactorDisabled, self::RecoveryCodesRegenerated, self::RecoveryCodeUsed,
             self::PasskeyAdded, self::PasskeyRenamed, self::PasskeyRemoved, self::SecondFactorFailed,
             self::ReauthConfirmed, self::SecondFactorReset, self::SecurityPolicyChanged,
-            self::ApiTokenCreated, self::ApiTokenRevoked, self::ApiTokensRevokedAll, self::ApiAccessChanged, self::ApiTokensRevokedOnDemotion => 'security',
+            self::ApiTokenCreated, self::ApiTokenRevoked, self::ApiTokensRevokedAll, self::ApiAccessChanged, self::ApiTokensRevokedOnDemotion,
+            self::MemberApiAccessChanged, self::OauthClientRegistered, self::OauthConnected, self::OauthDisconnected,
+            self::OauthGrantsRevoked, self::OauthRefreshReuse => 'security',
             self::ApiCall, self::ApiConsentRecorded => match ($module) {
                 'health' => 'health',
                 'finance' => 'finance',

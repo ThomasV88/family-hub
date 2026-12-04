@@ -961,7 +961,13 @@
             "api_consent_recorded_health_ai_notice": "Potwierdził(a) informację o AI w Zdrowiu przez token API",
             "api_consent_recorded_health_ocr_notice": "Potwierdził(a) informację o OCR w Zdrowiu przez token API",
             "api_tokens_revoked_on_demotion": "Tokeny API zostały automatycznie unieważnione, bo odebrano rolę administratora: {count}",
-            "api_access_changed": "Zmiana dostępu przez API"
+            "api_access_changed": "Zmiana dostępu przez API",
+            "member_api_access_changed": "Zmiana dostępu członka przez API",
+            "oauth_client_registered": "Rejestracja aplikacji AI",
+            "oauth_connected": "Połączenie aplikacji AI",
+            "oauth_disconnected": "Odłączenie aplikacji AI",
+            "oauth_grants_revoked": "Unieważnione połączenia aplikacji AI: {count}",
+            "oauth_refresh_reuse": "Ponowne użycie tokenu odświeżania, połączenie aplikacji AI unieważniono"
         },
         "page": "Strona {n} z {total}",
         "prev": "Poprzednia",

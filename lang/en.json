@@ -961,7 +961,13 @@
             "api_consent_recorded_health_ai_notice": "Acknowledged the Health AI notice through an API token",
             "api_consent_recorded_health_ocr_notice": "Acknowledged the Health OCR notice through an API token",
             "api_tokens_revoked_on_demotion": "API tokens revoked automatically because the administrator role was removed: {count}",
-            "api_access_changed": "Changed API access"
+            "api_access_changed": "Changed API access",
+            "member_api_access_changed": "Turned API access for a member on or off",
+            "oauth_client_registered": "Registered an AI app",
+            "oauth_connected": "Connected an AI app",
+            "oauth_disconnected": "Disconnected an AI app",
+            "oauth_grants_revoked": "Revoked AI app connections: {count}",
+            "oauth_refresh_reuse": "Refresh token reused, AI app connection revoked"
         },
         "page": "Page {n} of {total}",
         "prev": "Previous",

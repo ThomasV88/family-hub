@@ -961,7 +961,13 @@
             "api_consent_recorded_health_ai_notice": "Potvrdil(a) upozornenie o AI v Zdraví cez API token",
             "api_consent_recorded_health_ocr_notice": "Potvrdil(a) upozornenie o OCR v Zdraví cez API token",
             "api_tokens_revoked_on_demotion": "API tokeny boli automaticky zrušené, lebo bola odobratá rola správcu: {count}",
-            "api_access_changed": "Zmena prístupu cez API"
+            "api_access_changed": "Zmena prístupu cez API",
+            "member_api_access_changed": "Zmena prístupu člena cez API",
+            "oauth_client_registered": "Registrácia AI aplikácie",
+            "oauth_connected": "Pripojenie AI aplikácie",
+            "oauth_disconnected": "Odpojenie AI aplikácie",
+            "oauth_grants_revoked": "Zrušené pripojenia AI aplikácií: {count}",
+            "oauth_refresh_reuse": "Opakované použitie obnovovacieho tokenu, pripojenie AI aplikácie bolo zrušené"
         },
         "page": "Strana {n} z {total}",
         "prev": "Predchádzajúca",
