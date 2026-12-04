@@ -26,7 +26,10 @@ const SECURITY_EVENTS = [
 
 // REST API tokens (phase 17): token life cycle, the access switches and the per-call audit row. They carry meta keys, so they
 // are grouped under security but kept out of the no-meta checks below.
-const API_SECURITY_EVENTS = ['api_token_created', 'api_token_revoked', 'api_tokens_revoked_all', 'api_access_changed', 'api_call', 'api_consent_recorded', 'api_tokens_revoked_on_demotion'];
+const API_SECURITY_EVENTS = ['api_token_created', 'api_token_revoked', 'api_tokens_revoked_all', 'api_access_changed', 'api_call', 'api_consent_recorded', 'api_tokens_revoked_on_demotion',
+    // OAuth and MCP (phase 18)
+    'oauth_client_registered', 'oauth_connected', 'oauth_disconnected', 'oauth_grants_revoked', 'oauth_refresh_reuse', 'member_api_access_changed',
+];
 
 function fakePasskey(User $user): Passkey
 {
