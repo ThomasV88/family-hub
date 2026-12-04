@@ -299,10 +299,14 @@ class FinancePrivacy
             if ($cap->module !== Module::Finance || $cap->method !== 'GET') {
                 continue;
             }
-            if ($cap->params !== []) {
+            $uri = $cap->uri;
+            if ($cap->params === ['batch' => 'uuid']) {
+                // The viewer's own draft on the visible account; the hidden-account batch is a 404 identical to an unknown id (FinanceApiLeakTest).
+                $uri = str_replace('{batch}', (string) $ctx['import']['draft'], $uri);
+            } elseif ($cap->params !== []) {
                 throw new RuntimeException('No finance privacy API variant for the parameters of capability '.$cap->name);
             }
-            $url = '/api/v1/'.$cap->uri;
+            $url = '/api/v1/'.$uri;
             $urls[] = $url;
             foreach ($variants[$cap->name] ?? [] as $query) {
                 $urls[] = $url.'?'.http_build_query($query);
@@ -325,7 +329,7 @@ class FinancePrivacy
         foreach (self::apiSurfaces($ctx) as $url) {
             app('auth')->forgetGuards();
             app()->forgetScopedInstances();
-            $response = $test->getJson($url, ApiActor::headers($viewer, ['finance:read']));
+            $response = $test->getJson($url, ApiActor::headers($viewer, ['finance:read', 'finance:write']));
             $out['api '.$url] = self::normalise($response);
         }
 

@@ -4,19 +4,27 @@ namespace App\Api\Capabilities\Finance;
 
 use App\Access\AccessLevel;
 use App\Access\Module;
+use App\Api\Capabilities\Finance\Import\CommitImport;
+use App\Api\Capabilities\Finance\Import\DiscardImport;
+use App\Api\Capabilities\Finance\Import\GetImport;
+use App\Api\Capabilities\Finance\Import\GetImportOptions;
+use App\Api\Capabilities\Finance\Import\PreviewImport;
+use App\Api\Capabilities\Finance\Import\StageImport;
+use App\Api\Capabilities\Finance\Import\UndoImport;
 use App\Api\Capability;
 use App\Api\CapabilityList;
 use App\Api\Resources\Finance\AccountResource;
 use App\Api\Resources\Finance\BudgetResource;
 use App\Api\Resources\Finance\CategoryResource;
+use App\Api\Resources\Finance\ImportBatchResource;
 use App\Api\Resources\Finance\OverviewResource;
 use App\Api\Resources\Finance\RecurringResource;
 use App\Api\Resources\Finance\TransactionResource;
 
 /**
  * Finance (plan 17-15): sensitive module, every capability uses the `sensitive` throttle. Visibility is the web's:
- * accounts the holder is not a member of are 404 on every read and write. The CSV import wizard is not a capability
- * (see app/Api/Parity/finance.php). Input rules here are shape checks only; the amount, account, category and date
+ * accounts the holder is not a member of are 404 on every read and write. The CSV import wizard (plan 17-26) is seven
+ * capabilities over the shared ImportFlow; the file is a multipart upload checked by the web's own requests. Input rules here are shape checks only; the amount, account, category and date
  * rules run through the web FormRequests (FinanceForm).
  */
 final class FinanceCapabilities implements CapabilityList
@@ -48,6 +56,20 @@ final class FinanceCapabilities implements CapabilityList
             'category_id' => $uuidOrNull,
         ];
         $recordAudit = fn (string $key): array => [$key => 'record'];
+        $importPreview = [
+            'file' => ['sometimes'],
+            'encoding' => ['sometimes', 'nullable', 'string', 'max:20'],
+            'delimiter' => ['sometimes', 'nullable', 'string', 'max:4'],
+            'header_row' => ['sometimes', 'nullable', 'integer', 'min:0', 'max:1000'],
+        ];
+        $importStage = [
+            'file' => ['sometimes'],
+            'account_id' => ['sometimes', 'nullable', 'string', 'max:64'],
+            'profile_id' => ['sometimes', 'nullable', 'string', 'max:64'],
+            'settings' => ['sometimes', 'nullable'],
+            'save_profile' => ['sometimes', 'nullable'],
+            'profile_name' => ['sometimes', 'nullable', 'string', 'max:60'],
+        ];
 
         $read = fn (string $name, string $uri, string $description, string $handler, string $resource, array $covers, array $rules = []): Capability => new Capability(
             name: $name,
@@ -358,6 +380,108 @@ final class FinanceCapabilities implements CapabilityList
                 covers: ['finance.bills.unmatch'],
                 throttle: 'sensitive',
                 auditIds: $recordAudit('recurring'),
+            ),
+            new Capability(
+                name: 'finance_get_import_options',
+                module: Module::Finance,
+                method: 'GET',
+                uri: 'finance/import',
+                scopes: ['finance:write'],
+                level: AccessLevel::Edit,
+                handler: GetImportOptions::class,
+                description: 'Start of the bank CSV import: the accounts the holder may import into (id, name, currency), the saved column-mapping profiles, recent import batches, the file limits and the allowed settings (encodings, date formats, delimiters). Needs finance:write like the web wizard.',
+                covers: ['finance.import.index'],
+                throttle: 'sensitive',
+            ),
+            new Capability(
+                name: 'finance_preview_import',
+                module: Module::Finance,
+                method: 'POST',
+                uri: 'finance/import/preview',
+                scopes: ['finance:write'],
+                level: AccessLevel::Edit,
+                handler: PreviewImport::class,
+                description: 'Preview a bank CSV for the column mapping. Multipart: file (csv or txt, 2 MB) and optional encoding, delimiter, header_row. Answers the detected encoding and delimiter, the header row, the first sample rows and the record count; nothing is stored. Limit 30 per minute.',
+                rules: $importPreview,
+                covers: ['finance.import.preview'],
+                throttle: 'sensitive',
+            ),
+            new Capability(
+                name: 'finance_stage_import',
+                module: Module::Finance,
+                method: 'POST',
+                uri: 'finance/import',
+                scopes: ['finance:write'],
+                level: AccessLevel::Edit,
+                handler: StageImport::class,
+                description: 'Stage a bank CSV as a draft batch. Multipart: file, account_id and profile_id (saved profile) or settings (the column mapping, as a JSON string or settings[...] fields); optional save_profile, profile_name. Answers batch_id. Limit 10 per minute.',
+                rules: $importStage,
+                covers: ['finance.import.store'],
+                throttle: 'sensitive',
+                successStatus: 201,
+            ),
+            new Capability(
+                name: 'finance_get_import',
+                module: Module::Finance,
+                method: 'GET',
+                uri: 'finance/import/{batch}',
+                scopes: ['finance:write'],
+                level: AccessLevel::Edit,
+                handler: GetImport::class,
+                description: 'Review an import batch: a draft lists every staged row (date, amount in minor units, description, counterparty, state, probable match) and the counts; a committed batch its result. Another member\'s draft, a hidden account\'s batch and an unknown id answer 404.',
+                params: ['batch' => 'uuid'],
+                resource: ImportBatchResource::class,
+                covers: ['finance.import.show'],
+                throttle: 'sensitive',
+                auditIds: $recordAudit('batch'),
+            ),
+            new Capability(
+                name: 'finance_commit_import',
+                module: Module::Finance,
+                method: 'POST',
+                uri: 'finance/import/{batch}/commit',
+                scopes: ['finance:write'],
+                level: AccessLevel::Edit,
+                handler: CommitImport::class,
+                description: 'Commit a draft batch: include is the list of staged row ids to import (at least one, no invalid rows), categories optionally maps a row id to a category id of the same kind. Creates the transactions and applies recurring matches. A batch that is already committed answers 409. Limit 20 per minute.',
+                rules: ['include' => ['required', 'array'], 'categories' => ['sometimes', 'nullable', 'array']],
+                params: ['batch' => 'uuid'],
+                resource: ImportBatchResource::class,
+                covers: ['finance.import.commit'],
+                throttle: 'sensitive',
+                auditIds: $recordAudit('batch'),
+            ),
+            new Capability(
+                name: 'finance_undo_import',
+                module: Module::Finance,
+                method: 'POST',
+                uri: 'finance/import/{batch}/undo',
+                scopes: ['finance:write'],
+                level: AccessLevel::Edit,
+                handler: UndoImport::class,
+                description: 'Undo a committed batch: its untouched imported transactions are removed, edited ones are kept. A draft batch answers 404; an already undone batch changes nothing. Needs the delete grant on the token. Limit 20 per minute.',
+                params: ['batch' => 'uuid'],
+                resource: ImportBatchResource::class,
+                covers: ['finance.import.undo'],
+                destructive: true,
+                throttle: 'sensitive',
+                auditIds: $recordAudit('batch'),
+            ),
+            new Capability(
+                name: 'finance_discard_import',
+                module: Module::Finance,
+                method: 'DELETE',
+                uri: 'finance/import/{batch}',
+                scopes: ['finance:write'],
+                level: AccessLevel::Edit,
+                handler: DiscardImport::class,
+                description: 'Delete the holder\'s own draft batch. A committed, foreign, hidden or unknown batch answers 404. Needs the delete grant on the token. Limit 20 per minute.',
+                params: ['batch' => 'uuid'],
+                covers: ['finance.import.discard'],
+                destructive: true,
+                throttle: 'sensitive',
+                successStatus: 204,
+                auditIds: $recordAudit('batch'),
             ),
         ];
     }

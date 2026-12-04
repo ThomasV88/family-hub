@@ -5,6 +5,7 @@ namespace App\Api\Capabilities\Finance;
 use App\Api\ApiDenied;
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Routing\Route;
 use Illuminate\Validation\ValidationException;
 
@@ -31,7 +32,11 @@ final class FinanceForm
             unset($input[$name]);
         }
 
-        $request = $class::create('/'.$path, $method, $input);
+        // Uploaded files travel in the file bag of the request, not in its parameters (multipart import).
+        $files = array_filter($input, fn ($v) => $v instanceof UploadedFile);
+        $input = array_diff_key($input, $files);
+
+        $request = $class::create('/'.$path, $method, $input, [], $files);
         $request->setUserResolver(fn () => $user);
         $route = new Route([$method], $pattern, fn () => null);
         $route->bind($request);

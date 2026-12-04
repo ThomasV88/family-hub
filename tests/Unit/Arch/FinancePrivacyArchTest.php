@@ -7,6 +7,7 @@ arch('finance queries are used only by the finance layers')
     ->toOnlyBeUsedIn([
         'App\Finance',
         'App\Api\Capabilities\Finance',
+        'App\Api\Capabilities\Finance\Import',
         'App\Api\Resources\Finance',
         'App\Http\Controllers\Finance',
         'App\Http\Controllers\Settings\FinanceAccountsController',
@@ -32,6 +33,7 @@ arch('finance models are used only by the finance layers and factories')
     ->toOnlyBeUsedIn([
         'App\Finance',
         'App\Api\Capabilities\Finance',
+        'App\Api\Capabilities\Finance\Import',
         'App\Api\Resources\Finance',
         'App\Http\Controllers\Finance',
         'App\Http\Controllers\Settings\FinanceAccountsController',

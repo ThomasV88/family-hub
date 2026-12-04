@@ -93,7 +93,7 @@ final class RegistryIntegrity
                 }
             }
 
-            if ($c->destructive && ($c->method !== 'DELETE' || $c->readOnly)) {
+            if ($c->destructive && (! in_array($c->method, ['DELETE', 'POST'], true) || $c->readOnly)) {
                 $add('destructive_shape', $c);
             }
             if (! in_array($c->throttle, ['default', 'sensitive', 'ai'], true)) {

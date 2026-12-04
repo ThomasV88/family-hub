@@ -2,6 +2,8 @@
 
 use App\Api\CapabilityRegistry;
 use App\Models\FinanceCategory;
+use App\Models\FinanceImportBatch;
+use App\Models\FinanceImportRow;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -53,6 +55,11 @@ function fhApiWrites(array $ctx): array
     $other = FinanceCategory::factory()->create();
     $groceries = FinanceCategory::query()->where('default_key', 'groceries')->value('id');
     $bill = fn (string $id, string $verb) => "/api/v1/finance/recurring/{$id}/bills/{$verb}";
+    // Import batches (plan 17-26): a fresh draft to commit, a committed batch to undo and a draft to discard on the visible account.
+    $commitDraft = FinanceImportBatch::factory()->forAccount($ctx['account'], $ctx['viewer'])->withRows(2, 'Visible commit row')->create();
+    $undoBatch = FinanceImportBatch::factory()->forAccount($ctx['account'], $ctx['viewer'])->committed()->create();
+    $discardDraft = FinanceImportBatch::factory()->forAccount($ctx['account'], $ctx['viewer'])->withRows(1, 'Visible discard row')->create();
+    $hiddenBatch = $ctx['hidden']['importDraft'];
 
     return [
         'finance_create_transaction' => ['method' => 'POST', 'url' => '/api/v1/finance/transactions', 'hidden' => null,
@@ -83,6 +90,12 @@ function fhApiWrites(array $ctx): array
             'payload' => []],
         'finance_delete_transaction' => ['method' => 'DELETE', 'url' => '/api/v1/finance/transactions/'.$ctx['tx']['expense'], 'hidden' => '/api/v1/finance/transactions/'.$ctx['hidden']['expense'],
             'payload' => []],
+        'finance_commit_import' => ['method' => 'POST', 'url' => "/api/v1/finance/import/{$commitDraft->id}/commit", 'hidden' => "/api/v1/finance/import/{$hiddenBatch}/commit",
+            'payload' => ['include' => FinanceImportRow::query()->where('batch_id', $commitDraft->id)->pluck('id')->all()]],
+        'finance_undo_import' => ['method' => 'POST', 'url' => "/api/v1/finance/import/{$undoBatch->id}/undo", 'hidden' => "/api/v1/finance/import/{$hiddenBatch}/undo",
+            'payload' => []],
+        'finance_discard_import' => ['method' => 'DELETE', 'url' => "/api/v1/finance/import/{$discardDraft->id}", 'hidden' => "/api/v1/finance/import/{$hiddenBatch}",
+            'payload' => []],
         'finance_delete_category' => ['method' => 'DELETE', 'url' => '/api/v1/finance/categories/'.$ctx['category']['visible'], 'hidden' => null,
             'payload' => ['move_to' => $groceries]],
     ];
@@ -92,9 +105,10 @@ it('covers every finance capability of the registry with a read surface or a wri
     $ctx = fhApiScenario();
     $names = collect(app(CapabilityRegistry::class)->all())->filter(fn ($c) => $c->module?->value === 'finance');
     $reads = $names->filter(fn ($c) => $c->method === 'GET')->pluck('name')->sort()->values()->all();
-    $writes = $names->filter(fn ($c) => $c->method !== 'GET')->pluck('name')->sort()->values()->all();
+    // Preview and stage are multipart uploads: their hidden-account and no-leak checks live in FinanceImportApiTest.
+    $writes = $names->filter(fn ($c) => $c->method !== 'GET' && ! in_array($c->name, ['finance_preview_import', 'finance_stage_import'], true))->pluck('name')->sort()->values()->all();
 
-    expect($names->count())->toBe(20)
+    expect($names->count())->toBe(27)
         ->and(array_keys(fhApiWrites($ctx)))->toEqualCanonicalizing($writes)
         ->and(count(FinancePrivacy::apiSurfaces($ctx)))->toBeGreaterThanOrEqual(count($reads));
 });
@@ -130,6 +144,13 @@ it('answers a hidden account as a filter, and a hidden record id on every id cap
         return $r->getStatusCode()."\n".$r->getContent();
     };
 
+    // The import batch read: a hidden account's batch is the same 404 as an unknown id.
+    expect($send('GET', "/api/v1/finance/import/{$ctx['hidden']['importDraft']}", []))
+        ->toBe($send('GET', '/api/v1/finance/import/'.Str::uuid7(), []))
+        ->and($send('GET', '/api/v1/finance/import/'.Str::uuid7(), []))->toStartWith("404\n");
+    $foreign = FinanceImportBatch::query()->where('account_id', $ctx['account']->id)->where('user_id', $ctx['other']->id)->where('status', 'draft')->value('id');
+    expect($send('GET', "/api/v1/finance/import/{$foreign}", []))->toStartWith("404\n");
+
     foreach (['finance/overview', 'finance/transactions', 'finance/recurring'] as $path) {
         expect($send('GET', "/api/v1/{$path}?account={$ctx['hiddenAccount']->id}", []))
             ->toBe($send('GET', "/api/v1/{$path}?account=".Str::uuid7(), []))
@@ -146,7 +167,7 @@ it('answers a hidden account as a filter, and a hidden record id on every id cap
         expect($hidden)->toBe($random, "hidden vs random id differ on $name")->and($hidden)->toStartWith("404\n");
         $checked++;
     }
-    expect($checked)->toBe(9);
+    expect($checked)->toBe(12);
 
     // The hidden records are untouched.
     expect(DB::table('finance_transactions')->where('id', $ctx['hidden']['expense'])->value('note'))->toBeNull()
@@ -180,5 +201,5 @@ it('issues only membership-scoped mutations from every finance write capability'
         }, $exempt);
         $checked++;
     }
-    expect($checked)->toBe(15);
+    expect($checked)->toBe(18);
 });
