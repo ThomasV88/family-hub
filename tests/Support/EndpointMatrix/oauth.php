@@ -14,4 +14,5 @@ return [
     'oauth.metadata.authorization_server' => ['method' => 'GET', 'uri' => '/.well-known/oauth-authorization-server', 'expect' => $public(200)],
     'oauth.metadata.authorization_server_mcp' => ['method' => 'GET', 'uri' => '/.well-known/oauth-authorization-server/mcp', 'expect' => $public(200)],
     'oauth.register' => ['method' => 'POST', 'uri' => '/oauth/register', 'data' => ['redirect_uris' => ['https://claude.ai/api/mcp/auth_callback']], 'expect' => $public(400)],
+    'oauth.token' => ['method' => 'POST', 'uri' => '/oauth/token', 'data' => ['grant_type' => 'authorization_code'], 'expect' => $public(400)],
 ];

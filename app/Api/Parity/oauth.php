@@ -12,5 +12,6 @@ return [
         'oauth.metadata.authorization_server' => 'OAuth discovery/registration protocol endpoint for connecting assistants, not a family data operation',
         'oauth.metadata.authorization_server_mcp' => 'OAuth discovery/registration protocol endpoint for connecting assistants, not a family data operation',
         'oauth.register' => 'OAuth discovery/registration protocol endpoint for connecting assistants, not a family data operation',
+        'oauth.token' => 'OAuth token endpoint, protocol only (code and refresh exchange), not a family data operation',
     ],
 ];
