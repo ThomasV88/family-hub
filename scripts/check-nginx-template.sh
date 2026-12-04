@@ -70,6 +70,14 @@ grep -q 'Referrer-Policy "no-referrer"' "$SH_DIR/security-headers-shared-link.co
 awk '/location \^~ \/api\/ \{/{f=1} f&&/access_log off;/{a=1} f&&/security-headers\.conf/{h=1} f&&/^\}/{exit} END{exit (a&&h)?0:1}' "$SNIP" \
   || { echo "FAIL: the /api/ location is missing, logs access or lacks the security headers" >&2; exit 1; }
 
+# MCP and OAuth: codes, tokens and state travel in URLs, headers and bodies, so none of these locations may write an access
+# log, and each must repeat the security headers and hand over to PHP.
+for loc in 'location = /mcp {' 'location ^~ /oauth/ {' 'location ^~ /.well-known/ {'; do
+  awk -v loc="$loc" '$0 == loc {f=1} f&&/access_log off;/{a=1} f&&/security-headers\.conf/{h=1} f&&/fastcgi-app\.conf/{p=1} f&&/^\}/{exit} END{exit (a&&h&&p)?0:1}' "$SNIP" \
+    || { echo "FAIL: '$loc' is missing, logs access or lacks the security headers or PHP handover" >&2; exit 1; }
+done
+grep -q 'location ~ /\\.(?!well-known) {' "$SNIP" || { echo "FAIL: the dotfile deny must keep excluding /.well-known" >&2; exit 1; }
+
 # API tokens travel in the Authorization header and bodies carry data: nginx must log neither.
 if grep -rqiE 'http_authorization' docker/nginx; then
   echo "FAIL: an nginx template or snippet references \$http_authorization (the bearer token would reach logs)" >&2; exit 1
