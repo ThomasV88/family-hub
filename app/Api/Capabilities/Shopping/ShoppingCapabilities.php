@@ -6,12 +6,14 @@ use App\Access\AccessLevel;
 use App\Access\Module;
 use App\Api\Capability;
 use App\Api\CapabilityList;
+use App\Api\Resources\Shopping\CatalogItemResource;
 use App\Api\Resources\Shopping\ItemResource;
 use App\Api\Resources\Shopping\ListResource;
+use App\Api\Resources\Shopping\StoreResource;
 
 /**
- * Shopping lists and items (plan 17-12). Share links, the public shared list, list e-mail and catalog/store images are not
- * capabilities (see app/Api/Parity/shopping.php). Input rules mirror the web FormRequests.
+ * Shopping lists and items (plan 17-12), plus catalog item pictures, store logos and the list e-mail (plan 17-23). Share links and
+ * the public shared list are not capabilities (see app/Api/Parity/shopping.php). Input rules mirror the web FormRequests.
  */
 final class ShoppingCapabilities implements CapabilityList
 {
@@ -229,6 +231,106 @@ final class ShoppingCapabilities implements CapabilityList
                 destructive: true,
                 successStatus: 204,
                 auditIds: $itemAudit,
+            ),
+            new Capability(
+                name: 'shopping_get_catalog_image',
+                module: Module::Shopping,
+                method: 'GET',
+                uri: 'shopping/catalog/{item}/image',
+                scopes: ['shopping:read'],
+                level: AccessLevel::View,
+                handler: GetCatalogImage::class,
+                description: 'Download the catalog item picture as a JPEG attachment (variant full or thumb), never a URL. No picture answers 404.',
+                rules: ['variant' => ['required', 'string', 'in:full,thumb']],
+                params: ['item' => 'int'],
+                covers: ['shopping.catalog.image.show'],
+                readOnly: true,
+                responseType: 'file',
+            ),
+            new Capability(
+                name: 'shopping_upload_catalog_image',
+                module: Module::Shopping,
+                method: 'POST',
+                uri: 'shopping/catalog/{item}/image',
+                scopes: ['shopping:write'],
+                level: AccessLevel::Edit,
+                handler: UploadCatalogImage::class,
+                description: 'Set the catalog item picture as multipart (image). Same size limit and content checks as the web (the file is sniffed and re-encoded); at most 20 uploads a minute per member. Answers the catalog with has_image.',
+                rules: ['image' => ['sometimes']],
+                params: ['item' => 'int'],
+                resource: CatalogItemResource::class,
+                covers: ['shopping.catalog.image.store'],
+            ),
+            new Capability(
+                name: 'shopping_delete_catalog_image',
+                module: Module::Shopping,
+                method: 'DELETE',
+                uri: 'shopping/catalog/{item}/image',
+                scopes: ['shopping:write'],
+                level: AccessLevel::Edit,
+                handler: DeleteCatalogImage::class,
+                description: 'Remove the catalog item picture. Needs the delete grant on the token.',
+                params: ['item' => 'int'],
+                covers: ['shopping.catalog.image.destroy'],
+                destructive: true,
+                successStatus: 204,
+            ),
+            new Capability(
+                name: 'shopping_get_store_image',
+                module: Module::Shopping,
+                method: 'GET',
+                uri: 'shopping/stores/{store}/image',
+                scopes: ['shopping:read'],
+                level: AccessLevel::View,
+                handler: GetStoreImage::class,
+                description: 'Download the store logo picture as a JPEG attachment (variant full or thumb), never a URL. No picture answers 404.',
+                rules: ['variant' => ['required', 'string', 'in:full,thumb']],
+                params: ['store' => 'int'],
+                covers: ['shopping.stores.image.show'],
+                readOnly: true,
+                responseType: 'file',
+            ),
+            new Capability(
+                name: 'shopping_upload_store_image',
+                module: Module::Shopping,
+                method: 'POST',
+                uri: 'shopping/stores/{store}/image',
+                scopes: ['shopping:write'],
+                level: AccessLevel::Edit,
+                handler: UploadStoreImage::class,
+                description: 'Set the store logo picture as multipart (image). Same size limit and content checks as the web (the file is sniffed and re-encoded); at most 20 uploads a minute per member. Answers the store with has_image.',
+                rules: ['image' => ['sometimes']],
+                params: ['store' => 'int'],
+                resource: StoreResource::class,
+                covers: ['shopping.stores.image.store'],
+            ),
+            new Capability(
+                name: 'shopping_delete_store_image',
+                module: Module::Shopping,
+                method: 'DELETE',
+                uri: 'shopping/stores/{store}/image',
+                scopes: ['shopping:write'],
+                level: AccessLevel::Edit,
+                handler: DeleteStoreImage::class,
+                description: 'Remove the store logo picture. Needs the delete grant on the token.',
+                params: ['store' => 'int'],
+                covers: ['shopping.stores.image.destroy'],
+                destructive: true,
+                successStatus: 204,
+            ),
+            new Capability(
+                name: 'shopping_mail_list',
+                module: Module::Shopping,
+                method: 'POST',
+                uri: 'shopping/lists/{list}/mail',
+                scopes: ['shopping:write'],
+                level: AccessLevel::Edit,
+                handler: MailList::class,
+                description: 'E-mail the list as plain text to addresses[] (same address rules and per-send limit as the web). Needs the right to e-mail the list. Shares the per-member hourly and daily mail budget with the web: over it answers 429 with Retry-After. Answers sent (the number of e-mails).',
+                rules: ['addresses' => ['required', 'array']],
+                params: ['list' => 'int'],
+                covers: ['shopping.lists.mail'],
+                auditIds: $listAudit,
             ),
         ];
     }
