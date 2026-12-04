@@ -7,19 +7,21 @@ use App\Api\ApiDenied;
 use App\Api\ApiFile;
 use App\Api\Resources\Health\DocumentResource;
 use App\Http\Requests\Health\StoreDocumentRequest;
+use App\Medical\Batches\BatchKicker;
 use App\Medical\Documents\DocumentRejected;
 use App\Medical\Documents\MedicalDocumentStore;
 use App\Medical\Queries\DocumentQuery;
+use App\Medical\Queries\UploadBatchQuery;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 /**
  * One file for one person, through the web's own pipeline: the same rules and size limit, the same content sniffing and
  * re-encoding (MedicalDocumentStore), the same per-person cap. The person is looked up before anything is validated, so a
- * hidden person answers 404 whatever the body holds. The client file name only seeds an editable title and is never stored.
+ * hidden person answers 404 whatever the body holds. With an upload_batch_id the file joins that open batch exactly as on the
+ * web (UploadBatchQuery::addDocument, then the batch is kicked); a batch that is closed, unknown or not the person's is one refusal. The client file name only seeds an editable title and is never stored.
  */
 class UploadDocument extends DocumentHandler
 {
@@ -31,7 +33,13 @@ class UploadDocument extends DocumentHandler
         'limit_reached' => 'upload.err_limit',
     ];
 
-    public function __construct(HealthView $view, DocumentQuery $documents, private readonly MedicalDocumentStore $store)
+    private const BATCH_KEYS = [
+        'batch_full' => 'health.batch.err_full',
+        'duplicate' => 'health.batch.err_duplicate',
+        'batch_closed' => 'health.batch.err_closed',
+    ];
+
+    public function __construct(HealthView $view, DocumentQuery $documents, private readonly MedicalDocumentStore $store, private readonly UploadBatchQuery $batches, private readonly BatchKicker $kicker)
     {
         parent::__construct($view, $documents);
     }
@@ -41,7 +49,7 @@ class UploadDocument extends DocumentHandler
         [$viewer, $subject] = $this->person($user, $input, AccessLevel::Edit);
 
         $request = new StoreDocumentRequest;
-        $validator = Validator::make($input, Arr::except($request->rules(), ['upload_batch_id']), $request->messages());
+        $validator = Validator::make($input, $request->rules(), $request->messages());
         if ($validator->fails()) {
             throw new ApiDenied('validation_failed', [], HealthForm::errorKeys($validator->errors()->messages()));
         }
@@ -51,9 +59,11 @@ class UploadDocument extends DocumentHandler
         }
         $title = is_string($input['title'] ?? null) && $input['title'] !== '' ? $input['title'] : $this->defaultTitle($file);
 
+        $batchId = is_string($input['upload_batch_id'] ?? null) && $input['upload_batch_id'] !== '' ? $input['upload_batch_id'] : null;
         $stored = null;
+        $added = false;
         try {
-            $visitId = $this->documents->resolveVisit($viewer, $subject, isset($input['visit_id']) ? (string) $input['visit_id'] : null);
+            $visitId = $batchId === null ? $this->documents->resolveVisit($viewer, $subject, isset($input['visit_id']) ? (string) $input['visit_id'] : null) : null;
             if ($this->documents->countForSubject($viewer, $subject) >= (int) config('medical.max_documents_per_subject')) {
                 throw new DocumentRejected('limit_reached');
             }
@@ -63,9 +73,20 @@ class UploadDocument extends DocumentHandler
             }
             $stored = $this->store->put((string) $subject->getKey(), $bytes);
             unset($bytes);
-            $created = $this->documents->create($viewer, $subject, $stored, $title, $visitId);
+            if ($batchId === null) {
+                $created = $this->documents->create($viewer, $subject, $stored, $title, $visitId);
+            } else {
+                $item = $this->batches->addDocument($viewer, $subject, $batchId, $stored, $title, $user) ?? throw new DocumentRejected('batch_closed');
+                // The document is pending inside the batch (not in the document list yet): answer from what was stored.
+                $created = (object) ['id' => $item['documentId'], 'kind' => $stored['kind'], 'size_bytes' => $stored['size_bytes']];
+                $added = true;
+            }
         } catch (DocumentRejected $e) {
             $this->discard($stored);
+
+            if (isset(self::BATCH_KEYS[$e->reason])) {
+                throw new ApiDenied('validation_failed', [], ['upload_batch_id.'.self::BATCH_KEYS[$e->reason]]);
+            }
 
             throw $e->reason === 'write_failed' || $e->reason === 'busy'
                 ? new ApiDenied('server_error')
@@ -78,6 +99,16 @@ class UploadDocument extends DocumentHandler
             $this->discard($stored);
 
             throw $e;
+        }
+
+        if ($added) {
+            // After commit: the first document starts without waiting for the next tick (a no-op while AI is off).
+            $this->kicker->kick((string) $batchId);
+
+            return [
+                'id' => (string) $created->id, 'kind' => (string) $created->kind, 'title' => $title, 'visit_id' => null,
+                'uploaded_on' => now((string) config('family.timezone'))->format('Y-m-d'), 'size_bytes' => (int) $created->size_bytes, 'permanent_delete' => true,
+            ];
         }
 
         return DocumentResource::make($created);

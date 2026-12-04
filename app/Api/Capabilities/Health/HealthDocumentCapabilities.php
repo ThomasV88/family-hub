@@ -12,14 +12,15 @@ use App\Api\Resources\Health\AiRunResource;
 use App\Api\Resources\Health\DocumentResource;
 use App\Api\Resources\Health\DocumentTextResource;
 use App\Api\Resources\Health\SearchHitResource;
+use App\Api\Resources\Health\UploadBatchResource;
 
 /**
  * Health documents, document text, search, exports and AI extraction (plan 17-17). Sensitive module: every capability
  * uses the `sensitive` throttle except the AI run start (`ai`: 10 per hour and 30 per day per token), and the files, the
  * text, the search, the review and the exports need the separate `health:documents` scope. Files are streamed as
  * non-cacheable attachments (never base64, never a public URL). A person the holder may not see, and every document of that
- * person, is a 404 identical to an unknown id. Upload batches and the per-person AI consent stay out of the API
- * (app/Api/Parity/health-documents.php). Capability levels follow the web gate (View for reads, Edit for writes); the
+ * person, is a 404 identical to an unknown id. The upload-batch lifecycle (create, read, status, delete) is here (plan 17-27),
+ * the item review follows in 17-34; the per-person AI consent lives in the records capabilities. Capability levels follow the web gate (View for reads, Edit for writes); the
  * handlers of the review and the exports additionally need Edit on the person, exactly as the web does.
  */
 final class HealthDocumentCapabilities implements CapabilityList
@@ -54,14 +55,82 @@ final class HealthDocumentCapabilities implements CapabilityList
                 scopes: ['health:write', 'health:documents'],
                 level: AccessLevel::Edit,
                 handler: UploadDocument::class,
-                description: 'Upload one file for a person as multipart (file, optional title and visit_id). Same limits and content checks as the web: PDF, JPEG, PNG, WebP or HEIC. Answers the new document. Needs the documents scope.',
-                rules: ['file' => ['sometimes'], 'title' => ['sometimes', 'nullable', 'string', 'max:120'], 'visit_id' => ['sometimes', 'nullable', 'string', 'max:64']],
+                description: 'Upload one file for a person as multipart (file, optional title and visit_id, or upload_batch_id to add it to the person\'s open upload batch). Same limits and content checks as the web: PDF, JPEG, PNG, WebP or HEIC. Answers the new document. Needs the documents scope.',
+                rules: ['file' => ['sometimes'], 'title' => ['sometimes', 'nullable', 'string', 'max:120'], 'visit_id' => ['sometimes', 'nullable', 'string', 'max:64'], 'upload_batch_id' => ['sometimes', 'nullable', 'string', 'max:64']],
                 params: ['person' => 'uuid'],
                 resource: DocumentResource::class,
                 covers: ['health.documents.store'],
                 throttle: 'sensitive',
                 successStatus: 201,
                 auditIds: ['person' => 'subject'],
+            ),
+            new Capability(
+                name: 'health_create_upload_batch',
+                module: Module::Health,
+                method: 'POST',
+                uri: 'health/people/{person}/upload-batches',
+                scopes: ['health:write', 'health:documents'],
+                level: AccessLevel::Edit,
+                handler: CreateUploadBatch::class,
+                description: 'Start the upload batch of a person, or answer the open one (existing true; both 201). Add files with health_upload_document and upload_batch_id. Needs AI consent and the notice acknowledged in the app, else 409. 10 per hour per token. Needs the documents scope.',
+                rules: [],
+                params: ['person' => 'uuid'],
+                resource: null,
+                covers: ['health.batches.store'],
+                throttle: 'ai',
+                successStatus: 201,
+                auditIds: ['person' => 'subject'],
+            ),
+            new Capability(
+                name: 'health_get_upload_batch',
+                module: Module::Health,
+                method: 'GET',
+                uri: 'health/people/{person}/upload-batches/{batch}',
+                scopes: ['health:read', 'health:documents'],
+                level: AccessLevel::View,
+                handler: GetUploadBatch::class,
+                description: 'An upload batch with its items (id, document id, title, kind, state), counts, limits and whether AI is usable. The right to change the person is needed; a hidden or unknown batch answers 404. Needs the documents scope.',
+                rules: [],
+                params: ['person' => 'uuid', 'batch' => 'uuid'],
+                resource: UploadBatchResource::class,
+                covers: ['health.batches.show'],
+                readOnly: true,
+                throttle: 'sensitive',
+                auditIds: ['person' => 'subject', 'batch' => 'record'],
+            ),
+            new Capability(
+                name: 'health_get_upload_batch_status',
+                module: Module::Health,
+                method: 'GET',
+                uri: 'health/people/{person}/upload-batches/{batch}/status',
+                scopes: ['health:read', 'health:documents'],
+                level: AccessLevel::View,
+                handler: GetUploadBatchStatus::class,
+                description: 'The polling view of an upload batch: counts and the state of every item. The right to change the person is needed; a hidden or unknown batch answers 404. Needs the documents scope.',
+                rules: [],
+                params: ['person' => 'uuid', 'batch' => 'uuid'],
+                resource: UploadBatchResource::class,
+                covers: ['health.batches.status'],
+                readOnly: true,
+                throttle: 'sensitive',
+                auditIds: ['person' => 'subject', 'batch' => 'record'],
+            ),
+            new Capability(
+                name: 'health_delete_upload_batch',
+                module: Module::Health,
+                method: 'DELETE',
+                uri: 'health/people/{person}/upload-batches/{batch}',
+                scopes: ['health:write', 'health:documents'],
+                level: AccessLevel::Edit,
+                handler: DeleteUploadBatch::class,
+                description: 'Delete an upload batch with its unfinished documents. Answers the number of documents removed. Needs the documents scope and the delete grant on the token.',
+                rules: [],
+                params: ['person' => 'uuid', 'batch' => 'uuid'],
+                resource: null,
+                covers: ['health.batches.destroy'],
+                destructive: true,
+                throttle: 'sensitive',
+                auditIds: ['person' => 'subject', 'batch' => 'record'],
             ),
             new Capability(
                 name: 'health_update_document',
