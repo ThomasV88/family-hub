@@ -3770,6 +3770,12 @@
         }
     },
     "oauth": {
+        "consent": {
+            "error": {
+                "no_modules": "Choose at least one everyday module to allow.",
+                "delete_needs_write": "Deleting needs at least one write access."
+            }
+        },
         "title": "Connect {app} to FamilyHUB?",
         "signed_in_as": "Signed in as {member}",
         "return_label": "After you approve, you return to",

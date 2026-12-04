@@ -3770,6 +3770,12 @@
         }
     },
     "oauth": {
+        "consent": {
+            "error": {
+                "no_modules": "Wybierz co najmniej jeden zwykły moduł do udostępnienia.",
+                "delete_needs_write": "Usuwanie wymaga co najmniej jednego dostępu do zapisu."
+            }
+        },
         "title": "Połączyć {app} z FamilyHUB?",
         "signed_in_as": "Zalogowano jako {member}",
         "return_label": "Po zatwierdzeniu wrócisz do",

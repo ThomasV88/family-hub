@@ -3770,6 +3770,12 @@
         }
     },
     "oauth": {
+        "consent": {
+            "error": {
+                "no_modules": "Vyberte aspoň jeden bežný modul, ktorý chcete povoliť.",
+                "delete_needs_write": "Mazanie vyžaduje aspoň jeden prístup na zápis."
+            }
+        },
         "title": "Pripojiť {app} k FamilyHUB?",
         "signed_in_as": "Prihlásený ako {member}",
         "return_label": "Po schválení sa vrátite na",
