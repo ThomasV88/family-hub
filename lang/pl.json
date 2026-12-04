@@ -271,7 +271,8 @@
             "invalid_title": "Tego linku do resetu nie można użyć",
             "invalid_body": "Mógł wygasnąć. Poproś o nowy.",
             "invalid_action": "Poproś o nowy link"
-        }
+        },
+        "oauth_hint": "Łączysz asystenta? Jeśli logowanie przez Google jest w tej przeglądarce odrzucane, zaloguj się e-mailem i hasłem albo otwórz tę stronę w Safari lub Chrome."
     },
     "invite": {
         "accept": {
@@ -803,7 +804,9 @@
         "preset_label": "Ustawienie wstępne",
         "matrix_caption": "Macierz uprawnień",
         "settings_none": "Brak dostępu",
-        "matrix_row_aria": "Otwórz uprawnienia: {name}"
+        "matrix_row_aria": "Otwórz uprawnienia: {name}",
+        "api_access": "Asystenci AI (dostęp przez API)",
+        "api_access_admin": "Administratorzy mają go zawsze"
     },
     "sessions": {
         "device": "{browser} na {os}",
@@ -3764,6 +3767,49 @@
                 "name": "Podaj nazwę tokenu do 60 znaków.",
                 "delete_needs_write": "Usuwanie wymaga co najmniej jednego dostępu do zapisu."
             }
+        }
+    },
+    "oauth": {
+        "title": "Połączyć {app} z FamilyHUB?",
+        "signed_in_as": "Zalogowano jako {member}",
+        "return_label": "Po zatwierdzeniu wrócisz do",
+        "everyday": "Na co dzień",
+        "sensitive_title": "Wrażliwe",
+        "sensitive_text": "Dane zdrowotne i finansowe są prywatne. Zaznacz tylko to, czego asystent naprawdę potrzebuje; poprosimy o potwierdzenie tożsamości.",
+        "read": "Odczyt",
+        "write": "Zapis",
+        "no_access": "Nie masz dostępu do modułu {module}.",
+        "view_only": "Moduł {module} możesz tylko przeglądać.",
+        "health_documents": "Dokumenty zdrowotne (odczyt rozpoznanego tekstu)",
+        "delete_label": "Zezwól na usuwanie",
+        "delete_warning": "Asystent mógłby usuwać rzeczy, które możesz usuwać Ty. Zaznacz tylko, jeśli mu ufasz. Wymaga pola Zapis.",
+        "footer": "Aplikację możesz w każdej chwili odłączyć w Ustawienia > Połączone aplikacje.",
+        "allow": "Zezwól",
+        "deny": "Odmów",
+        "scopes_group": "Co asystent może robić",
+        "error": {
+            "invalid_client": {
+                "title": "Nieznana aplikacja",
+                "text": "Ta aplikacja nie jest zarejestrowana w FamilyHUB."
+            },
+            "invalid_redirect": {
+                "title": "Adres niedozwolony",
+                "text": "Aplikacja poprosiła o powrót pod adres, którego FamilyHUB nie dopuszcza."
+            },
+            "invalid_request": {
+                "title": "Nieprawidłowe żądanie",
+                "text": "Żądanie połączenia było niepełne lub zmienione. Rozpocznij łączenie od nowa w aplikacji."
+            },
+            "api_access_required": {
+                "title": "Asystenci AI nie są włączeni",
+                "text": "Administrator rodziny nie włączył asystentów AI dla Twojego konta. Poproś o włączenie dostępu przez API w Ustawienia > Członkowie."
+            },
+            "server_error": {
+                "title": "Coś poszło nie tak",
+                "text": "FamilyHUB nie mógł dokończyć połączenia. Spróbuj ponownie za chwilę w aplikacji."
+            },
+            "back": "Wróć do aplikacji",
+            "home": "Przejdź do FamilyHUB"
         }
     }
 }

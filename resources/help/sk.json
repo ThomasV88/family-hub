@@ -55,7 +55,8 @@
         "document_text": "Rozpoznaný text dokumentu",
         "upload_batch": "Hromadné nahrávanie",
         "group_panel": "Panel spoločného zoznamu",
-        "api_access": "API prístup"
+        "api_access": "API prístup",
+        "oauth_consent": "Pripojenie asistenta (obrazovka súhlasu)"
     },
     "topics": {
         "tasks.visibility": {
@@ -421,6 +422,26 @@
         "api.disconnect_all": {
             "title": "Odpojiť všetko",
             "text": "Zruší všetky tokeny naraz, napríklad ak si myslíte, že nejaký unikol. Programy, ktoré ich používajú, prestanú fungovať pri najbližšom volaní. Potom môžete vytvoriť nové tokeny."
+        },
+        "oauth.scopes": {
+            "title": "Čo smie asistent robiť",
+            "text": "Čítať umožní asistentovi pozrieť si modul, Zapisovať mu dovolí pridávať a meniť veci. Môže robiť len to, čo dovoľuje vaša úroveň v danom module, preto je nepoužiteľné políčko sivé. Zmeniť to môžete neskôr odpojením a novým pripojením."
+        },
+        "oauth.sensitive": {
+            "title": "Zdravie a financie",
+            "text": "Zdravotné a finančné údaje sú súkromné, preto tieto políčka začínajú nezaškrtnuté. Zaškrtnite len to, čo asistent naozaj potrebuje. Pred pripojením vás požiadame o potvrdenie, že ste to vy."
+        },
+        "oauth.delete": {
+            "title": "Povoliť mazanie",
+            "text": "Umožní asistentovi mazať veci, ktoré smiete mazať vy, napríklad úlohy alebo položky zoznamov. Je predvolene vypnuté a funguje len spolu s políčkom Zapisovať. Nechajte vypnuté, ak asistentovi neveríte."
+        },
+        "oauth.redirect_host": {
+            "title": "Kam sa vrátite",
+            "text": "Na túto adresu vás presmerujeme po schválení. Overte, že ide o aplikáciu, ktorú očakávate. Ak vám je adresa neznáma, stlačte Zamietnuť."
+        },
+        "permissions.api_access": {
+            "title": "AI asistenti (prístup cez API)",
+            "text": "Umožní tomuto členovi pripojiť k svojmu účtu AI asistentov, napríklad Claude alebo ChatGPT. Predvolene vypnuté a predvoľba ho nikdy nemení. Vypnutím sa všetci jeho asistenti okamžite odpoja. Správcovia ho majú vždy."
         }
     }
 }

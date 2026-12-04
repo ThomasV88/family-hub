@@ -55,7 +55,8 @@
         "document_text": "Rozpoznany tekst dokumentu",
         "upload_batch": "Wysyłanie wielu dokumentów",
         "group_panel": "Panel listy wspólnej",
-        "api_access": "Dostęp do API"
+        "api_access": "Dostęp do API",
+        "oauth_consent": "Łączenie asystenta (ekran zgody)"
     },
     "topics": {
         "tasks.visibility": {
@@ -421,6 +422,26 @@
         "api.disconnect_all": {
             "title": "Odłącz wszystko",
             "text": "Unieważnia wszystkie tokeny naraz, na przykład gdy sądzisz, że któryś wyciekł. Programy, które ich używają, przestaną działać przy następnym wywołaniu. Potem możesz utworzyć nowe tokeny."
+        },
+        "oauth.scopes": {
+            "title": "Co asystent może robić",
+            "text": "Odczyt pozwala asystentowi przeglądać moduł, Zapis pozwala dodawać i zmieniać rzeczy. Może robić tylko to, na co pozwala Twój poziom w danym module, dlatego pole, z którego nie możesz skorzystać, jest wyszarzone. Zmienisz to później, odłączając i łącząc ponownie."
+        },
+        "oauth.sensitive": {
+            "title": "Zdrowie i finanse",
+            "text": "Dane zdrowotne i finansowe są prywatne, dlatego te pola są domyślnie niezaznaczone. Zaznacz tylko to, czego asystent naprawdę potrzebuje. Przed połączeniem poprosimy o potwierdzenie, że to Ty."
+        },
+        "oauth.delete": {
+            "title": "Zezwól na usuwanie",
+            "text": "Pozwala asystentowi usuwać rzeczy, które możesz usuwać Ty, na przykład zadania lub pozycje list. Domyślnie wyłączone i działa tylko razem z polem Zapis. Zostaw wyłączone, jeśli nie ufasz asystentowi."
+        },
+        "oauth.redirect_host": {
+            "title": "Dokąd wrócisz",
+            "text": "Na ten adres wrócisz po zatwierdzeniu. Upewnij się, że to aplikacja, której się spodziewasz. Jeśli adres wygląda obco, naciśnij Odmów."
+        },
+        "permissions.api_access": {
+            "title": "Asystenci AI (dostęp przez API)",
+            "text": "Pozwala temu członkowi połączyć z kontem asystentów AI, takich jak Claude lub ChatGPT. Domyślnie wyłączone i nigdy nie zmieniane przez zestaw. Wyłączenie natychmiast odłącza wszystkich jego asystentów. Administratorzy mają to zawsze."
         }
     }
 }

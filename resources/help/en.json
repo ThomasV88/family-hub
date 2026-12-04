@@ -55,7 +55,8 @@
         "document_text": "Recognised text of a document",
         "upload_batch": "Upload batch",
         "group_panel": "Group list panel",
-        "api_access": "API access"
+        "api_access": "API access",
+        "oauth_consent": "Connecting an assistant (consent screen)"
     },
     "topics": {
         "tasks.visibility": {
@@ -421,6 +422,26 @@
         "api.disconnect_all": {
             "title": "Disconnect all",
             "text": "Revokes every token at once, for example if you think one leaked. Programs using them stop working on their next call. You can create new tokens afterwards."
+        },
+        "oauth.scopes": {
+            "title": "What the assistant may do",
+            "text": "Read lets the assistant look at a module, Write lets it add and change things. It can only do what your own level in that module allows, so a box you cannot use is greyed out. You can change this later by disconnecting and connecting again."
+        },
+        "oauth.sensitive": {
+            "title": "Health and finance",
+            "text": "Health and finance data is private, so these boxes start unticked. Tick only what the assistant really needs. You will be asked to confirm it is you before the connection is made."
+        },
+        "oauth.delete": {
+            "title": "Allow deleting",
+            "text": "Lets the assistant delete things you are allowed to delete, such as tasks or list items. It is off by default and only works together with a Write box. Leave it off unless you trust the assistant."
+        },
+        "oauth.redirect_host": {
+            "title": "Where you return to",
+            "text": "This is the address you are sent back to after you approve. Make sure it is the app you expect. If it looks unfamiliar, press Deny."
+        },
+        "permissions.api_access": {
+            "title": "AI assistants (API access)",
+            "text": "Lets this member connect AI assistants such as Claude or ChatGPT to their account. Off by default and never changed by a preset. Switching it off disconnects all of their assistants at once. Administrators always have it."
         }
     }
 }

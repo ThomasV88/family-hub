@@ -271,7 +271,8 @@
             "invalid_title": "Tento odkaz na obnovenie nemožno použiť",
             "invalid_body": "Možno vypršal. Vyžiadajte si nový.",
             "invalid_action": "Vyžiadať nový odkaz"
-        }
+        },
+        "oauth_hint": "Pripájate asistenta? Ak sa prihlásenie cez Google v tomto prehliadači zamietne, prihláste sa e-mailom a heslom alebo otvorte túto stránku v Safari či Chrome."
     },
     "invite": {
         "accept": {
@@ -803,7 +804,9 @@
         "preset_label": "Predvoľba",
         "matrix_caption": "Matica oprávnení",
         "settings_none": "Bez prístupu",
-        "matrix_row_aria": "Otvoriť oprávnenia: {name}"
+        "matrix_row_aria": "Otvoriť oprávnenia: {name}",
+        "api_access": "AI asistenti (prístup cez API)",
+        "api_access_admin": "Správcovia ho majú vždy"
     },
     "sessions": {
         "device": "{browser} na {os}",
@@ -3764,6 +3767,49 @@
                 "name": "Zadajte názov tokenu s najviac 60 znakmi.",
                 "delete_needs_write": "Mazanie vyžaduje aspoň jeden prístup na zápis."
             }
+        }
+    },
+    "oauth": {
+        "title": "Pripojiť {app} k FamilyHUB?",
+        "signed_in_as": "Prihlásený ako {member}",
+        "return_label": "Po schválení sa vrátite na",
+        "everyday": "Každodenné",
+        "sensitive_title": "Citlivé",
+        "sensitive_text": "Zdravotné a finančné údaje sú súkromné. Zaškrtnite len to, čo asistent skutočne potrebuje; požiadame vás o potvrdenie totožnosti.",
+        "read": "Čítať",
+        "write": "Zapisovať",
+        "no_access": "K modulu {module} nemáte prístup.",
+        "view_only": "Modul {module} môžete iba zobraziť.",
+        "health_documents": "Zdravotné dokumenty (čítať rozpoznaný text)",
+        "delete_label": "Povoliť mazanie",
+        "delete_warning": "Asistent by mohol mazať veci, ktoré smiete mazať vy. Zaškrtnite len ak mu dôverujete. Vyžaduje políčko Zapisovať.",
+        "footer": "Aplikáciu môžete kedykoľvek odpojiť v Nastavenia > Pripojené aplikácie.",
+        "allow": "Povoliť",
+        "deny": "Zamietnuť",
+        "scopes_group": "Čo smie asistent robiť",
+        "error": {
+            "invalid_client": {
+                "title": "Neznáma aplikácia",
+                "text": "Táto aplikácia nie je v FamilyHUB zaregistrovaná."
+            },
+            "invalid_redirect": {
+                "title": "Adresa nie je povolená",
+                "text": "Aplikácia chcela vrátiť na adresu, ktorú FamilyHUB nepovoľuje."
+            },
+            "invalid_request": {
+                "title": "Neplatná požiadavka",
+                "text": "Požiadavka na pripojenie bola neúplná alebo zmenená. Začnite pripájať znova z aplikácie."
+            },
+            "api_access_required": {
+                "title": "AI asistenti nie sú povolení",
+                "text": "Správca rodiny vám nepovolil AI asistentov. Požiadajte ho, aby vám zapol prístup cez API v Nastavenia > Členovia."
+            },
+            "server_error": {
+                "title": "Niečo sa pokazilo",
+                "text": "FamilyHUB nemohol dokončiť pripojenie. Skúste to o chvíľu znova z aplikácie."
+            },
+            "back": "Späť do aplikácie",
+            "home": "Prejsť do FamilyHUB"
         }
     }
 }

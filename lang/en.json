@@ -271,7 +271,8 @@
             "invalid_title": "This reset link cannot be used",
             "invalid_body": "It may have expired. Request a new one.",
             "invalid_action": "Request a new link"
-        }
+        },
+        "oauth_hint": "Connecting an assistant? If Google sign-in is refused in this browser, sign in with e-mail and password, or open this page in Safari or Chrome."
     },
     "invite": {
         "accept": {
@@ -803,7 +804,9 @@
         "preset_label": "Preset",
         "matrix_caption": "Permission matrix",
         "settings_none": "No access",
-        "matrix_row_aria": "Open permissions for {name}"
+        "matrix_row_aria": "Open permissions for {name}",
+        "api_access": "AI assistants (API access)",
+        "api_access_admin": "Administrators always have it"
     },
     "sessions": {
         "device": "{browser} on {os}",
@@ -3764,6 +3767,49 @@
                 "name": "Give the token a name of up to 60 characters.",
                 "delete_needs_write": "Deleting needs at least one write access."
             }
+        }
+    },
+    "oauth": {
+        "title": "Connect {app} to FamilyHUB?",
+        "signed_in_as": "Signed in as {member}",
+        "return_label": "After you approve, you return to",
+        "everyday": "Everyday",
+        "sensitive_title": "Sensitive",
+        "sensitive_text": "Health and finance data is private. Tick only what this assistant really needs; you will be asked to confirm your identity.",
+        "read": "Read",
+        "write": "Write",
+        "no_access": "You have no access to {module}.",
+        "view_only": "You can only view {module}.",
+        "health_documents": "Health documents (read extracted text)",
+        "delete_label": "Allow deleting",
+        "delete_warning": "The assistant could delete things you are allowed to delete. Tick this only if you trust it. It needs a Write box.",
+        "footer": "You can disconnect this app at any time in Settings > Connected apps.",
+        "allow": "Allow",
+        "deny": "Deny",
+        "scopes_group": "What the assistant may do",
+        "error": {
+            "invalid_client": {
+                "title": "Unknown app",
+                "text": "This app is not registered with FamilyHUB."
+            },
+            "invalid_redirect": {
+                "title": "Address not allowed",
+                "text": "This app asked to return to an address FamilyHUB does not allow."
+            },
+            "invalid_request": {
+                "title": "Request not valid",
+                "text": "The connection request was incomplete or changed. Start connecting again from the app."
+            },
+            "api_access_required": {
+                "title": "AI assistants are not enabled",
+                "text": "Your family admin has not enabled AI assistants for your account. Ask them to turn on API access for you in Settings > Members."
+            },
+            "server_error": {
+                "title": "Something went wrong",
+                "text": "FamilyHUB could not complete the connection. Try again from the app in a moment."
+            },
+            "back": "Back to the app",
+            "home": "Go to FamilyHUB"
         }
     }
 }

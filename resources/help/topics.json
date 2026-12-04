@@ -546,6 +546,36 @@
             "area": "settings",
             "screen": "api_access",
             "field": "disconnect_all"
+        },
+        {
+            "key": "oauth.scopes",
+            "area": "account",
+            "screen": "oauth_consent",
+            "field": "scopes"
+        },
+        {
+            "key": "oauth.sensitive",
+            "area": "account",
+            "screen": "oauth_consent",
+            "field": "sensitive"
+        },
+        {
+            "key": "oauth.delete",
+            "area": "account",
+            "screen": "oauth_consent",
+            "field": "delete"
+        },
+        {
+            "key": "oauth.redirect_host",
+            "area": "account",
+            "screen": "oauth_consent",
+            "field": "redirect_host"
+        },
+        {
+            "key": "permissions.api_access",
+            "area": "settings",
+            "screen": "members_permissions",
+            "field": "api_access"
         }
     ]
 }
