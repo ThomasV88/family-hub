@@ -47,3 +47,10 @@ None. No real defect was found, so no production code changed. Commit of the tes
 - B. Markdown neutralisation: accept the residual (recommended, documented) or add an opt-in output filter for URLs/images in free-text fields over MCP only?
 - C. Revoke the grant on authorization-code replay (RFC SHOULD)? Not done.
 - D. Phase 18 open items still unanswered: `_previous` session note, e-mail on personal token creation, `ai` throttle on fetch/preview routes.
+
+## Owner decisions (2026-12-05)
+
+- A. OAuth tokens on `/api` keep reaching the REST-only sensitive capabilities: left as is (consistent with "OAuth works on both"). Pinned by the DOCUMENTED RISK test.
+- B. Stored text is returned verbatim in JSON strings, no markdown/URL filter: accepted.
+- C. Authorization-code replay is refused only; already issued tokens are not revoked: left as is.
+- D. Phase 18 open items (`_previous` session URL, e-mail on personal token creation, AI throttle on fetch/preview routes) remain open, not decided.
