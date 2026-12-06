@@ -166,8 +166,8 @@ API and MCP server for AI agents (GitHub #30). Owner decisions are recorded in `
 
 - [ ] **ACC-01**: On a real iPhone with ChatGPT: connect, sign in, consent, read, write, revoke, and a forced token refresh all work
 - [ ] **ACC-02**: The same acceptance passes with Claude
-- [ ] **ACC-03**: A planted prompt-injection test and a log scan for tokens and payloads pass
-- [ ] **ACC-04**: Manual and contextual help in SK, PL and EN cover token management and connecting a client; a data-protection note is ready for the owner's review
+- [x] **ACC-03**: A planted prompt-injection test and a log scan for tokens and payloads pass
+- [x] **ACC-04**: Manual and contextual help in SK, PL and EN cover token management and connecting a client; a data-protection note is ready for the owner's review
 
 ## v2 Requirements
 
@@ -311,8 +311,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | OPS-01 | Phase 18 | Code complete; owner Cloudflare action open |
 | ACC-01 | Phase 19 | Pending |
 | ACC-02 | Phase 19 | Pending |
-| ACC-03 | Phase 19 | Pending |
-| ACC-04 | Phase 19 | Pending |
+| ACC-03 | Phase 19 | Complete |
+| ACC-04 | Phase 19 | Complete (owner review of the data-protection note open) |
 
 **Coverage:**
 - v1 requirements: 54 total (v1.1: 13 more, all mapped to phases 14-15)
