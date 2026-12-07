@@ -42,7 +42,7 @@ class MembersController extends Controller
         // Explicit field mapping: never expose password, remember_token, google_id or other columns.
         // The two_factor_* columns are read only to compute booleans, never passed on.
         $rows = User::query()->orderBy('name')->orderBy('id')
-            ->get(['id', 'name', 'email', 'is_admin', 'sign_in_disabled', 'photo_path', 'photo_version', 'two_factor_secret', 'two_factor_confirmed_at']);
+            ->get(['id', 'name', 'email', 'is_admin', 'api_access', 'sign_in_disabled', 'photo_path', 'photo_version', 'two_factor_secret', 'two_factor_confirmed_at']);
         $members = $rows->map(fn (User $member) => [
             'id' => $member->id,
             'name' => $member->name,
@@ -58,6 +58,8 @@ class MembersController extends Controller
             'managerNames' => collect($managerIds->get($member->id, []))->map(fn ($id) => $names[$id] ?? null)->filter()->values()->all(),
             'isAdmin' => (bool) $member->is_admin,
             'isSelf' => $member->id === $viewer->id,
+            'api_access' => (bool) $member->api_access,
+            'can_connect' => $member->mayUseApi(),
             'access' => $gate->levels($member),
             'wishlistManagerIds' => $managerIds->get($member->id, []),
             'security' => [

@@ -54,7 +54,10 @@
         "document_search": "Hľadanie v dokumentoch",
         "document_text": "Rozpoznaný text dokumentu",
         "upload_batch": "Hromadné nahrávanie",
-        "group_panel": "Panel spoločného zoznamu"
+        "group_panel": "Panel spoločného zoznamu",
+        "api_access": "API prístup",
+        "connected_apps": "Pripojené aplikácie",
+        "oauth_consent": "Pripojenie asistenta (obrazovka súhlasu)"
     },
     "topics": {
         "tasks.visibility": {
@@ -388,6 +391,66 @@
         "wishlist.group_members": {
             "title": "Členovia spoločného zoznamu",
             "text": "Členovia sú členovia rodiny s oprávnením upravovať Zoznam želaní. Každý člen môže pridávať želania a spravovať zoznam. Člen odstránený zo zoznamu Darčeky od ostatných potom vidí jeho rezervácie ako každý iný darca."
+        },
+        "api.holder": {
+            "title": "Pre koho je token",
+            "text": "Vyberte, v mene koho token koná. Má oprávnenia tohto člena, kontrolované pri každom volaní, nikdy nie vaše. Zdravie a financie stále vyžadujú zaškrtnuté oprávnenia. Člen, ktorý sa nemôže prihlásiť, nemôže mať token."
+        },
+        "api.token_name": {
+            "title": "Názov tokenu",
+            "text": "Označenie, ktoré vidíte len vy, aby ste tokeny neskôr rozlíšili, napríklad podľa programu, ktorý ho používa. Neovplyvňuje, čo token smie."
+        },
+        "api.scopes": {
+            "title": "Čo smie token robiť",
+            "text": "Čítanie umožní programu vidieť dáta, zápis umožní dáta vytvárať a meniť. Token koná s prístupom svojho držiteľa, takže modul, ktorý vybraný člen nemôže používať, zostane zatvorený. Pri každom module vidíte úroveň vybraného člena."
+        },
+        "api.sensitive_scopes": {
+            "title": "Citlivé údaje",
+            "text": "Zdravie a financie obsahujú súkromné údaje a sú predvolene nezaškrtnuté. Zaškrtnite ich, len ak ich program naozaj potrebuje. Zdravie má osobitný prístup Dokumenty pre súbory a vyčítaný text."
+        },
+        "api.lifetime": {
+            "title": "Platnosť",
+            "text": "Ako dlho token funguje: 30 dní, 90 dní, 1 rok alebo bez obmedzenia. Potom prestane fungovať a vytvoríte nový. Kratšia platnosť je bezpečnejšia, najmä pri zdraví a financiách."
+        },
+        "api.delete_grant": {
+            "title": "Povoliť mazanie",
+            "text": "Bez tohto token nikdy nič nezmaže. S ním môže mazať dáta v moduloch, do ktorých smie zapisovať. Vyžaduje aspoň jeden prístup na zápis."
+        },
+        "api.kill_switch": {
+            "title": "API prístup zapnutý alebo vypnutý",
+            "text": "Zapnuté: fungujú všetky tokeny. Zdravie a financie vypnuté: tokeny fungujú ďalej, ale pre tieto dva moduly sú odmietnuté. Vypnuté: nefunguje žiadny token. Prejaví sa pri najbližšom volaní a vyžaduje nedávne potvrdenie."
+        },
+        "api.disconnect_all": {
+            "title": "Odpojiť všetko",
+            "text": "Zruší všetky tokeny a odpojí všetkých pripojených asistentov naraz, napríklad ak si myslíte, že nejaký unikol. Programy a asistenti, ktorí ich používajú, prestanú fungovať pri najbližšom volaní. Potom môžete vytvoriť nové tokeny a asistentov pripojiť znova."
+        },
+        "connected_apps.list": {
+            "title": "Pripojené aplikácie",
+            "text": "Každý asistent tu môže konať vo vašom mene v zobrazených moduloch, s čítaním alebo zápisom. Vždy používa vaše aktuálne oprávnenia: ak sa váš prístup k modulu zníži, zníži sa aj asistentov. Odpojením prestane fungovať okamžite."
+        },
+        "connected_apps.disconnect_all": {
+            "title": "Odpojiť všetkých asistentov",
+            "text": "Odpojí všetkých asistentov všetkých členov naraz. Osobné API tokeny fungujú ďalej; zrušíte ich v časti API prístup. Členovia môžu svojich asistentov potom pripojiť znova."
+        },
+        "oauth.scopes": {
+            "title": "Čo smie asistent robiť",
+            "text": "Čítať umožní asistentovi pozrieť si modul, Zapisovať mu dovolí pridávať a meniť veci. Môže robiť len to, čo dovoľuje vaša úroveň v danom module, preto je nepoužiteľné políčko sivé. Zmeniť to môžete neskôr odpojením a novým pripojením."
+        },
+        "oauth.sensitive": {
+            "title": "Zdravie a financie",
+            "text": "Zdravotné a finančné údaje sú súkromné, preto tieto políčka začínajú nezaškrtnuté. Zaškrtnite len to, čo asistent naozaj potrebuje. Pred pripojením vás požiadame o potvrdenie, že ste to vy."
+        },
+        "oauth.delete": {
+            "title": "Povoliť mazanie",
+            "text": "Umožní asistentovi mazať veci, ktoré smiete mazať vy, napríklad úlohy alebo položky zoznamov. Je predvolene vypnuté a funguje len spolu s políčkom Zapisovať. Nechajte vypnuté, ak asistentovi neveríte."
+        },
+        "oauth.redirect_host": {
+            "title": "Kam sa vrátite",
+            "text": "Na túto adresu vás presmerujeme po schválení. Overte, že ide o aplikáciu, ktorú očakávate. Ak vám je adresa neznáma, stlačte Zamietnuť."
+        },
+        "permissions.api_access": {
+            "title": "AI asistenti (prístup cez API)",
+            "text": "Umožní tomuto členovi pripojiť k svojmu účtu AI asistentov, napríklad Claude alebo ChatGPT. Predvolene vypnuté a predvoľba ho nikdy nemení. Vypnutím sa všetci jeho asistenti okamžite odpoja. Správcovia ho majú vždy."
         }
     }
 }

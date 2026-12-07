@@ -61,6 +61,19 @@ enum AuditEvent: string
     case ShoppingShareCreated = 'shopping_share_created';
     case ShoppingShareRevoked = 'shopping_share_revoked';
     case ShoppingShareFinished = 'shopping_share_finished';
+    case ApiTokenCreated = 'api_token_created';
+    case ApiTokenRevoked = 'api_token_revoked';
+    case ApiTokensRevokedAll = 'api_tokens_revoked_all';
+    case ApiCall = 'api_call';
+    case ApiAccessChanged = 'api_access_changed';
+    case ApiConsentRecorded = 'api_consent_recorded';
+    case ApiTokensRevokedOnDemotion = 'api_tokens_revoked_on_demotion';
+    case MemberApiAccessChanged = 'member_api_access_changed';
+    case OauthClientRegistered = 'oauth_client_registered';
+    case OauthConnected = 'oauth_connected';
+    case OauthDisconnected = 'oauth_disconnected';
+    case OauthGrantsRevoked = 'oauth_grants_revoked';
+    case OauthRefreshReuse = 'oauth_refresh_reuse';
 
     /** UI filter groups, in display order. */
     public const GROUPS = ['login', 'login_failed', 'invite', 'permission', 'session_revoked', 'health', 'finance', 'account', 'security'];
@@ -112,6 +125,28 @@ enum AuditEvent: string
             self::ShoppingListMailed => ['recipient_count'],
             // Ids only: never the token and never the name entered for the link.
             self::ShoppingShareCreated, self::ShoppingShareRevoked, self::ShoppingShareFinished => ['list', 'link'],
+            // Ids and counts only: never the token and never the name entered for it.
+            self::ApiTokenCreated => ['grant', 'holder', 'lifetime', 'scopes', 'sensitive'],
+            self::ApiTokenRevoked => ['grant', 'holder'],
+            self::ApiTokensRevokedAll => ['count'],
+            // Ids and outcome only: never a payload, a token or a name. `via` is rest or mcp; `outcome` may also be replayed.
+            // `creator` is the id of the member who created the token (differs from the actor when an admin made it for someone else).
+            self::ApiCall => ['via', 'token', 'creator', 'client', 'capability', 'outcome', 'record', 'subject', 'document'],
+            self::ApiAccessChanged => ['from', 'to'],
+            // Ids and enums only: kind is recipes_ai_notice, health_ai_consent, health_ai_notice or health_ocr_notice; value is on, off or ack.
+            self::ApiConsentRecorded => ['via', 'token', 'creator', 'kind', 'subject', 'value'],
+            // Counts and ids only: all tokens revoked, and how many of them the demoted administrator had created for others.
+            self::ApiTokensRevokedOnDemotion => ['holder', 'count', 'created'],
+            // Ids and enums only (value is on or off): never a name.
+            self::MemberApiAccessChanged => ['member', 'value'],
+            // Never the client-supplied name, a redirect URI or a secret: platform is chatgpt, claude, local or other; source is dcr or manual.
+            self::OauthClientRegistered => ['client', 'platform', 'source'],
+            // Ids and counts only (scopes and sensitive mean the same as in ApiTokenCreated): never a code or a token.
+            self::OauthConnected => ['grant', 'client', 'platform', 'scopes', 'sensitive'],
+            self::OauthDisconnected => ['grant', 'holder', 'client'],
+            // reason is api_access_off, demotion, disconnect_all or refresh_reuse.
+            self::OauthGrantsRevoked => ['holder', 'count', 'reason'],
+            self::OauthRefreshReuse => ['grant', 'client'],
             default => [],
         };
     }
@@ -137,7 +172,15 @@ enum AuditEvent: string
             self::ShoppingShareCreated, self::ShoppingShareRevoked, self::ShoppingShareFinished => 'account',
             self::TwoFactorEnabled, self::TwoFactorDisabled, self::RecoveryCodesRegenerated, self::RecoveryCodeUsed,
             self::PasskeyAdded, self::PasskeyRenamed, self::PasskeyRemoved, self::SecondFactorFailed,
-            self::ReauthConfirmed, self::SecondFactorReset, self::SecurityPolicyChanged => 'security',
+            self::ReauthConfirmed, self::SecondFactorReset, self::SecurityPolicyChanged,
+            self::ApiTokenCreated, self::ApiTokenRevoked, self::ApiTokensRevokedAll, self::ApiAccessChanged, self::ApiTokensRevokedOnDemotion,
+            self::MemberApiAccessChanged, self::OauthClientRegistered, self::OauthConnected, self::OauthDisconnected,
+            self::OauthGrantsRevoked, self::OauthRefreshReuse => 'security',
+            self::ApiCall, self::ApiConsentRecorded => match ($module) {
+                'health' => 'health',
+                'finance' => 'finance',
+                default => 'security',
+            },
         };
     }
 

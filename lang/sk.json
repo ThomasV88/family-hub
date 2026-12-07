@@ -271,7 +271,8 @@
             "invalid_title": "Tento odkaz na obnovenie nemožno použiť",
             "invalid_body": "Možno vypršal. Vyžiadajte si nový.",
             "invalid_action": "Vyžiadať nový odkaz"
-        }
+        },
+        "oauth_hint": "Pripájate asistenta? Ak sa prihlásenie cez Google v tomto prehliadači zamietne, prihláste sa e-mailom a heslom alebo otvorte túto stránku v Safari či Chrome."
     },
     "invite": {
         "accept": {
@@ -325,7 +326,9 @@
             "ai_calls": "Volania AI",
             "ai_agents": "Agenti AI",
             "help": "Kontextová nápoveda",
-            "shopping": "Nákupy"
+            "shopping": "Nákupy",
+            "api_access": "API prístup",
+            "connected_apps": "Pripojené aplikácie"
         },
         "back": "Späť do nastavení",
         "members": {
@@ -634,6 +637,165 @@
             "load_failed": "Zoznam otáznikov sa nepodarilo načítať.",
             "orphans_title": "Nepoužívané kľúče",
             "orphans_body": "Tieto kľúče sú stále uložené, ale aplikácia ich už nepoužíva. Ostávajú zachované, nič sa nestráca; nikde sa nezobrazujú."
+        },
+        "connected_apps": {
+            "intro": "AI asistenti, ktorých ste pripojili k FamilyHUB. Každý môže robiť iba to, čo ste povolili pri pripojení a čo dovoľuje váš vlastný prístup. Ktorékoľvek pripojenie môžete kedykoľvek odpojiť.",
+            "intro_admin": "AI asistenti pripojení členmi rodiny. Môžete odpojiť ktoréhokoľvek z nich.",
+            "empty_heading": "Žiadni pripojení asistenti",
+            "empty_body": "Nie sú pripojení žiadni asistenti. Ak chcete jedného pripojiť, pridajte FamilyHUB v ChatGPT alebo Claude a prihláste sa, keď sa to od vás vyžiada.",
+            "active_title": "Aktívne",
+            "revoked_title": "Odpojené za posledných 30 dní",
+            "list_label": "Pripojení asistenti",
+            "revoked_list_label": "Nedávno odpojení asistenti",
+            "holder": "Pripojil(a) {name}",
+            "returns_to": "Vracia sa na {host}",
+            "platform": {
+                "chatgpt": "ChatGPT",
+                "claude": "Claude",
+                "other": "Iný asistent"
+            },
+            "access_read": "Čítanie",
+            "access_write": "Čítanie a zápis",
+            "chip": "{module}: {access}",
+            "chip_sensitive": "{module} (citlivé): {access}",
+            "health_documents": "Zdravotné dokumenty",
+            "can_delete": "Môže mazať",
+            "scopes_label": "Čo môže robiť",
+            "connected": "Pripojené",
+            "last_used": "Naposledy použité",
+            "never": "nikdy",
+            "revoked_on": "Odpojené {date}",
+            "disconnect": "Odpojiť",
+            "disconnect_aria": "Odpojiť {name}",
+            "confirm_title": "Odpojiť asistenta",
+            "confirm_body": "Odpojiť {name}? Okamžite prestane fungovať a pred ďalším použitím sa musí pripojiť znova.",
+            "confirm": "Odpojiť asistenta",
+            "keep": "Ponechať pripojené",
+            "disconnect_all": "Odpojiť všetkých asistentov",
+            "disconnect_all_title": "Odpojiť všetkých asistentov",
+            "disconnect_all_intro": "Odpojí všetkých asistentov všetkých členov naraz. Osobné API tokeny to neovplyvní; zrušíte ich v Nastavenia > API prístup.",
+            "disconnect_all_body": "Odpojiť všetkých asistentov všetkých členov? Okamžite prestanú fungovať. Osobné API tokeny to neovplyvní.",
+            "disconnect_all_confirm": "Odpojiť ich všetkých",
+            "disconnect_all_keep": "Ponechať asistentov",
+            "action_error": "Nepodarilo sa. Skúste to znova.",
+            "toast": {
+                "disconnected": "Asistent odpojený",
+                "disconnected_all": "Odpojení asistenti: {count}"
+            }
+        },
+        "api": {
+            "intro": "Osobné API tokeny umožňujú skriptu alebo inému programu používať rodinný hub vo vašom mene alebo, ako správca, v mene iného člena. Token môže používať len to, na čo má prístup jeho držiteľ. Zobrazí sa raz, preto ho uchovajte ako heslo.",
+            "openapi_link": "Stiahnuť popis API (OpenAPI)",
+            "openapi_note": "Strojovo čitateľný popis všetkých operácií, ktoré API ponúka. Neobsahuje žiadne dáta ani tokeny.",
+            "create_title": "Vytvoriť token",
+            "create_intro": "Vyberte, pre koho je token, názov, čo smie token robiť a ako dlho platí.",
+            "name_label": "Názov tokenu",
+            "name_hint": "Napríklad „Domáci skript“. Najviac 60 znakov.",
+            "scopes_legend": "Čo smie token robiť",
+            "scopes_intro": "Čítanie umožní vidieť dáta, zápis umožní dáta vytvárať a meniť.",
+            "module": {
+                "todo": "Úlohy",
+                "shopping": "Nákupy",
+                "recipes": "Recepty",
+                "wishlist": "Zoznam želaní",
+                "finance": "Financie",
+                "health": "Zdravie"
+            },
+            "read": "Čítanie",
+            "write": "Zápis",
+            "documents": "Dokumenty",
+            "sensitive_title": "Citlivé údaje",
+            "sensitive_intro": "Financie a zdravie sú súkromné. Zaškrtnite ich, len ak ich token naozaj potrebuje.",
+            "your_access": "Váš prístup: {level}",
+            "level": {
+                "none": "žiadny",
+                "view": "zobrazenie",
+                "edit": "úpravy"
+            },
+            "hint": {
+                "none": "Tu nemáte prístup, takže ho token nemôže použiť.",
+                "view_only": "Tento modul môžete len zobraziť, takže ho token nemôže meniť."
+            },
+            "delete_label": "Povoliť mazanie",
+            "delete_hint": "Token môže mazať dáta v moduloch, do ktorých smie zapisovať. Vyžaduje zápis.",
+            "lifetime_label": "Platnosť",
+            "lifetime": {
+                "d30": "30 dní",
+                "d90": "90 dní",
+                "y1": "1 rok",
+                "unlimited": "Bez obmedzenia"
+            },
+            "unlimited_warning": "Tento token nikdy nevyprší a môže sa dostať k zdravotným alebo finančným údajom. Radšej zvoľte kratšiu platnosť.",
+            "create": "Vytvoriť token",
+            "create_error": "Token sa nepodarilo vytvoriť. Skúste to znova.",
+            "token_title": "Váš nový token",
+            "token_body": "Toto je token „{name}“. Zobrazuje sa len teraz a už sa nedá znova zobraziť. Skopírujte si ho a uložte na bezpečné miesto.",
+            "token_copy": "Kopírovať token",
+            "token_copied": "Skopírované",
+            "token_done": "Uložil som ho",
+            "list_title": "Tokeny",
+            "list_label": "API tokeny",
+            "empty_heading": "Zatiaľ žiadne tokeny",
+            "empty_body": "Tokeny, ktoré vytvoríte, sa zobrazia tu.",
+            "col_holder": "Držiteľ",
+            "col_scopes": "Prístup",
+            "col_lifetime": "Platnosť",
+            "col_created": "Vytvorený",
+            "col_last_used": "Naposledy použitý",
+            "col_expires": "Vyprší",
+            "never": "nikdy",
+            "expired": "Vypršal",
+            "revoked_on": "Zrušený {date}",
+            "revoke": "Zrušiť",
+            "revoke_aria": "Zrušiť token {name}",
+            "revoke_title": "Zrušiť token",
+            "revoke_body": "Zrušiť token „{name}“? Programy, ktoré ho používajú, hneď prestanú fungovať.",
+            "revoke_confirm": "Zrušiť token",
+            "revoke_keep": "Ponechať token",
+            "mode_title": "API prístup",
+            "mode_intro": "Zapnite alebo vypnite celé API. Prejaví sa pri najbližšom volaní.",
+            "mode": {
+                "on": "Zapnuté",
+                "sensitive_off": "Zdravie a financie vypnuté",
+                "off": "Vypnuté"
+            },
+            "mode_hint": {
+                "on": "Tokeny fungujú tak, ako boli vytvorené.",
+                "sensitive_off": "Tokeny fungujú ďalej, ale nie pre zdravie a financie.",
+                "off": "Žiadny token nefunguje, kým ho znova nezapnete."
+            },
+            "mode_save": "Uložiť",
+            "mode_confirm_title": "Zmeniť API prístup",
+            "mode_confirm": {
+                "on": "Zapnúť API prístup pre všetky tokeny?",
+                "sensitive_off": "Zablokovať zdravie a financie pre všetky tokeny?",
+                "off": "Vypnúť celé API? Žiadny token nebude fungovať, kým ho znova nezapnete."
+            },
+            "mode_confirm_label": "Zmeniť API prístup",
+            "mode_keep": "Nechať tak",
+            "disconnect_title": "Odpojiť všetko",
+            "disconnect_intro": "Zruší všetky tokeny a všetkých pripojených asistentov naraz. Použite to, ak máte podozrenie, že token unikol.",
+            "disconnect_all": "Odpojiť všetko",
+            "disconnect_confirm_title": "Odpojiť všetko",
+            "disconnect_confirm_body": "Zrušiť všetky tokeny a odpojiť všetkých pripojených asistentov? Programy a asistenti, ktorí ich používajú, hneď prestanú fungovať.",
+            "disconnect_confirm": "Zrušiť všetko a odpojiť",
+            "disconnect_keep": "Ponechať všetko",
+            "action_error": "Nepodarilo sa. Skúste to znova.",
+            "toast": {
+                "revoked": "Token zrušený",
+                "revoked_all": "Zrušené tokeny a asistenti: {count}",
+                "mode_saved": "API prístup zmenený"
+            },
+            "holder_label": "Token pre",
+            "holder_self": "Ja ({name})",
+            "holder_cannot_sign_in": "{name} (nemôže sa prihlásiť)",
+            "member_access": "Prístup člena {name}: {level}",
+            "holder_no_access_hint": "Tento člen nemá prístup k modulu {module}: token tam bude odmietnutý.",
+            "holder_view_only_hint": "Tento člen môže modul {module} len zobraziť: zápisy budú odmietnuté.",
+            "token_for": "Token pre {name}",
+            "list_for": "Pre {name}",
+            "list_created_by": "Vytvoril {name}",
+            "list_creator_gone": "Vytvoril bývalý člen"
         }
     },
     "permissions": {
@@ -688,7 +850,9 @@
         "preset_label": "Predvoľba",
         "matrix_caption": "Matica oprávnení",
         "settings_none": "Bez prístupu",
-        "matrix_row_aria": "Otvoriť oprávnenia: {name}"
+        "matrix_row_aria": "Otvoriť oprávnenia: {name}",
+        "api_access": "AI asistenti (prístup cez API)",
+        "api_access_admin": "Správcovia ho majú vždy"
     },
     "sessions": {
         "device": "{browser} na {os}",
@@ -711,7 +875,7 @@
     },
     "audit": {
         "title": "Záznam aktivity",
-        "intro": "Kto čo urobil a kedy. Obsah záznamov sa nikdy neukladá. Záznamy sa uchovávajú 2 roky.",
+        "intro": "Kto čo urobil a kedy. Obsah záznamov sa nikdy neukladá. Záznamy sa uchovávajú 2 roky, volania API 1 rok.",
         "filter": {
             "member": "Člen",
             "all_members": "Všetci členovia",
@@ -834,7 +998,25 @@
             "medical_upload_batch_changed_expired": "Dávka nahrávania v Zdraví vypršala a bola zmazaná. Dokumenty: {count}",
             "shopping_share_created": "Vytvoril verejný odkaz na nákupný zoznam",
             "shopping_share_revoked": "Zrušil verejný odkaz na nákupný zoznam",
-            "shopping_share_finished": "Držiteľ odkazu ukončil nákup"
+            "shopping_share_finished": "Držiteľ odkazu ukončil nákup",
+            "api_token_created": "Vytvorenie API tokenu",
+            "api_token_revoked": "Zrušenie API tokenu",
+            "api_tokens_revoked_all": "Zrušenie všetkých API tokenov",
+            "api_call": "Použitie API",
+            "api_call_creator": "Použitie API s tokenom, ktorý vytvoril(a) {creator}",
+            "api_consent_recorded_recipes_ai_notice": "Potvrdil(a) upozornenie o AI pri receptoch cez API token",
+            "api_consent_recorded_health_ai_consent_on": "Zapol(a) nastavenie AI pre osobu v Zdraví cez API token",
+            "api_consent_recorded_health_ai_consent_off": "Vypol(a) nastavenie AI pre osobu v Zdraví cez API token",
+            "api_consent_recorded_health_ai_notice": "Potvrdil(a) upozornenie o AI v Zdraví cez API token",
+            "api_consent_recorded_health_ocr_notice": "Potvrdil(a) upozornenie o OCR v Zdraví cez API token",
+            "api_tokens_revoked_on_demotion": "API tokeny boli automaticky zrušené, lebo bola odobratá rola správcu: {count}",
+            "api_access_changed": "Zmena prístupu cez API",
+            "member_api_access_changed": "Zmena prístupu člena cez API",
+            "oauth_client_registered": "Registrácia AI aplikácie",
+            "oauth_connected": "Pripojenie AI aplikácie",
+            "oauth_disconnected": "Odpojenie AI aplikácie",
+            "oauth_grants_revoked": "Zrušené pripojenia AI aplikácií: {count}",
+            "oauth_refresh_reuse": "Opakované použitie obnovovacieho tokenu, pripojenie AI aplikácie bolo zrušené"
         },
         "page": "Strana {n} z {total}",
         "prev": "Predchádzajúca",
@@ -3621,6 +3803,65 @@
             "discard_yes": "Zahodiť návrh",
             "discard_no": "Ponechať návrh",
             "discard_failed": "Návrh sa nepodarilo zahodiť. Skúste to znova."
+        }
+    },
+    "api": {
+        "tokens": {
+            "error": {
+                "holder": "Tento člen sa nemôže prihlásiť, takže token pre neho by nefungoval.",
+                "scopes_invalid": "Vyberte aspoň jeden platný prístup.",
+                "name": "Zadajte názov tokenu s najviac 60 znakmi.",
+                "delete_needs_write": "Mazanie vyžaduje aspoň jeden prístup na zápis."
+            }
+        }
+    },
+    "oauth": {
+        "consent": {
+            "error": {
+                "no_modules": "Vyberte aspoň jeden bežný modul, ktorý chcete povoliť.",
+                "delete_needs_write": "Mazanie vyžaduje aspoň jeden prístup na zápis."
+            }
+        },
+        "title": "Pripojiť {app} k FamilyHUB?",
+        "signed_in_as": "Prihlásený ako {member}",
+        "return_label": "Po schválení sa vrátite na",
+        "everyday": "Každodenné",
+        "sensitive_title": "Citlivé",
+        "sensitive_text": "Zdravotné a finančné údaje sú súkromné. Zaškrtnite len to, čo asistent skutočne potrebuje; požiadame vás o potvrdenie totožnosti.",
+        "read": "Čítať",
+        "write": "Zapisovať",
+        "no_access": "K modulu {module} nemáte prístup.",
+        "view_only": "Modul {module} môžete iba zobraziť.",
+        "health_documents": "Zdravotné dokumenty (čítať rozpoznaný text)",
+        "delete_label": "Povoliť mazanie",
+        "delete_warning": "Asistent by mohol mazať veci, ktoré smiete mazať vy. Zaškrtnite len ak mu dôverujete. Vyžaduje políčko Zapisovať.",
+        "footer": "Aplikáciu môžete kedykoľvek odpojiť v Nastavenia > Pripojené aplikácie.",
+        "allow": "Povoliť",
+        "deny": "Zamietnuť",
+        "scopes_group": "Čo smie asistent robiť",
+        "error": {
+            "invalid_client": {
+                "title": "Neznáma aplikácia",
+                "text": "Táto aplikácia nie je v FamilyHUB zaregistrovaná."
+            },
+            "invalid_redirect": {
+                "title": "Adresa nie je povolená",
+                "text": "Aplikácia chcela vrátiť na adresu, ktorú FamilyHUB nepovoľuje."
+            },
+            "invalid_request": {
+                "title": "Neplatná požiadavka",
+                "text": "Požiadavka na pripojenie bola neúplná alebo zmenená. Začnite pripájať znova z aplikácie."
+            },
+            "api_access_required": {
+                "title": "AI asistenti nie sú povolení",
+                "text": "Správca rodiny vám nepovolil AI asistentov. Požiadajte ho, aby vám zapol prístup cez API v Nastavenia > Členovia."
+            },
+            "server_error": {
+                "title": "Niečo sa pokazilo",
+                "text": "FamilyHUB nemohol dokončiť pripojenie. Skúste to o chvíľu znova z aplikácie."
+            },
+            "back": "Späť do aplikácie",
+            "home": "Prejsť do FamilyHUB"
         }
     }
 }

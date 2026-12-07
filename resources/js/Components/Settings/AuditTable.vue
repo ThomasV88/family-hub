@@ -90,6 +90,17 @@ function helpTextDetail(meta) {
     return t('audit.detail.help_text_changed', { key, locales });
 }
 
+// Consent rows through an API token: only these kinds (and on/off for the per-person setting) print text.
+const CONSENT_KINDS = ['recipes_ai_notice', 'health_ai_notice', 'health_ocr_notice'];
+function consentDetail(row, meta) {
+    let key = null;
+    if (CONSENT_KINDS.includes(meta.kind)) key = meta.kind;
+    else if (meta.kind === 'health_ai_consent' && (meta.value === 'on' || meta.value === 'off')) key = `health_ai_consent_${meta.value}`;
+    if (!key) return '';
+    const text = t(`audit.detail.api_consent_recorded_${key}`);
+    return row.creatorLabel ? `${text} (${t('audit.detail.api_call_creator', { creator: row.creatorLabel })})` : text;
+}
+
 const moduleName = (key) => (key ? t(`permissions.module.${key}`) : '');
 const levelName = (key) => (key ? t(`permissions.level.${key}`) : '');
 
@@ -183,6 +194,12 @@ function details(row) {
             return bulkRunDetail(meta);
         case 'medical_upload_batch_changed':
             return uploadBatchDetail(meta);
+        case 'api_call':
+            return row.creatorLabel ? t('audit.detail.api_call_creator', { creator: row.creatorLabel }) : t('audit.detail.api_call');
+        case 'api_consent_recorded':
+            return consentDetail(row, meta);
+        case 'api_tokens_revoked_on_demotion':
+            return t('audit.detail.api_tokens_revoked_on_demotion', { count: Number.isFinite(Number(meta.count)) ? String(Number(meta.count)) : '0' });
         default:
             return t(`audit.detail.${row.event}`);
     }

@@ -101,6 +101,62 @@ describe('PermissionsTab', () => {
         expect(selects()[2].element.value).toBe('view');
     });
 
+    describe('AI assistants (API access)', () => {
+        const toggle = () => current.find('[data-testid=api-access-toggle]');
+        const api = (extra = {}) => ({ ...MEMBER, api_access: false, ...extra });
+
+        it('reflects member.api_access', () => {
+            mountTab({ member: api({ api_access: true }) });
+            expect(toggle().element.checked).toBe(true);
+            current.unmount();
+            mountTab({ member: api() });
+            expect(toggle().element.checked).toBe(false);
+            expect(current.text()).toContain('AI assistants (API access)');
+        });
+
+        it('marks the form dirty and sends api_access with the six levels', async () => {
+            mountTab({ member: api() });
+            expect(button('Save permissions').element.disabled).toBe(true);
+            await toggle().setValue(true);
+            expect(button('Save permissions').element.disabled).toBe(false);
+            expect(current.emitted('dirty').at(-1)).toEqual([true]);
+            await current.find('form').trigger('submit');
+            const [form] = put.mock.calls[0];
+            expect(form.api_access).toBe(true);
+            expect(form.todo).toBe('edit');
+        });
+
+        it('Cancel reverts the switch', async () => {
+            mountTab({ member: api() });
+            await toggle().setValue(true);
+            await button('Cancel').trigger('click');
+            expect(toggle().element.checked).toBe(false);
+        });
+
+        it('a preset never changes it', async () => {
+            mountTab({ member: api({ api_access: true }) });
+            await current.findAll('select')[0].setValue('guest');
+            await button('Apply preset').trigger('click');
+            expect(toggle().element.checked).toBe(true);
+            mountTab({ member: api() });
+            await current.findAll('select')[0].setValue('parent');
+            await button('Apply preset').trigger('click');
+            expect(toggle().element.checked).toBe(false);
+        });
+
+        it('shows an administrator checked and disabled with the admin text', () => {
+            mountTab({ member: api({ isAdmin: true }) });
+            expect(toggle().element.checked).toBe(true);
+            expect(toggle().element.disabled).toBe(true);
+            expect(current.text()).toContain('Administrators always have it');
+        });
+
+        it('has no switch for a child without a sign-in', () => {
+            mountTab({ member: api({ isChild: true }) });
+            expect(current.find('[data-testid=api-access-row]').exists()).toBe(false);
+        });
+    });
+
     it('never colours none as danger', () => {
         mountTab();
         expect(current.html()).not.toContain('ui-tag--danger');

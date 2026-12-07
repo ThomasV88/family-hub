@@ -3,11 +3,13 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Api\Tokens\RevokeTokensOnDemotion;
 use App\Notifications\ResetPasswordNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -20,13 +22,16 @@ use Laravel\Fortify\Fortify;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Passkeys\Contracts\PasskeyUser;
+use Laravel\Passport\Contracts\OAuthenticatable;
+use Laravel\Passport\HasApiTokens;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token', 'google_id', 'birth_date', 'two_factor_secret', 'two_factor_recovery_codes', 'two_factor_confirmed_at', 'photo_path', 'photo_thumb_path'])]
-class User extends Authenticatable implements HasLocalePreference, PasskeyUser
+#[ObservedBy([RevokeTokensOnDemotion::class])]
+class User extends Authenticatable implements HasLocalePreference, OAuthenticatable, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+    use HasApiTokens, HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
     /**
      * Get the attributes that should be cast.
@@ -43,6 +48,7 @@ class User extends Authenticatable implements HasLocalePreference, PasskeyUser
             'two_factor_confirmed_at' => 'datetime',
             'password_set' => 'boolean',
             'sign_in_disabled' => 'boolean',
+            'api_access' => 'boolean',
             'photo_version' => 'integer',
         ];
     }
@@ -98,6 +104,15 @@ class User extends Authenticatable implements HasLocalePreference, PasskeyUser
     public function canSignIn(): bool
     {
         return ! $this->sign_in_disabled && $this->email !== null;
+    }
+
+    /**
+     * May this member connect AI apps over OAuth: only someone who can sign in and is an administrator or was given API access.
+     * api_access is not mass assignable; ApiAccessGrantService writes it.
+     */
+    public function mayUseApi(): bool
+    {
+        return $this->canSignIn() && ($this->is_admin || $this->api_access);
     }
 
     public function routeNotificationForMail($notification = null): ?string

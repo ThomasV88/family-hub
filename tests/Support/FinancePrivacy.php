@@ -2,7 +2,9 @@
 
 namespace Tests\Support;
 
+use App\Access\Module;
 use App\Access\Preset;
+use App\Api\CapabilityRegistry;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\FinanceAccount;
 use App\Models\User;
@@ -267,6 +269,68 @@ class FinancePrivacy
                     $out[$kind.' '.$url] = self::normalise($response);
                 }
             }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Every finance READ capability of the REST API as request URLs (the router-enumerated web surfaces' API twin):
+     * the plain URL plus the query variants the data is seeded for. A new finance read capability with a route parameter
+     * throws here until a variant is described, so it cannot slip past the net.
+     *
+     * @param  array<string, mixed>  $ctx
+     * @return list<string>
+     */
+    public static function apiSurfaces(array $ctx): array
+    {
+        $account = $ctx['account']->id;
+        $variants = [
+            'finance_get_overview' => [['month' => '2026-03'], ['month' => '2026-04', 'account' => $account], ['month' => '2026-03', 'account' => $account]],
+            'finance_list_transactions' => [
+                ['month' => '2026-03'], ['month' => '2026-03', 'account' => $account], ['month' => '2026-03', 'type' => 'transfer'],
+                ['month' => '2026-03', 'category' => 'none'], ['month' => '2026-03', 'q' => 'a'], ['month' => '2026-03', 'source' => 'manual'],
+            ],
+            'finance_list_recurring' => [['month' => '2026-03'], ['month' => '2026-04'], ['month' => '2026-03', 'account' => $account]],
+        ];
+
+        $urls = [];
+        foreach (app(CapabilityRegistry::class)->all() as $cap) {
+            if ($cap->module !== Module::Finance || $cap->method !== 'GET') {
+                continue;
+            }
+            $uri = $cap->uri;
+            if ($cap->params === ['batch' => 'uuid']) {
+                // The viewer's own draft on the visible account; the hidden-account batch is a 404 identical to an unknown id (FinanceApiLeakTest).
+                $uri = str_replace('{batch}', (string) $ctx['import']['draft'], $uri);
+            } elseif ($cap->params !== []) {
+                throw new RuntimeException('No finance privacy API variant for the parameters of capability '.$cap->name);
+            }
+            $url = '/api/v1/'.$uri;
+            $urls[] = $url;
+            foreach ($variants[$cap->name] ?? [] as $query) {
+                $urls[] = $url.'?'.http_build_query($query);
+            }
+        }
+
+        return $urls;
+    }
+
+    /**
+     * Requests every finance read capability as $viewer through a real bearer token (a fresh token per request, so the
+     * per-token sensitive throttle never interferes) and returns the normalised responses.
+     *
+     * @param  array<string, mixed>  $ctx
+     * @return array<string, string>
+     */
+    public static function captureApi(object $test, User $viewer, array $ctx): array
+    {
+        $out = [];
+        foreach (self::apiSurfaces($ctx) as $url) {
+            app('auth')->forgetGuards();
+            app()->forgetScopedInstances();
+            $response = $test->getJson($url, ApiActor::headers($viewer, ['finance:read', 'finance:write']));
+            $out['api '.$url] = self::normalise($response);
         }
 
         return $out;

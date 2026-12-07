@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Wishlist\Groups;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Wishlist\GroupRequest;
-use App\Models\WishlistGroup;
 use App\Wishlist\Giving\GroupReservationPurger;
+use App\Wishlist\Groups\GroupQuery;
 use App\Wishlist\Groups\GroupService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,7 +23,7 @@ class GroupController extends Controller
 
     public function update(GroupRequest $request, int $group, GroupService $service, GroupReservationPurger $purger): RedirectResponse
     {
-        $model = WishlistGroup::query()->find($group);
+        $model = app(GroupQuery::class)->find($group);
         abort_if($model === null, 403);
 
         DB::transaction(function () use ($request, $model, $service, $purger) {
@@ -38,7 +38,7 @@ class GroupController extends Controller
 
     public function destroy(Request $request, int $group, GroupService $service): RedirectResponse
     {
-        $model = WishlistGroup::query()->find($group);
+        $model = app(GroupQuery::class)->find($group);
         abort_if($model === null, 403);
 
         DB::transaction(fn () => $service->delete($request->user(), $model));

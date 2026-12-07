@@ -1,16 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.1
-milestone_name: Rebranding and bulk document upload
-status: completed
-last_updated: "2026-11-19T23:14:39.005Z"
-last_activity: 2026-11-18 — Milestone v1.1 started
+milestone: v1.2
+milestone_name: API + MCP server
+status: executing
+last_updated: "2026-12-03T09:37:46.519Z"
+last_activity: 2026-12-03
 progress:
-  total_phases: 17
-  completed_phases: 7
-  total_plans: 215
-  completed_plans: 205
-  percent: 41
+  total_phases: 3
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
@@ -20,14 +20,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-11-12)
 
 **Core value:** The whole family can track shared tasks together in one trusted place, with per-member, per-module permissions so private data (health, money) stays private.
-**Current focus:** Milestone complete
+**Current focus:** Milestone v1.2 (API + MCP server), Phase 17 REST API + tokens
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 17 (REST API + tokens), not started
 Plan: —
-Status: Phases 14 and 15 done on develop (staging), awaiting owner review and PR to main
-Last activity: 2026-11-18 — Milestone v1.1 started
+Status: Roadmap created, ready to plan Phase 17
+Last activity: 2026-12-03 — Milestone v1.2 roadmapped (phases 17-19)
 
 ## Performance Metrics
 
@@ -66,6 +66,7 @@ Last activity: 2026-11-18 — Milestone v1.1 started
 - Phase 12 added: from GitHub issue 9
 - Phase 13 added: from GitHub issue 11
 - Phase 16 added: Group wishlists (issue #25)
+- Phases 17-19 added: milestone v1.2 API + MCP server (issue #30): REST API + tokens, MCP server + OAuth, acceptance and docs
 
 ### Decisions
 

@@ -258,3 +258,14 @@ Do not mark a task done without checking this. Details: `.planning/v1.0-ISSUE-3-
 Every bug or feature the owner gives in interactive mode that is not already in GitHub is recorded automatically as a GitHub issue before work starts: `gh issue create` with label `bug` or `enhancement`, a Slovak title and a body that quotes the owner's request. Issues that already exist (picked up with `gh issue list`) are not duplicated.
 
 Commits that resolve an issue carry `Fixes #N`. When the fix is implemented, close the issue with a comment that names the commit and where it is deployed (staging or production).
+
+## API and MCP parity (mandatory)
+
+Every change that adds, changes or removes a capability of the app (a module action, a record field, a permission or visibility rule) must in the same change also surface in the REST API and the MCP server, or carry a reasoned exclusion.
+
+1. Add or change the capability in `app/Api/Capabilities/<Module>` (registry, `CapabilityRunner`: kill switch, scope, live `AccessGate` level, validation, audit before the handler). Handlers call the same services and Query classes as the web UI, never raw model queries.
+2. Regenerate and commit the snapshots: `php artisan api:openapi` (`docs/api/openapi.json`) and `php artisan mcp:tools` (`tests/Fixtures/mcp-tools.json`, `docs/api/mcp-tools.md`). The `--check` forms fail the build on drift.
+3. Never expose over API/MCP: share-link creation, administration of members, permissions, settings and tokens; over MCP also files, uploads, AI runs, attestations and health deletes (`app/Api/Parity/mcp-exclusions.php`). A new exclusion needs a reason in the parity files.
+4. `tests/Feature/Api/ApiParityTest.php` (strict parity) and the role x scope x module matrix must pass. Update the manual (`api-access`, `connected-apps`) when scopes or consent defaults change.
+
+Details: `docs/api/connecting-clients.md`, `docs/ops/server.md`.

@@ -27,7 +27,7 @@ it('lists members sorted by name with access levels and the presets from the ser
         ->where('presets.parent', ['todo' => 'edit', 'wishlist' => 'edit', 'finance' => 'edit', 'health' => 'none', 'shopping' => 'edit', 'recipes' => 'edit'])
         ->has('presets', 4)
         ->where('openMember', null)
-        ->has('sections', 9));
+        ->has('sections', 11));
 });
 
 it('opens a member panel from the query and ignores unknown ids', function () {
@@ -80,7 +80,7 @@ it('exposes no photo path or secret on any member row', function () {
     $row = collect($props['members'])->firstWhere('id', $child->id);
     expect($row['photoVersion'])->toBe(3)->and(array_keys($row))->toEqualCanonicalizing([
         'id', 'name', 'email', 'signInDisabled', 'isChild', 'invitation', 'photoVersion', 'managerNames', 'isAdmin', 'isSelf',
-        'access', 'wishlistManagerIds', 'security',
+        'access', 'wishlistManagerIds', 'security', 'api_access', 'can_connect',
     ]);
 });
 

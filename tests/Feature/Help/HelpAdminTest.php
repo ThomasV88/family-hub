@@ -26,7 +26,7 @@ it('lists every registered tip with placement, all three texts and the edited ma
 
     $this->actingAs(helpAdmin())->get('/settings/help')->assertOk()->assertInertia(fn (Assert $p) => $p
         ->component('Settings/Help', false)
-        ->has('sections', 9)
+        ->has('sections', 11)
         ->has('topics', count($registry->keys()))
         ->where('topics.0.key', $registry->keys()[0])
         ->has('topics.0.texts.sk')->has('topics.0.texts.pl')->has('topics.0.texts.en')

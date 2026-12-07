@@ -271,7 +271,8 @@
             "invalid_title": "This reset link cannot be used",
             "invalid_body": "It may have expired. Request a new one.",
             "invalid_action": "Request a new link"
-        }
+        },
+        "oauth_hint": "Connecting an assistant? If Google sign-in is refused in this browser, sign in with e-mail and password, or open this page in Safari or Chrome."
     },
     "invite": {
         "accept": {
@@ -325,7 +326,9 @@
             "ai_calls": "AI calls",
             "ai_agents": "AI agents",
             "help": "Contextual help",
-            "shopping": "Shopping"
+            "shopping": "Shopping",
+            "api_access": "API access",
+            "connected_apps": "Connected apps"
         },
         "back": "Back to settings",
         "members": {
@@ -634,6 +637,165 @@
             "load_failed": "The list of question marks could not be loaded.",
             "orphans_title": "Unused keys",
             "orphans_body": "These keys are still stored but no longer used in the app. They are kept, so nothing is lost; they are not shown anywhere."
+        },
+        "connected_apps": {
+            "intro": "AI assistants you have connected to FamilyHUB. Each one can only do what you allowed when connecting and what your own access allows. You can disconnect any of them at any time.",
+            "intro_admin": "AI assistants connected by family members. You can disconnect any of them.",
+            "empty_heading": "No assistants connected",
+            "empty_body": "No assistants are connected. To connect one, add FamilyHUB in ChatGPT or Claude and sign in when asked.",
+            "active_title": "Active",
+            "revoked_title": "Disconnected in the last 30 days",
+            "list_label": "Connected assistants",
+            "revoked_list_label": "Recently disconnected assistants",
+            "holder": "Connected by {name}",
+            "returns_to": "Returns to {host}",
+            "platform": {
+                "chatgpt": "ChatGPT",
+                "claude": "Claude",
+                "other": "Other assistant"
+            },
+            "access_read": "Read",
+            "access_write": "Read and write",
+            "chip": "{module}: {access}",
+            "chip_sensitive": "{module} (sensitive): {access}",
+            "health_documents": "Health documents",
+            "can_delete": "Can delete",
+            "scopes_label": "What it may do",
+            "connected": "Connected",
+            "last_used": "Last used",
+            "never": "never",
+            "revoked_on": "Disconnected {date}",
+            "disconnect": "Disconnect",
+            "disconnect_aria": "Disconnect {name}",
+            "confirm_title": "Disconnect assistant",
+            "confirm_body": "Disconnect {name}? It stops working at once and has to be connected again before it can be used.",
+            "confirm": "Disconnect assistant",
+            "keep": "Keep connected",
+            "disconnect_all": "Disconnect all assistants",
+            "disconnect_all_title": "Disconnect all assistants",
+            "disconnect_all_intro": "Disconnects every assistant of every member at once. Personal API tokens are not affected; revoke those in Settings > API access.",
+            "disconnect_all_body": "Disconnect all assistants of all members? They stop working at once. Personal API tokens are not affected.",
+            "disconnect_all_confirm": "Disconnect them all",
+            "disconnect_all_keep": "Keep assistants",
+            "action_error": "That did not work. Try again.",
+            "toast": {
+                "disconnected": "Assistant disconnected",
+                "disconnected_all": "Assistants disconnected: {count}"
+            }
+        },
+        "api": {
+            "intro": "Personal API tokens let a script or another program use the family hub for you or, as an administrator, for another member. A token can only use what its holder has access to. It is shown once, so keep it like a password.",
+            "openapi_link": "Download API description (OpenAPI)",
+            "openapi_note": "The machine-readable description of every operation the API offers. It contains no data and no tokens.",
+            "create_title": "Create a token",
+            "create_intro": "Choose who the token is for, a name, what the token may do and how long it lasts.",
+            "name_label": "Token name",
+            "name_hint": "For example \"Home script\". Up to 60 characters.",
+            "scopes_legend": "What the token may do",
+            "scopes_intro": "Read lets it see data, Write lets it create and change data.",
+            "module": {
+                "todo": "Tasks",
+                "shopping": "Shopping",
+                "recipes": "Recipes",
+                "wishlist": "Wishlist",
+                "finance": "Finances",
+                "health": "Health"
+            },
+            "read": "Read",
+            "write": "Write",
+            "documents": "Documents",
+            "sensitive_title": "Sensitive data",
+            "sensitive_intro": "Finance and health are private. Tick them only when the token really needs them.",
+            "your_access": "Your access: {level}",
+            "level": {
+                "none": "none",
+                "view": "view",
+                "edit": "edit"
+            },
+            "hint": {
+                "none": "You have no access here, so this token cannot use it.",
+                "view_only": "You can only view this module, so this token cannot change it."
+            },
+            "delete_label": "Allow deleting",
+            "delete_hint": "Lets the token delete data in the modules it can write to. Needs a Write access.",
+            "lifetime_label": "Lifetime",
+            "lifetime": {
+                "d30": "30 days",
+                "d90": "90 days",
+                "y1": "1 year",
+                "unlimited": "Unlimited"
+            },
+            "unlimited_warning": "This token never expires and can reach health or finance data. Prefer a shorter lifetime.",
+            "create": "Create token",
+            "create_error": "The token could not be created. Try again.",
+            "token_title": "Your new token",
+            "token_body": "This is the token \"{name}\". It is shown only now and cannot be shown again. Copy it and store it safely.",
+            "token_copy": "Copy token",
+            "token_copied": "Copied",
+            "token_done": "I have saved it",
+            "list_title": "Tokens",
+            "list_label": "API tokens",
+            "empty_heading": "No tokens yet",
+            "empty_body": "Tokens you create appear here.",
+            "col_holder": "Holder",
+            "col_scopes": "Access",
+            "col_lifetime": "Lifetime",
+            "col_created": "Created",
+            "col_last_used": "Last used",
+            "col_expires": "Expires",
+            "never": "never",
+            "expired": "Expired",
+            "revoked_on": "Revoked {date}",
+            "revoke": "Revoke",
+            "revoke_aria": "Revoke token {name}",
+            "revoke_title": "Revoke token",
+            "revoke_body": "Revoke the token \"{name}\"? Programs using it stop working at once.",
+            "revoke_confirm": "Revoke token",
+            "revoke_keep": "Keep token",
+            "mode_title": "API access",
+            "mode_intro": "Switch the whole API on or off. It takes effect on the next call.",
+            "mode": {
+                "on": "On",
+                "sensitive_off": "Health and finance off",
+                "off": "Off"
+            },
+            "mode_hint": {
+                "on": "Tokens work as they were created.",
+                "sensitive_off": "Tokens keep working, but not for health and finance.",
+                "off": "No token works until you switch it on again."
+            },
+            "mode_save": "Save",
+            "mode_confirm_title": "Change API access",
+            "mode_confirm": {
+                "on": "Switch API access on for all tokens?",
+                "sensitive_off": "Block health and finance for all tokens?",
+                "off": "Switch the whole API off? No token will work until you switch it on again."
+            },
+            "mode_confirm_label": "Change API access",
+            "mode_keep": "Keep as it is",
+            "disconnect_title": "Disconnect all",
+            "disconnect_intro": "Revokes every token and every connected assistant at once. Use it if you suspect a token leaked.",
+            "disconnect_all": "Disconnect all",
+            "disconnect_confirm_title": "Disconnect all",
+            "disconnect_confirm_body": "Revoke all tokens and disconnect all connected assistants? Programs and assistants using them stop working at once.",
+            "disconnect_confirm": "Revoke all and disconnect",
+            "disconnect_keep": "Keep everything",
+            "action_error": "That did not work. Try again.",
+            "toast": {
+                "revoked": "Token revoked",
+                "revoked_all": "Tokens and assistants revoked: {count}",
+                "mode_saved": "API access changed"
+            },
+            "holder_label": "Token for",
+            "holder_self": "Me ({name})",
+            "holder_cannot_sign_in": "{name} (cannot sign in)",
+            "member_access": "Access of {name}: {level}",
+            "holder_no_access_hint": "This member has no access to {module}: the token will be refused there.",
+            "holder_view_only_hint": "This member can only view {module}: writes will be refused.",
+            "token_for": "Token for {name}",
+            "list_for": "For {name}",
+            "list_created_by": "Created by {name}",
+            "list_creator_gone": "Created by a former member"
         }
     },
     "permissions": {
@@ -688,7 +850,9 @@
         "preset_label": "Preset",
         "matrix_caption": "Permission matrix",
         "settings_none": "No access",
-        "matrix_row_aria": "Open permissions for {name}"
+        "matrix_row_aria": "Open permissions for {name}",
+        "api_access": "AI assistants (API access)",
+        "api_access_admin": "Administrators always have it"
     },
     "sessions": {
         "device": "{browser} on {os}",
@@ -711,7 +875,7 @@
     },
     "audit": {
         "title": "Audit log",
-        "intro": "Who did what and when. Content of records is never logged. Entries are kept for 2 years.",
+        "intro": "Who did what and when. Content of records is never logged. Entries are kept for 2 years, API calls for 1 year.",
         "filter": {
             "member": "Member",
             "all_members": "All members",
@@ -834,7 +998,25 @@
             "medical_upload_batch_changed_expired": "An upload batch in Health expired and was deleted. Documents: {count}",
             "shopping_share_created": "Created a public link to a shopping list",
             "shopping_share_revoked": "Revoked a public link to a shopping list",
-            "shopping_share_finished": "A link holder finished the shopping"
+            "shopping_share_finished": "A link holder finished the shopping",
+            "api_token_created": "Created an API token",
+            "api_token_revoked": "Revoked an API token",
+            "api_tokens_revoked_all": "Revoked all API tokens",
+            "api_call": "Used the API",
+            "api_call_creator": "Used the API with a token created by {creator}",
+            "api_consent_recorded_recipes_ai_notice": "Acknowledged the recipe AI notice through an API token",
+            "api_consent_recorded_health_ai_consent_on": "Turned the AI setting for a person in Health on through an API token",
+            "api_consent_recorded_health_ai_consent_off": "Turned the AI setting for a person in Health off through an API token",
+            "api_consent_recorded_health_ai_notice": "Acknowledged the Health AI notice through an API token",
+            "api_consent_recorded_health_ocr_notice": "Acknowledged the Health OCR notice through an API token",
+            "api_tokens_revoked_on_demotion": "API tokens revoked automatically because the administrator role was removed: {count}",
+            "api_access_changed": "Changed API access",
+            "member_api_access_changed": "Turned API access for a member on or off",
+            "oauth_client_registered": "Registered an AI app",
+            "oauth_connected": "Connected an AI app",
+            "oauth_disconnected": "Disconnected an AI app",
+            "oauth_grants_revoked": "Revoked AI app connections: {count}",
+            "oauth_refresh_reuse": "Refresh token reused, AI app connection revoked"
         },
         "page": "Page {n} of {total}",
         "prev": "Previous",
@@ -3621,6 +3803,65 @@
             "discard_yes": "Discard draft",
             "discard_no": "Keep draft",
             "discard_failed": "We could not discard the draft. Try again."
+        }
+    },
+    "api": {
+        "tokens": {
+            "error": {
+                "holder": "This member cannot sign in, so a token for them would not work.",
+                "scopes_invalid": "Choose at least one valid access.",
+                "name": "Give the token a name of up to 60 characters.",
+                "delete_needs_write": "Deleting needs at least one write access."
+            }
+        }
+    },
+    "oauth": {
+        "consent": {
+            "error": {
+                "no_modules": "Choose at least one everyday module to allow.",
+                "delete_needs_write": "Deleting needs at least one write access."
+            }
+        },
+        "title": "Connect {app} to FamilyHUB?",
+        "signed_in_as": "Signed in as {member}",
+        "return_label": "After you approve, you return to",
+        "everyday": "Everyday",
+        "sensitive_title": "Sensitive",
+        "sensitive_text": "Health and finance data is private. Tick only what this assistant really needs; you will be asked to confirm your identity.",
+        "read": "Read",
+        "write": "Write",
+        "no_access": "You have no access to {module}.",
+        "view_only": "You can only view {module}.",
+        "health_documents": "Health documents (read extracted text)",
+        "delete_label": "Allow deleting",
+        "delete_warning": "The assistant could delete things you are allowed to delete. Tick this only if you trust it. It needs a Write box.",
+        "footer": "You can disconnect this app at any time in Settings > Connected apps.",
+        "allow": "Allow",
+        "deny": "Deny",
+        "scopes_group": "What the assistant may do",
+        "error": {
+            "invalid_client": {
+                "title": "Unknown app",
+                "text": "This app is not registered with FamilyHUB."
+            },
+            "invalid_redirect": {
+                "title": "Address not allowed",
+                "text": "This app asked to return to an address FamilyHUB does not allow."
+            },
+            "invalid_request": {
+                "title": "Request not valid",
+                "text": "The connection request was incomplete or changed. Start connecting again from the app."
+            },
+            "api_access_required": {
+                "title": "AI assistants are not enabled",
+                "text": "Your family admin has not enabled AI assistants for your account. Ask them to turn on API access for you in Settings > Members."
+            },
+            "server_error": {
+                "title": "Something went wrong",
+                "text": "FamilyHUB could not complete the connection. Try again from the app in a moment."
+            },
+            "back": "Back to the app",
+            "home": "Go to FamilyHUB"
         }
     }
 }

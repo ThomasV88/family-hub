@@ -189,7 +189,11 @@ class FortifyServiceProvider extends ServiceProvider
             ]);
         });
 
-        Fortify::loginView(fn () => Inertia::render('Auth/Login', ['googleEnabled' => InviteAcceptController::googleEnabled()]));
+        // `oauthReturn` is a boolean only (never the URL): the sign-in was started by an assistant at /oauth/authorize, so the page can hint at in-app browsers.
+        Fortify::loginView(fn (Request $request) => Inertia::render('Auth/Login', [
+            'googleEnabled' => InviteAcceptController::googleEnabled(),
+            'oauthReturn' => str_starts_with(strtolower((string) parse_url((string) SafeIntended::peek($request), PHP_URL_PATH)), '/oauth/authorize'),
+        ]));
 
         // Fortify always registers the password-confirmation routes; the app has no such screen, so a GET is a plain 404 instead of a missing-view 500.
         Fortify::confirmPasswordView(fn () => abort(404));

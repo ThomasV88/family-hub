@@ -16,6 +16,8 @@ arch('owner side is blind to reservations')
         'App\Wishlist\Groups',
         'App\Models\WishlistGroup',
         'App\Models\WishlistGroupMember',
+        'App\Api\Capabilities\Wishlist\Owner',
+        'App\Api\Resources\Wishlist\Owner',
     ])
     ->not->toUse([
         'App\Models\WishReservation',

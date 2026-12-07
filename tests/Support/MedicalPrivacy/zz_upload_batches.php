@@ -42,7 +42,7 @@ return [
 
     'payloads' => [
         'health.batches.store' => fn (array $ctx): array => ['acknowledged' => true, 'providers' => ['codex']],
-        'health.batches.current' => fn (array $ctx): array => ['itemId' => $ctx['batch_item']],
+        'health.batches.current' => fn (array $ctx): array => ['itemId' => $ctx['batch_item'], 'item_id' => $ctx['batch_item']],
         'health.batches.choices' => fn (array $ctx): array => ['choices' => ['medication-0' => ['decision' => 'reject']]],
         'health.batches.adjustments' => fn (array $ctx): array => ['brightness' => 110, 'contrast' => 100, 'bw' => false],
         'health.batches.rescan' => fn (array $ctx): array => ['acknowledged' => true, 'providers' => ['codex']],

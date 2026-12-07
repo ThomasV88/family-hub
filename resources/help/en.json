@@ -54,7 +54,10 @@
         "document_search": "Document search",
         "document_text": "Recognised text of a document",
         "upload_batch": "Upload batch",
-        "group_panel": "Group list panel"
+        "group_panel": "Group list panel",
+        "api_access": "API access",
+        "connected_apps": "Connected apps",
+        "oauth_consent": "Connecting an assistant (consent screen)"
     },
     "topics": {
         "tasks.visibility": {
@@ -388,6 +391,66 @@
         "wishlist.group_members": {
             "title": "Group list members",
             "text": "Members are family members with Wishlist edit access. Every member can add wishes and manage the list. A member removed from a Gifts from others list can afterwards see its reservations like any other giver."
+        },
+        "api.holder": {
+            "title": "Who the token is for",
+            "text": "Choose who the token acts as. It gets that member's own permissions, checked on every call, never yours. Health and finance still need their scopes ticked. Members who cannot sign in cannot hold a token."
+        },
+        "api.token_name": {
+            "title": "Token name",
+            "text": "A label only you see, so you can tell tokens apart later, for example the program that uses it. It has no effect on what the token can do."
+        },
+        "api.scopes": {
+            "title": "What the token may do",
+            "text": "Read lets a program see data, Write lets it create and change data. A token acts with its holder's own access, so a module the chosen member cannot use stays closed. Next to each module you see the chosen member's level."
+        },
+        "api.sensitive_scopes": {
+            "title": "Sensitive data",
+            "text": "Health and finance hold private data and start unticked. Tick them only if the program truly needs them. Health also has a separate Documents access for files and extracted text."
+        },
+        "api.lifetime": {
+            "title": "Lifetime",
+            "text": "How long the token works: 30 days, 90 days, 1 year or unlimited. After that it stops working and you create a new one. A shorter lifetime is safer, especially for health or finance."
+        },
+        "api.delete_grant": {
+            "title": "Allow deleting",
+            "text": "Without this the token can never delete anything. With it, the token can delete data in the modules it can write to. It needs at least one Write access."
+        },
+        "api.kill_switch": {
+            "title": "API access on or off",
+            "text": "On: all tokens work. Health and finance off: tokens keep working but are refused for those two modules. Off: no token works. It takes effect on the next call and needs a recent confirmation."
+        },
+        "api.disconnect_all": {
+            "title": "Disconnect all",
+            "text": "Revokes every token and disconnects every connected assistant at once, for example if you think one leaked. Programs and assistants using them stop working on their next call. You can create new tokens and connect assistants again afterwards."
+        },
+        "connected_apps.list": {
+            "title": "Connected apps",
+            "text": "Each assistant here can act for you in the modules shown, with Read or Write. It always uses your own live permissions: if your access to a module is reduced, so is the assistant's. Disconnecting it stops it at once."
+        },
+        "connected_apps.disconnect_all": {
+            "title": "Disconnect all assistants",
+            "text": "Disconnects every assistant of every member at once. Personal API tokens keep working; revoke those under API access. Members can connect their assistants again afterwards."
+        },
+        "oauth.scopes": {
+            "title": "What the assistant may do",
+            "text": "Read lets the assistant look at a module, Write lets it add and change things. It can only do what your own level in that module allows, so a box you cannot use is greyed out. You can change this later by disconnecting and connecting again."
+        },
+        "oauth.sensitive": {
+            "title": "Health and finance",
+            "text": "Health and finance data is private, so these boxes start unticked. Tick only what the assistant really needs. You will be asked to confirm it is you before the connection is made."
+        },
+        "oauth.delete": {
+            "title": "Allow deleting",
+            "text": "Lets the assistant delete things you are allowed to delete, such as tasks or list items. It is off by default and only works together with a Write box. Leave it off unless you trust the assistant."
+        },
+        "oauth.redirect_host": {
+            "title": "Where you return to",
+            "text": "This is the address you are sent back to after you approve. Make sure it is the app you expect. If it looks unfamiliar, press Deny."
+        },
+        "permissions.api_access": {
+            "title": "AI assistants (API access)",
+            "text": "Lets this member connect AI assistants such as Claude or ChatGPT to their account. Off by default and never changed by a preset. Switching it off disconnects all of their assistants at once. Administrators always have it."
         }
     }
 }

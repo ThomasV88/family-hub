@@ -47,7 +47,6 @@ final class FinanceSeeder
         $this->ctx = $ctx;
         $this->rows = [];
         $this->matches = [];
-        mt_srand(1201);
         $this->first = $ctx->today->startOfMonth()->subMonths(self::MONTHS - 1);
 
         $this->categories();
@@ -68,6 +67,20 @@ final class FinanceSeeder
             'accounts' => count($this->acc), 'transactions' => count($this->rows), 'recurring' => $recurring,
             'matches' => count($this->matches), 'budgets' => $budgets, 'batches' => $batches + 1,
         ];
+    }
+
+    /**
+     * A pseudo-random amount in [lo, hi] that depends only on its key, never on the global mt_rand() stream.
+     *
+     * The global generator is shared with everything else in the process: with mt_srand(1201) at the start, something
+     * outside this class still drew from the stream at a timing-dependent point in the middle of the month loop and
+     * shifted every later amount (two seeds on one day differed). A keyed hash has no state to disturb.
+     */
+    private function amount(string $key, int $lo, int $hi): int
+    {
+        $n = unpack('N', substr(hash('sha256', 'finance-seed-1201|'.$key, true), 0, 4))[1];
+
+        return $lo + $n % ($hi - $lo + 1);
     }
 
     private function categories(): void
@@ -150,17 +163,17 @@ final class FinanceSeeder
             // Groceries, transport, kids, health, leisure
             foreach ([2, 5, 8, 11, 15, 19, 23, 27] as $k => $day) {
                 $drug = $k === 6;
-                $this->txn('joint', 'expense', mt_rand(1500, $k % 3 === 0 ? 11800 : 6400), $this->d($m, $day + mt_rand(0, 1)),
+                $this->txn('joint', 'expense', $this->amount("grocery|{$j}|{$k}", 1500, $k % 3 === 0 ? 11800 : 6400), $this->d($m, $day + $this->amount("grocery-day|{$j}|{$k}", 0, 1)),
                     $drug ? 'Drogéria (demo)' : ['Supermarket (demo)', 'Pekáreň (demo)', 'Trh – zelenina a ovocie (demo)', 'Supermarket (demo)'][$k % 4],
                     $drug ? 'other' : 'groceries', null, $k % 2 === 0 ? $p1 : $p2);
             }
-            $this->txn('joint', 'expense', mt_rand(4600, 7400), $this->d($m, 9), 'Palivo – čerpacia stanica (demo)', 'transport', null, $p1);
-            $this->txn('joint', 'expense', mt_rand(4200, 6900), $this->d($m, 24), 'Palivo – čerpacia stanica (demo)', 'transport', null, $p2);
+            $this->txn('joint', 'expense', $this->amount("fuel1|{$j}", 4600, 7400), $this->d($m, 9), 'Palivo – čerpacia stanica (demo)', 'transport', null, $p1);
+            $this->txn('joint', 'expense', $this->amount("fuel2|{$j}", 4200, 6900), $this->d($m, 24), 'Palivo – čerpacia stanica (demo)', 'transport', null, $p2);
             $this->txn('joint', 'expense', 4800, $this->d($m, 3), 'Stravné v škole (demo)', 'kids', null, $p2);
-            $this->txn('joint', 'expense', mt_rand(2500, 4500), $this->d($m, 16), 'Krúžky a športový klub (demo)', 'kids', null, $p2);
-            $this->txn('joint', 'expense', mt_rand(600, 3400), $this->d($m, 13), 'Lekáreň (demo)', 'health', null, $p1);
-            $this->txn('joint', 'expense', mt_rand(3200, 7800), $this->d($m, 14), 'Reštaurácia (demo)', 'leisure', null, $p1);
-            $this->txn('joint', 'expense', mt_rand(1800, 4200), $this->d($m, 26), 'Kino a zmrzlina (demo)', 'leisure', null, $p2);
+            $this->txn('joint', 'expense', $this->amount("kids-clubs|{$j}", 2500, 4500), $this->d($m, 16), 'Krúžky a športový klub (demo)', 'kids', null, $p2);
+            $this->txn('joint', 'expense', $this->amount("pharmacy|{$j}", 600, 3400), $this->d($m, 13), 'Lekáreň (demo)', 'health', null, $p1);
+            $this->txn('joint', 'expense', $this->amount("restaurant|{$j}", 3200, 7800), $this->d($m, 14), 'Reštaurácia (demo)', 'leisure', null, $p1);
+            $this->txn('joint', 'expense', $this->amount("cinema|{$j}", 1800, 4200), $this->d($m, 26), 'Kino a zmrzlina (demo)', 'leisure', null, $p2);
 
             // Transfers out of the joint account; the counterpart accounts are hidden from the child
             $this->transfer('joint', 'savings', 40000, $this->d($m, 11), 'Mesačné sporenie', null, $p1);
@@ -179,13 +192,13 @@ final class FinanceSeeder
             $month = (int) $m->format('n');
             if ($month === 7) {
                 $this->transfer('savings', 'joint', 150000, $this->d($m, 4), 'Z úspor na dovolenku', null, $p1);
-                $this->txn('joint', 'expense', mt_rand(185000, 232000), $this->d($m, 6), 'Letná dovolenka pri mori (demo)', 'leisure', 'Ubytovanie a doprava pre celú rodinu.', $p1);
+                $this->txn('joint', 'expense', $this->amount("holiday|{$j}", 185000, 232000), $this->d($m, 6), 'Letná dovolenka pri mori (demo)', 'leisure', 'Ubytovanie a doprava pre celú rodinu.', $p1);
             }
             if ($month === 9) {
-                $this->txn('joint', 'expense', mt_rand(18000, 25000), $this->d($m, 3), 'Školské potreby a tašky (demo)', 'kids', null, $p2);
+                $this->txn('joint', 'expense', $this->amount("school|{$j}", 18000, 25000), $this->d($m, 3), 'Školské potreby a tašky (demo)', 'kids', null, $p2);
             }
             if ($month === 12) {
-                $this->txn('joint', 'expense', mt_rand(38000, 45000), $this->d($m, 12), 'Vianočné darčeky (demo)', 'leisure', null, $p1);
+                $this->txn('joint', 'expense', $this->amount("christmas|{$j}", 38000, 45000), $this->d($m, 12), 'Vianočné darčeky (demo)', 'leisure', null, $p1);
             }
             foreach ([7 => ['Práčka (demo)', 68900, 'housing'], 19 => ['Notebook pre rodinu (demo)', 124900, 'other'], 30 => ['Oprava auta po kolízii (demo)', 64000, 'transport'],
                 36 => ['Nová pohovka (demo)', 89900, 'housing'], 40 => ['Zubár – väčšie ošetrenie (demo)', 34000, 'health']] as $at => [$desc, $amt, $cat]) {
@@ -195,24 +208,24 @@ final class FinanceSeeder
             }
 
             // Private account of parent1
-            $this->txn('private', 'expense', mt_rand(1500, 6500), $this->d($m, 14), 'Koníček (demo)', 'leisure', null, $p1);
-            $this->txn('private', 'expense', mt_rand(700, 1500), $this->d($m, 18), 'Obed v práci (demo)', 'other', null, $p1);
-            $this->txn('private', 'expense', mt_rand(900, 4000), $this->d($m, 25), 'Knihy a hudba (demo)', 'leisure', null, $p1);
+            $this->txn('private', 'expense', $this->amount("hobby|{$j}", 1500, 6500), $this->d($m, 14), 'Koníček (demo)', 'leisure', null, $p1);
+            $this->txn('private', 'expense', $this->amount("lunch|{$j}", 700, 1500), $this->d($m, 18), 'Obed v práci (demo)', 'other', null, $p1);
+            $this->txn('private', 'expense', $this->amount("books|{$j}", 900, 4000), $this->d($m, 25), 'Knihy a hudba (demo)', 'leisure', null, $p1);
             if ($j % 3 === 0) {
                 $this->txn('private', 'income', 25000, $this->d($m, 21), 'Vedľajší príjem – drobná zákazka (demo)', 'other_income', null, $p1);
             }
 
             // Savings interest, cash box
-            $this->txn('savings', 'income', mt_rand(90, 140), $this->d($m, 28), 'Úrok z úspor (demo)', 'other_income', null, $p1);
+            $this->txn('savings', 'income', $this->amount("interest|{$j}", 90, 140), $this->d($m, 28), 'Úrok z úspor (demo)', 'other_income', null, $p1);
             foreach ([8, 19] as $day) {
-                $this->txn('cash', 'expense', mt_rand(500, 3200), $this->d($m, $day), 'Drobné nákupy v hotovosti (demo)', 'other', null, $by);
+                $this->txn('cash', 'expense', $this->amount("cash|{$j}|{$day}", 500, 3200), $this->d($m, $day), 'Drobné nákupy v hotovosti (demo)', 'other', null, $by);
             }
 
             // Credit card purchases (their total is repaid next month)
             $spent = 0;
             foreach ([[7, 'Online obchod (demo)', 'other', 1500, 9900], [12, 'Reštaurácia (demo)', 'leisure', 2400, 6800],
                 [21, 'Čerpacia stanica (demo)', 'transport', 4800, 7200], [27, 'Domáce potreby (demo)', 'housing', 1900, 6200]] as [$day, $desc, $cat, $lo, $hi]) {
-                $amount = mt_rand($lo, $hi);
+                $amount = $this->amount("card|{$j}|{$day}", $lo, $hi);
                 if ($this->txn('card', 'expense', $amount, $this->d($m, $day), $desc, $cat, null, $p1) !== null) {
                     $spent += $amount;
                 }

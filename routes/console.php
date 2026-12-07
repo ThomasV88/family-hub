@@ -3,6 +3,7 @@
 use App\Jobs\RecordHeartbeat;
 use App\Medical\Ai\CheckLoginJob;
 use App\Medical\Ai\KeepAliveJob;
+use App\Models\ApiIdempotencyKey;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -38,3 +39,6 @@ Schedule::command('ai:prune-calls')->daily()->name('ai-prune-calls');
 // Recipe import maintenance (12-14): stuck imports, abandoned drafts, row retention.
 Schedule::command('recipes:reap-imports')->everyFiveMinutes()->withoutOverlapping()->name('recipes-reap-imports');
 Schedule::command('recipes:prune-imports')->daily()->name('recipes-prune-imports');
+Schedule::command('passport:purge --hours=168')->daily()->name('passport-purge');
+Schedule::command('oauth:prune-clients')->everyTenMinutes()->name('oauth-prune-clients')->withoutOverlapping();
+Schedule::command('model:prune', ['--model' => [ApiIdempotencyKey::class]])->daily()->name('api-idempotency-prune');

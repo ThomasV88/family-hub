@@ -47,5 +47,6 @@ auth.json
 app.env
 migrate.env
 /secrets/
+/storage/framework/testing/passport/
 cloudflare.ini
 *.dump

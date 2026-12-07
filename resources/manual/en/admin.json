@@ -11,7 +11,7 @@
       "id": "where",
       "title": "Where the administrator settings are",
       "blocks": [
-        { "type": "p", "text": "Open the account menu and choose **Settings**. As administrator you see these sections: **Members and access**, **Audit log**, **Finance accounts**, **AI calls**, **AI agents**, **Notifications**, **Security** and **Appearance and language**." },
+        { "type": "p", "text": "Open the account menu and choose **Settings**. As administrator you see these sections: **Members and access**, **Audit log**, **Finance accounts**, **AI calls**, **AI agents**, **API access**, **Notifications**, **Security** and **Appearance and language**." },
         { "type": "warning", "text": "Being an administrator does not give access to Health or Finances. Those need to be granted on purpose, like for any other member." }
       ]
     },
@@ -90,7 +90,9 @@
           "**Grandparent**: To-do, Wishlist, Shopping and Recipes: edit. Finances and Health: none.",
           "**Guest**: To-do, Shopping and Recipes: view only. Everything else: none."
         ] },
-        { "type": "p", "text": "The **Permission matrix** tab shows all members and modules in one table, so you can check everyone at a glance. Health and Finances are restricted by default. Settings are for administrators only. Recipes are private or shared by their author, and there is no administrator bypass: an administrator sees a recipe only when its author shared it." }
+        { "type": "p", "text": "The **Permission matrix** tab shows all members and modules in one table, so you can check everyone at a glance. Health and Finances are restricted by default. Settings are for administrators only. Recipes are private or shared by their author, and there is no administrator bypass: an administrator sees a recipe only when its author shared it." },
+        { "type": "p", "text": "The switch **AI assistants (API access)** below the modules lets this member connect AI assistants such as Claude or ChatGPT to their own account. It is off by default and a preset never turns it on or off. Administrators always have it, so it is shown on and cannot be changed. A child without a sign-in has no such switch." },
+        { "type": "p", "text": "The switch is saved with **Save permissions**. Switching it off disconnects all of that member's assistants at once. What a member does after that is described in the guide to connecting assistants." }
       ]
     },
     {
@@ -138,7 +140,7 @@
       "id": "audit-log",
       "title": "The audit log",
       "blocks": [
-        { "type": "p", "text": "[Settings > Audit log](/settings/audit) records who did what and when: sign-ins, invitations, permission changes, security changes, and access to Health and Finance data. It never records the content of any record. Entries are kept for 2 years." },
+        { "type": "p", "text": "[Settings > Audit log](/settings/audit) records who did what and when: sign-ins, invitations, permission changes, security changes, and access to Health and Finance data. It never records the content of any record. Entries are kept for 2 years, API calls for 1 year. Calls made with an API token are listed too, with the token and the action (see [API access](api-access#audit))." },
         { "type": "p", "text": "Use the filters **Member**, **Event type** and the dates, and press **Apply filters**. Use it to answer questions like who changed a permission, or who opened a record." }
       ]
     },

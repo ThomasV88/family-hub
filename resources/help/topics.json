@@ -498,6 +498,96 @@
             "area": "health",
             "screen": "upload_batch",
             "field": "rescan"
+        },
+        {
+            "key": "api.holder",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "holder"
+        },
+        {
+            "key": "api.token_name",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "token_name"
+        },
+        {
+            "key": "api.scopes",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "scopes"
+        },
+        {
+            "key": "api.sensitive_scopes",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "sensitive_scopes"
+        },
+        {
+            "key": "api.lifetime",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "lifetime"
+        },
+        {
+            "key": "api.delete_grant",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "delete_grant"
+        },
+        {
+            "key": "api.kill_switch",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "kill_switch"
+        },
+        {
+            "key": "api.disconnect_all",
+            "area": "settings",
+            "screen": "api_access",
+            "field": "disconnect_all"
+        },
+        {
+            "key": "connected_apps.list",
+            "area": "settings",
+            "screen": "connected_apps",
+            "field": "list"
+        },
+        {
+            "key": "connected_apps.disconnect_all",
+            "area": "settings",
+            "screen": "connected_apps",
+            "field": "disconnect_all"
+        },
+        {
+            "key": "oauth.scopes",
+            "area": "account",
+            "screen": "oauth_consent",
+            "field": "scopes"
+        },
+        {
+            "key": "oauth.sensitive",
+            "area": "account",
+            "screen": "oauth_consent",
+            "field": "sensitive"
+        },
+        {
+            "key": "oauth.delete",
+            "area": "account",
+            "screen": "oauth_consent",
+            "field": "delete"
+        },
+        {
+            "key": "oauth.redirect_host",
+            "area": "account",
+            "screen": "oauth_consent",
+            "field": "redirect_host"
+        },
+        {
+            "key": "permissions.api_access",
+            "area": "settings",
+            "screen": "members_permissions",
+            "field": "api_access"
         }
     ]
 }

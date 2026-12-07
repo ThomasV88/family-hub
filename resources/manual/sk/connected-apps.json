@@ -1,0 +1,136 @@
+{
+  "id": "connected-apps",
+  "category": "account",
+  "order": 66,
+  "title": "Pripojenie AI asistenta",
+  "summary": "Ako umožniť asistentovi, napríklad ChatGPT alebo Claude, pracovať s rodinným pomocníkom ako vy: kto sa môže pripojiť, s čím súhlasíte, čo asistent smie a nesmie a ako ho odpojiť.",
+  "covers": ["settings:connected_apps"],
+  "sections": [
+    {
+      "id": "what",
+      "title": "Čo znamená pripojiť asistenta",
+      "blocks": [
+        { "type": "p", "text": "AI asistent, napríklad ChatGPT alebo Claude, môže pracovať s rodinným pomocníkom cez konektor (MCP). Koná **ako vy**, s vašimi vlastnými aktuálnymi oprávneniami: vidí len to, čo vidíte vy v aplikácii, a môže meniť len to, čo môžete meniť vy, a len v častiach, s ktorými ste pri pripájaní súhlasili." },
+        { "type": "list", "items": [
+          "Ak mu to dovolíte, môže čítať a meniť **Úlohy, Nákupy, Recepty a Zoznam prianí**. Tieto polia sú predvolene zaškrtnuté.",
+          "**Zdravie** a **Financie** sú súkromné a sú **predvolene vypnuté**. Sú to samostatné polia: povolenie jedného nepovoľuje druhé.",
+          "**Mazanie** je samostatný súhlas, tiež predvolene vypnutý, a funguje len v častiach, kde ste povolili zapisovanie.",
+          "Nemôže robiť to, čo nemôžete vy. Ak sa vám neskôr prístup zníži, asistent o neho okamžite príde."
+        ] },
+        { "type": "warning", "text": "Pozor: asistent, ktorý číta text z vonkajška (webové stránky, e-maily, správy, dokumenty), sa môže nechať usmerniť pokynmi ukrytými v tom texte. Hovorí sa tomu prompt injection. Zdravie, Financie a mazanie nechajte vypnuté, ak ich naozaj nepotrebujete, a asistenta odpojte, ak sa správa podozrivo." }
+      ]
+    },
+    {
+      "id": "who-can",
+      "title": "Kto sa môže pripojiť",
+      "blocks": [
+        { "type": "p", "text": "Len členovia, ktorí majú oprávnenie **AI asistenti (prístup cez API)** (pridelí ho správca v Nastavenia > Členovia), a samotný správca. Žiadna rola ani predvoľba ho nedáva automaticky. Členovia, ktorí sa nemôžu prihlásiť, napríklad deti bez prihlásenia, sa nikdy nemôžu pripojiť. Ak oprávnenie máte, v Nastaveniach nájdete [Nastavenia > Pripojené aplikácie](/settings/connected-apps)." }
+      ]
+    },
+    {
+      "id": "connect-chatgpt",
+      "title": "Pripojenie z ChatGPT",
+      "blocks": [
+        { "type": "steps", "title": "Kam kliknúť", "items": [
+          "V ChatGPT pridajte vlastný konektor (aplikáciu, ktorá používa MCP) v jeho nastaveniach.",
+          "Ako adresu servera zadajte `https://VAŠA-ADRESA/mcp`, kde VAŠA-ADRESA je adresa vášho rodinného pomocníka.",
+          "ChatGPT otvorí rodinného pomocníka. Ak sa to vyžaduje, prihláste sa.",
+          "Skontrolujte **obrazovku súhlasu** (pozri **S čím súhlasíte**) a stlačte **Povoliť**."
+        ] },
+        { "type": "tip", "text": "Vo vstavanom prehliadači aplikácie môže byť prihlásenie cez Google odmietnuté. Vtedy sa prihláste e-mailom a heslom, alebo otvorte pripojenie v Safari či Chrome." }
+      ]
+    },
+    {
+      "id": "connect-claude",
+      "title": "Pripojenie z Claude",
+      "blocks": [
+        { "type": "steps", "title": "Kam kliknúť", "items": [
+          "V Claude pridajte vlastný konektor v jeho nastaveniach.",
+          "Ako adresu servera zadajte `https://VAŠA-ADRESA/mcp`.",
+          "Claude otvorí rodinného pomocníka. Ak sa to vyžaduje, prihláste sa.",
+          "Skontrolujte **obrazovku súhlasu** a stlačte **Povoliť**."
+        ] },
+        { "type": "tip", "text": "Ak sa prihlásenie cez Google vo vstavanom prehliadači aplikácie odmietne, použite e-mail a heslo, alebo otvorte pripojenie v Safari či Chrome." }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "S čím súhlasíte",
+      "blocks": [
+        { "type": "p", "text": "Pred každým pripojením rodinný pomocník vždy zobrazí obrazovku súhlasu. Uvádza meno asistenta a adresu, na ktorú sa vráti, a zoznam častí aplikácie s políčkami **Čítanie** a **Zápis**. Skontrolujte adresu a meno: ak ste pripojenie nezačali vy, stlačte **Zamietnuť**." },
+        { "type": "list", "items": [
+          "**Predvolene**: Úlohy, Nákupy, Recepty a Zoznam prianí, čítanie aj zápis. Nič iné.",
+          "**Citlivé údaje**: Financie a Zdravie sú zobrazené osobitne a sú **nezaškrtnuté**. Zdravie má vlastné pole pre dokumenty. Zaškrtnite ich, len ak ich asistent naozaj potrebuje.",
+          "**Povoliť mazanie**: nezaškrtnuté a vyžaduje pole Zápis. Bez neho asistent nikdy nič nezmaže.",
+          "Časť aplikácie, ku ktorej nemáte prístup, sa nedá zaškrtnúť.",
+          "**Potvrdenie, že ste to vy**: ak zaškrtnete Financie, Zdravie, dokumenty Zdravia alebo mazanie, rodinný pomocník vás pred povolením znova požiada o potvrdenie totožnosti (heslo alebo kód). Predvolených polí sa to netýka.",
+          "**E-mail**: pri každom povolení pripojenia dostanete e-mail s menom asistenta a tým, čo smie, takže pripojenie, ktoré ste nevytvorili vy, nezostane bez povšimnutia."
+        ] },
+        { "type": "p", "text": "Toho istého asistenta môžete pripojiť znova s inými poľami. Nové pripojenie nahradí staré." }
+      ]
+    },
+    {
+      "id": "what-it-can-do",
+      "title": "Čo asistent smie a nesmie",
+      "blocks": [
+        { "type": "table", "caption": "Čo asistent smie", "columns": ["Časť", "Smie", "Nesmie"], "rows": [
+          ["Úlohy", "Zobraziť, čítať, pridať, zmeniť, dokončiť a preskočiť úlohy; zobraziť členov", "Mazať, ak ste mazanie nepovolili"],
+          ["Nákupy", "Čítať a pridávať zoznamy a položky, odškrtávať položky, kopírovať a dokončiť zoznam", "Poslať zoznam e-mailom; mazať, ak ste mazanie nepovolili"],
+          ["Recepty", "Čítať, pridávať a meniť recepty, označiť obľúbené, pridať recept do nákupného zoznamu", "Nahrávať fotky receptov či importovať recepty; mazať, ak nie je povolené"],
+          ["Zoznam prianí", "Čítať zoznamy a príležitosti, pridávať a meniť priania, rezervovať, zrušiť rezerváciu, označiť ako prijaté", "Pracovať s obrázkami; mazať, ak nie je povolené. Prekvapenia zostávajú skryté pred majiteľom zoznamu ako v aplikácii"],
+          ["Financie", "Len ak je zaškrtnuté: čítať účty, kategórie, opakované položky a prehľad, pridať a zmeniť transakciu", "Importovať bankové súbory, meniť rozpočty, kategórie či pravidlá opakovania, spracovať účty"],
+          ["Zdravie", "Len ak je zaškrtnuté: čítať osoby, záznamy a kartu pre núdzové situácie, pridať a zmeniť alergie, lieky, očkovania a návštevy, čítať text dokumentov, ak je zaškrtnuté Dokumenty", "Čokoľvek mazať, nahrávať súbory, spúšťať AI, potvrdzovať výsledky či udeľovať súhlasy"]
+        ] },
+        { "type": "list", "items": [
+          "Niektoré veci sú dostupné len programom, ktoré používajú REST API (pozri [API prístup](api-access#using-the-api)), nikdy asistentovi: súbory a fotky, nahrávanie, AI behy, importy a viackrokoví sprievodcovia, mazanie zdravotných údajov a kroky potvrdenia či súhlasu.",
+          "Zdieľanie a správa sú len v aplikácii.",
+          "Asistent nemôže poslať nákupný zoznam e-mailom. Program cez API môže a vtedy sa používa rovnaký hodinový a denný limit e-mailov so zoznamom ako v aplikácii: počítajú sa spolu."
+        ] }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Bezpečné používanie",
+      "blocks": [
+        { "type": "list", "items": [
+          "Mazanie a zmeny peňazí sú chránené pred náhodným zopakovaním: ak asistent pošle tú istú akciu dvakrát, vykoná sa len raz.",
+          "Všetko, čo asistent urobí, sa zapíše do Záznamu auditu ako akcia jeho člena cez asistenta. Obsah záznamov sa nikdy nezapisuje.",
+          "Asistent má rovnaké limity volaní ako API, takže aplikáciu nemôže zahltiť.",
+          "Asistentovi dajte len to, čo potrebuje. Zdravie, Financie a mazanie nechajte vypnuté, ak ich nepotrebujete, kvôli prompt injection (pozri upozornenie vyššie).",
+          "Ak si pripojením nie ste istí, odpojte ho. Nič nestratíte: kedykoľvek sa môžete pripojiť znova."
+        ] }
+      ]
+    },
+    {
+      "id": "disconnect",
+      "title": "Odpojenie a čo asistenta zastaví",
+      "blocks": [
+        { "type": "steps", "title": "Kam kliknúť", "items": [
+          "Otvorte [Nastavenia > Pripojené aplikácie](/settings/connected-apps).",
+          "Nájdite asistenta v zozname. Zobrazuje, čo smie a kedy bol naposledy použitý.",
+          "Stlačte **Odpojiť** a potvrďte tlačidlom **Odpojiť asistenta**."
+        ] },
+        { "type": "p", "text": "Súhlas môžete takto odvolať kedykoľvek. Asistent okamžite prestane fungovať. Odpojené pripojenia zostanú v zozname asi 30 dní." },
+        { "type": "list", "items": [
+          "Správca vidí pripojenia všetkých členov a môže použiť **Odpojiť všetkých asistentov**. Osobné tokeny API sa ho netýkajú.",
+          "**Odpojiť všetko** v [API prístupe](api-access#list-revoke) odpojí aj asistentov.",
+          "Asistent sa tiež okamžite zastaví, keď vám správca odoberie prístup cez API, keď je vypnutý prepínač API (hlavný vypínač **API prístup** alebo **AI asistenti (prístup cez API)** v oprávneniach), keď sa už nemôžete prihlásiť, alebo keď stratíte prístup k časti aplikácie (vtedy stratí len túto časť).",
+          "Ak sa starý token pripojenia použije druhýkrát po tom, čo bol obnovený, rodinný pomocník to pripojenie z opatrnosti odpojí."
+        ] }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Ak niečo nefunguje",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Asistent hlási, že relácia vypršala, alebo žiada prihlásenie**: pripojenie bolo odpojené alebo vypršalo. V asistentovi konektor odstráňte a pripojte ho znova.",
+          "**Stránka hovorí, aby ste sa opýtali správcu**: nemáte oprávnenie AI asistenti (prístup cez API). Požiadajte správcu, aby ho pridelil v Nastavenia > Členovia.",
+          "**Chýba nástroj alebo časť**: nebola zaškrtnutá na obrazovke súhlasu, alebo k nej nemáte v aplikácii prístup. Pripojte sa znova a zaškrtnite ju, ak ju chcete.",
+          "**Potvrdenie totožnosti sa stále objavuje**: je potrebné pre Financie, Zdravie a mazanie. Potvrďte heslom alebo kódom.",
+          "**Prihlásenie cez Google v aplikácii asistenta zlyháva**: použite e-mail a heslo, alebo otvorte pripojenie v Safari či Chrome."
+        ] }
+      ]
+    }
+  ]
+}

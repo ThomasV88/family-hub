@@ -5,6 +5,7 @@ use App\Models\WishlistManager;
 use Database\Seeders\StagingSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 beforeEach(function () {
     $this->originalEnv = app()->environment();
@@ -103,4 +104,18 @@ it('treats a child with one synthetic and one real manager as real', function ()
     WishlistManager::factory()->create(['owner_id' => $child->id, 'manager_id' => User::factory()->create(['email' => 'real@gmail.example'])->id]);
 
     $this->artisan('staging:audit')->expectsOutputToContain('non-synthetic users')->assertExitCode(1);
+});
+
+it('accepts a Passport token of a deleted synthetic user (reseed) and fails one of a real user', function () {
+    $row = fn (int $userId) => DB::table('oauth_access_tokens')->insert([
+        'id' => bin2hex(random_bytes(16)), 'user_id' => $userId, 'client_id' => (string) Str::uuid(),
+        'name' => 'smoke', 'scopes' => '[]', 'revoked' => false, 'created_at' => now(), 'updated_at' => now(), 'expires_at' => now()->addDay(),
+    ]);
+
+    $row(999999);
+    $this->artisan('staging:audit')->assertExitCode(0);
+
+    $real = User::factory()->create(['email' => 'real@example.com']);
+    $row($real->id);
+    $this->artisan('staging:audit')->assertExitCode(1);
 });

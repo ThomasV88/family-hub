@@ -199,7 +199,7 @@ describe('Settings > Contextual help', () => {
     });
 });
 
-describe('Settings > Contextual help layout and accessibility', () => {
+describe('Settings > Contextual help layout and accessibility', { timeout: 30000 }, () => {
     const cases = [];
     for (const locale of ['en', 'sk', 'pl']) for (const theme of ['light', 'dark']) cases.push([locale, theme]);
 

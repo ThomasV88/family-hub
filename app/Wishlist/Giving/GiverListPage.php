@@ -29,18 +29,40 @@ final class GiverListPage
 
     public function render(User $owner, User $viewer, Request $request): Response
     {
+        return Inertia::render('Wishlist/Index', $this->propsFor($owner, $viewer, ['wish' => $request->query('wish')]));
+    }
+
+    /**
+     * Request-free giver props (options as in ListPage::propsFor). Fail-closed for recipient-side viewers.
+     *
+     * @param  array{wish?: mixed}  $options
+     * @return array<string, mixed>
+     */
+    public function propsFor(User $owner, User $viewer, array $options = []): array
+    {
         $this->guard->assertGiver(ViewerContext::for($viewer), $owner->id);
 
-        return Inertia::render('Wishlist/Index', $this->decorate($this->catalog->props($owner, $viewer, $request), $viewer));
+        return $this->decorate($this->catalog->propsFor($owner, $viewer, $options), $viewer);
     }
 
     /** Group list for a viewer on the giver side: gifts-mode non-members, and members of a shared-mode list. */
     public function renderGroup(WishlistGroup $group, User $viewer, Request $request): Response
     {
+        return Inertia::render('Wishlist/Index', $this->groupPropsFor($group, $viewer, ['wish' => $request->query('wish')]));
+    }
+
+    /**
+     * Request-free giver props of a group list.
+     *
+     * @param  array{wish?: mixed}  $options
+     * @return array<string, mixed>
+     */
+    public function groupPropsFor(WishlistGroup $group, User $viewer, array $options = []): array
+    {
         abort_unless($this->groups->isGiverSide($viewer, $group), 403);
         $this->guard->assertGiverOfWish(ViewerContext::for($viewer), (new Wish)->forceFill(['group_id' => $group->id]));
 
-        return Inertia::render('Wishlist/Index', $this->decorate($this->catalog->groupProps($group, $viewer, $request), $viewer));
+        return $this->decorate($this->catalog->groupPropsFor($group, $viewer, $options), $viewer);
     }
 
     /**

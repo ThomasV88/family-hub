@@ -36,6 +36,17 @@ final class ListPage
      */
     public function props(User $owner, User $viewer, Request $request): array
     {
+        return $this->propsFor($owner, $viewer, ['wish' => $request->query('wish')]);
+    }
+
+    /**
+     * Request-free props. Options: `wish` (the requested selection: null, 'new' or a numeric string).
+     *
+     * @param  array{wish?: mixed}  $options
+     * @return array<string, mixed>
+     */
+    public function propsFor(User $owner, User $viewer, array $options = []): array
+    {
         $context = ViewerContext::for($viewer);
         $recipient = $context->isRecipientSideOf($owner->id);
         $canEdit = $this->access->canEditList($viewer, $owner->id);
@@ -68,7 +79,7 @@ final class ListPage
         return [
             'members' => $this->members->forViewer($viewer),
             'list' => $list,
-            'selected' => $this->selected($request->query('wish'), $canEdit, $visible),
+            'selected' => $this->selected($options['wish'] ?? null, $canEdit, $visible),
         ];
     }
 
@@ -84,6 +95,17 @@ final class ListPage
      * @return array<string, mixed>
      */
     public function groupProps(WishlistGroup $group, User $viewer, Request $request): array
+    {
+        return $this->groupPropsFor($group, $viewer, ['wish' => $request->query('wish')]);
+    }
+
+    /**
+     * Request-free group props. Options: `wish`, as in propsFor().
+     *
+     * @param  array{wish?: mixed}  $options
+     * @return array<string, mixed>
+     */
+    public function groupPropsFor(WishlistGroup $group, User $viewer, array $options = []): array
     {
         $isMember = $this->groups->isMember($viewer, $group);
         $canEdit = $this->groups->canManage($viewer, $group);
@@ -125,7 +147,7 @@ final class ListPage
         return [
             'members' => $this->members->forViewer($viewer),
             'list' => $list,
-            'selected' => $this->selected($request->query('wish'), $canEdit, $visible),
+            'selected' => $this->selected($options['wish'] ?? null, $canEdit, $visible),
         ];
     }
 

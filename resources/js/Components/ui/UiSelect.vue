@@ -30,7 +30,7 @@ defineExpose({ focus: () => el.value?.focus() });
             @change="$emit('update:modelValue', $event.target.value)"
         >
             <slot>
-                <option v-for="option in options" :key="option.value" :value="option.value">{{ option.label }}</option>
+                <option v-for="option in options" :key="option.value" :value="option.value" :disabled="option.disabled || undefined">{{ option.label }}</option>
             </slot>
         </select>
         <ChevronDown :size="20" :stroke-width="1.75" aria-hidden="true" class="ui-select__chevron" />

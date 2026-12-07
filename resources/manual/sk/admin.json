@@ -11,7 +11,7 @@
       "id": "where",
       "title": "Kde sú nastavenia správcu",
       "blocks": [
-        { "type": "p", "text": "Otvorte ponuku účtu a vyberte **Nastavenia**. Ako správca vidíte tieto časti: **Členovia a prístup**, **Záznam aktivity**, **Finančné účty**, **Volania AI**, **Agenti AI**, **Oznámenia**, **Zabezpečenie** a **Vzhľad a jazyk**." },
+        { "type": "p", "text": "Otvorte ponuku účtu a vyberte **Nastavenia**. Ako správca vidíte tieto časti: **Členovia a prístup**, **Záznam aktivity**, **Finančné účty**, **Volania AI**, **Agenti AI**, **API prístup**, **Oznámenia**, **Zabezpečenie** a **Vzhľad a jazyk**." },
         { "type": "warning", "text": "To, že ste správca, vám nedáva prístup k Zdraviu ani Financiám. Tie treba udeliť zámerne, ako každému inému členovi." }
       ]
     },
@@ -90,7 +90,9 @@
           "**Starý rodič**: Úlohy, Wishlist, Nákupy a Receptár: úpravy. Financie a Zdravie: žiadny.",
           "**Hosť**: Úlohy, Nákupy a Receptár: len čítanie. Všetko ostatné: žiadny."
         ] },
-        { "type": "p", "text": "Karta **Matica oprávnení** ukazuje všetkých členov a moduly v jednej tabuľke, takže môžete skontrolovať všetkých naraz. Zdravie a Financie sú predvolene obmedzené. Nastavenia sú len pre správcov. Recepty sú súkromné alebo zdieľané ich autorom a správca nemá výnimku: správca vidí recept len vtedy, keď ho autor zdieľal." }
+        { "type": "p", "text": "Karta **Matica oprávnení** ukazuje všetkých členov a moduly v jednej tabuľke, takže môžete skontrolovať všetkých naraz. Zdravie a Financie sú predvolene obmedzené. Nastavenia sú len pre správcov. Recepty sú súkromné alebo zdieľané ich autorom a správca nemá výnimku: správca vidí recept len vtedy, keď ho autor zdieľal." },
+        { "type": "p", "text": "Prepínač **AI asistenti (prístup cez API)** pod modulmi umožní tomuto členovi pripojiť k svojmu účtu AI asistentov, napríklad Claude alebo ChatGPT. Predvolene je vypnutý a predvoľba ho nikdy nezapne ani nevypne. Správcovia ho majú vždy, preto je zapnutý a nedá sa zmeniť. Dieťa bez prihlásenia ho nemá." },
+        { "type": "p", "text": "Prepínač sa uloží tlačidlom **Uložiť oprávnenia**. Jeho vypnutím sa všetci asistenti tohto člena okamžite odpoja. Čo člen robí potom, opisuje návod na pripojenie asistentov." }
       ]
     },
     {
@@ -138,7 +140,7 @@
       "id": "audit-log",
       "title": "Záznam aktivity",
       "blocks": [
-        { "type": "p", "text": "[Nastavenia > Záznam aktivity](/settings/audit) zapisuje, kto čo urobil a kedy: prihlásenia, pozvánky, zmeny oprávnení, zmeny zabezpečenia a prístup k údajom v Zdraví a Financiách. Nikdy nezapisuje obsah žiadneho záznamu. Záznamy sa uchovávajú 2 roky." },
+        { "type": "p", "text": "[Nastavenia > Záznam aktivity](/settings/audit) zapisuje, kto čo urobil a kedy: prihlásenia, pozvánky, zmeny oprávnení, zmeny zabezpečenia a prístup k údajom v Zdraví a Financiách. Nikdy nezapisuje obsah žiadneho záznamu. Záznamy sa uchovávajú 2 roky, volania API 1 rok. Zapisujú sa aj volania cez API token, s tokenom a akciou (pozrite [API prístup](api-access#audit))." },
         { "type": "p", "text": "Použite filtre **Člen**, **Typ udalosti** a dátumy a stlačte **Použiť filtre**. Hodí sa na otázky ako kto zmenil oprávnenie alebo kto otvoril záznam." }
       ]
     },

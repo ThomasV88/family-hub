@@ -1,153 +1,50 @@
-# Project Research Summary
+# Project Research Summary: FamilyHUB v1.2 (API + MCP server, issue #30)
 
-**Project:** Family Hub
-**Domain:** Self-hosted multi-module family organization PWA (to-do, wishlist, finance, medical records, subscription-based AI OCR)
-**Researched:** 2026-11-12
-**Confidence:** MEDIUM
+**Researched:** 2026-12-03. **Confidence:** MEDIUM-HIGH. Repo integration points were read from the code; Passport and laravel/mcp behaviour is from docs and not yet run (phase 2 spikes). Details: STACK.md, FEATURES.md, ARCHITECTURE.md, PITFALLS.md in this folder.
 
-## Executive Summary
+## Executive summary
 
-Family Hub is a modular-monolith PWA for a family of roughly 5-30 users on one VPS, in SK/PL/EN. Its core value is server-enforced privacy: per-module none/view/edit grants, per-subject medical access, per-account finance visibility, and gift reservations hidden from the recipient.
+v1.2 exposes every module (to-do, wishlist, shopping, recipes, finance, health) to AI agents through a REST API and a remote MCP server hosted inside the existing Laravel app. Build one **capability layer** with two thin transports (REST, MCP) and one auth model. Both transports call the same service and Query classes the web UI uses. A single runner enforces: effective right = token scope AND live `AccessGate` level AND record-level visibility. Tokens carry scopes only, never permission levels, so a demotion in the UI narrows every token at once.
 
-The recommended build is one TypeScript codebase on Node 24 with two entrypoints (web and worker): Next.js 16, Drizzle, Better Auth, next-intl, zod and pg-boss. Postgres is both datastore and job queue, so there is no Redis. A single deny-by-default authorization layer sits under all modules. PHP is rejected because supervising multi-minute CLI children with retries and quota cooldown needs a long-lived worker, not request-scoped exec.
+- **Auth:** Laravel Passport 13 (JWT access tokens + DB revocation check on every request, auth code + PKCE S256, rotating refresh tokens). Default 1-year access TTL must be overridden (about 1 h in prod, 2 min on staging to force refresh during acceptance).
+- **MCP:** `laravel/mcp` ^1.3, stateless JSON over POST (no SSE: php-fpm has 4 children), 405 on GET. Exactly two new packages: `laravel/passport ^13.12`, `laravel/mcp ^1.3`.
+- **Capability registry:** one definition generates REST routes, MCP tools, OpenAPI and the consent scope list. The existing `EndpointMatrix` becomes a parity test enforcing the standing rule "every app change surfaces in API and MCP".
+- **Scopes:** `<module>:read|write` (+ delete as a separate per-token grant). Health and finance are opt-in at consent and hidden from `tools/list` unless granted.
+- **Main package gap (phase 2, highest risk):** laravel/mcp's OAuth layer only grants `mcp:use`; per-module scopes, scope-narrowing consent and a custom Inertia consent page are our own work.
 
-AI OCR verdict under the "subscriptions only, no per-token billing" rule:
+Top risks: data leaks through tool output (hidden wish reservations, private tasks, unpermitted finance accounts, health subjects); prompt injection through stored text while health/finance scope is held; token theft and fake revocation; consent/redirect/DCR abuse; connector quirks that pass MCP Inspector but fail on a real phone (real-iPhone acceptance is the exit gate).
 
-- **Codex CLI** (ChatGPT plan): INCLUDE, primary. Best documented headless path (`codex exec`, `--output-schema`, images via `-i`; PDFs rasterized with `pdftoppm`).
-- **GitHub Copilot CLI**: INCLUDE, fallback. No schema enforcement, so zod validate-and-repair loop; set "Additional usage" budget to $0.
-- **Claude Code CLI**: EXCLUDE from v1 on terms-of-service grounds (Anthropic forbids routing requests through plan credentials on behalf of users and storing credentials). Technically workable.
-- **Antigravity CLI**: EXCLUDE from v1 (terms ban third-party tool access, headless image input undocumented, stdout-in-pipe bug).
-- A provider-adapter interface keeps excluded providers addable later.
-- CLI login is done once on the host/worker (`docker compose exec worker codex login --device-auth`). The app does NOT store subscription tokens. This **supersedes ARCHITECTURE.md's encrypted credential vault (Pattern 7) and its four-adapter plan**, and narrows the PROJECT.md wish for "tokens configured in app settings" (settings show provider/model selection and auth health only).
+## Owner decisions (all resolved, 2026-12-03)
 
-## Key Findings
+Locked earlier: all modules incl. health and finance; tokens bound to a user + scopes; health/finance scopes opt-in; same-domain hosting; first client ChatGPT (iPhone) then Claude; three phases.
 
-### Recommended Stack
+Resolved in this session:
 
-> **Superseded by owner decision (2026-11-12):** the application stack is Laravel (PHP) + Inertia/Vue + PostgreSQL with a Postgres-backed queue, Fortify + Socialite and a custom policy layer. The TypeScript recommendation below is kept as research history. The AI provider verdicts above still hold. Since the worker is PHP, run CLI jobs through a dedicated queue worker container with long timeouts and `Symfony Process`; never exec CLIs inside a web request.
+| # | Decision | Owner answer |
+|---|---|---|
+| 1 | Child accounts and tokens | Only parents and the admin may create tokens or connect AI clients. |
+| 2/3 | What an AI client may do in Health | Everything: read, write, and original documents/images. Record as `health:read`, `health:write` and a separate opt-in `health:documents`, all off by default and granted explicitly. Researchers' recommendation (text/fields only, read-only) was NOT adopted; the safeguards (opt-in, audit, kill switch, short sensitive-token handling) stay. |
+| 5 | Never exposed | Share-link creation/revocation; member, permission, settings and token administration. AI extraction runs are NOT excluded, but must be rate-limited per token so the subscription budget is protected. |
+| 6 | Deletion | Not available by default. The owner enables it per token (separate `delete` grant chosen when the token is created). |
+| 7 | Personal token lifetime | Chosen per token at creation: 30 days, 90 days, 1 year or unlimited. UI warns when a token with health/finance scope is unlimited. |
 
-TypeScript on Node 24 LTS (TS pinned to 5.9 until ecosystem compatibility with 7.x is verified), Next.js 16.4 / React 19.3 / Tailwind 4 / shadcn/ui, PostgreSQL 17 with Drizzle ORM, pg-boss 12 for jobs and cron, Better Auth 1.7 (email+password and Google), next-intl 4.15, zod 4.6, execa 10 for subprocesses. Docker Compose with `web`, `worker`, `postgres` and an nginx joined to the existing `edge` network.
+Still open (default chosen by the orchestrator, revisit in phase 1 planning): token holder's health visibility (default: own records plus members the user may view in the UI, audited by subject); PATs with sensitive scopes (default: allowed only with re-auth and an explicit opt-in); family-admin kill switch for all or sensitive-only API access (default: yes); client registration strategy (pre-registered vs DCR; decided by the phase 2 spike).
 
-**Core technologies:**
-- Next.js + React: web app and PWA shell — one codebase, SSR, good i18n support
-- PostgreSQL + Drizzle: data and relations — also queue backend via pg-boss (`SKIP LOCKED`)
-- pg-boss: background jobs, recurring schedules — avoids Redis
-- Better Auth: accounts, Google sign-in, sessions — permissions kept custom (`module_permissions` + `requireAccess()`), CASL not used
-- next-intl + ICU: SK/PL/EN with correct plurals
-- execa + Codex/Copilot CLIs in a locked-down worker container: AI OCR from subscriptions
-- Serwist (fallback: minimal hand-written service worker), web-push, nodemailer via existing Stalwart SMTP, rrule, Recharts, papaparse, cheerio, sharp, file-type, poppler
+## Implications for the roadmap
 
-### Expected Features
+**Phase 17: REST API + tokens.** Capability skeleton + `ApiParity` tripwire with the full initial exclusion list first; Passport core, `api_grants` consent ledger, sessionless `api` group, per-token throttles, audit events; modules in rising sensitivity (Todo, Shopping, Recipes, Wishlist, Finance, Health); Settings > API access (create/list/revoke tokens, sensitive opt-in, lifetime choice, delete grant, kill switch); manual and help in en/sk/pl. Needs a narrow Passport 13 install spike at the start.
 
-**Must have (table stakes):**
-- Invite-only accounts, Google sign-in, per-module per-member permissions with presets (Parent, Teen, Grandparent, Guest)
-- To-do: assignment, due dates, recurrence, personal and shared tasks, reminders
-- Wishlist: multiple URLs, price, notes, og:image auto-fetch with manual fallback, reservation hidden from recipient, occasions and name days
-- Finance: manual ledger, categories, budgets, charts, CSV bank import (CP1250, decimal comma, per-bank profiles, dedup), recurring-expense tracking
-- Medical: visits, meds/allergies, vaccinations, documents/photos, specialty taxonomy, per-subject access, export by specialty and AI-friendly export
-- SK/PL/EN UI, PWA on phone/desktop/iPad
+**Phase 18: MCP server + OAuth.** Timeboxed spikes first (registry-generated tools in laravel/mcp, consent-time scope narrowing, client registration per platform, Passport specifics, current ChatGPT/Claude connector docs, edge checks). Then `routes/oauth.php`, consent page (per-module toggles, health/finance unticked, redirect host shown, re-auth, email on grant), discovery metadata, `/mcp` (initialize, notifications/initialized, tools/list filtered by scope, tools/call through the runner), ops (Cloudflare WAF skip rule for `/mcp`, `/oauth/*`, `/.well-known/*` set by the owner in the dashboard; nginx smoke test), staging deploy. Research flag: needs deeper research during planning.
 
-**Should have (competitive):**
-- Recurring-expense expected-vs-actual matching and upcoming-bills view
-- AI OCR into structured proposals with human review, bulk re-generation, multi-agent routing with quota fallback
-- Per-account finance visibility, per-subject medical grants
+**Phase 19: Acceptance + docs.** Real-device acceptance on staging (ChatGPT iPhone first, then Claude): add connector, password/Google/TOTP login, consent with and without health scope, read and write tool, revoke then fail, forced refresh, installed-PWA interference; prompt tests per module in SK/PL/EN; prompt-injection red team; log grep for tokens/payloads; production rollout; docs (manual, connection guide, OpenAPI, ops runbook, data-protection note for owner review); CLAUDE.md standing rule wired to the parity test.
 
-**Defer (v2+):**
-- Emergency card, co-buying, rotating chores, TOTP/passkeys, multi-currency reporting
-- Anti-features (do not build): per-token AI APIs, silent auto-trust of AI output, live bank connections (PSD2), envelope budgeting, public share links, chat/social feed, diagnosis engines, native apps
+## Key findings by area
 
-### Architecture Approach
+- **Stack:** Passport (not Sanctum, no direct JWT libs, no Redis). laravel/mcp issues #112 (empty `redirect_uris`) and #92 (scope lost under `route:cache`) and the default `redirect_domains = '*'` must be handled. RFC 8707 `resource` is ignored by Passport (low risk with one resource server). Claude needs a 401 (not 200) to start auth, first `authorization_servers` entry only, form-encoded token endpoint, `invalid_grant` on dead refresh. Rate limits keyed by token id, not IP.
+- **Features:** intent-level snake_case tools, annotations on every tool, `outputSchema` + `structuredContent` + text, cursor pagination with hard caps, `whoami`, per-call audit, filtered `tools/list`, consent inside Fortify login with per-module toggles, Connected apps screen with immediate revocation. Never return IBANs, share-link secrets or tokens in URLs; no body logging on health/finance routes. Anti-features: 1:1 endpoint-to-tool mapping, generic `api_request` tool, money movement, admin tools, long-lived non-rotating bearer tokens. Aim for about 40-60 tools total and 15-25 visible to a default token (heuristic, LOW confidence).
+- **Architecture:** `app/Api/*` capability layer; handlers call services/Query classes only (arch test bans raw `Model::query()`); extract Todo and Wishlist inline queries first; `EnsureCapabilityBound` replaces web-only `EnsureRouteDeclaresAccess`; audit row written before the handler, fail-closed; edge needs no change; stateless `/mcp`.
+- **Pitfalls (22):** central gate + allowlisted Resources + 404 for hidden records; role x scope x module contract matrix; static tool descriptions with a `tools/list` snapshot test; delimited free-text and stripped markdown images/links; rotating refresh with reuse detection and a short grace window; exact-match redirect URIs, S256 only; `frame-ancestors 'none'` on consent; content-free audit log; service worker must not touch `/api`, `/mcp`, `/oauth`, `/.well-known`; run the OAuth suite with cached routes/config; GDPR Art. 9 wording for health data going to AI providers (owner review).
 
-Modular monolith plus a separate worker container from the same codebase; app and worker communicate only through DB tables. One deny-by-default policy engine with (member, module) grants and row rules (reservation hiding, medical subject scoping, files/exports inheriting parent policy); repositories take the principal so forgotten checks fail closed. Postgres job table with per-agent concurrency of 1; adapters map vendor failures to a shared taxonomy (quota, auth expired, transient, bad output, timeout), with a router doing cooldowns, fallback or `waiting_for_quota`. AI output is validated against versioned JSON Schema and stored as `proposed` with provenance until a human applies it. PWA caches shell and i18n only; no medical/finance data in the service worker.
+## Gaps
 
-**Major components:**
-1. Web app (Next.js) — UI and API behind the policy layer
-2. Policy/authorization core — grants, subjects, audit log
-3. Postgres — data, jobs, schedules
-4. Worker — AI jobs, link-preview fetch, notifications, recurrence materialization
-5. Agent adapters and router — Codex, Copilot (others later)
-6. Upload pipeline and notification outbox — shared services
-
-### Critical Pitfalls
-
-1. **Permission leaks** — one policy layer, subject-aware data model decided early, role x endpoint test matrix in CI
-2. **Reservation secrecy leaks** — separate reservation table and recipient-scoped serializers; no counts/badges/notifications for the recipient
-3. **Medical data sent to third-party AI** — per-document consent, per-subject AI consent flag (default off), AI call log, output always a reviewable draft
-4. **Prompt injection / runaway CLI processes** — separate low-privilege worker, read-only sandbox, no network/MCP tools, timeouts, closed stdin; never set `*_API_KEY` in the worker (CLIs would bill per token)
-5. **Retrofit-costly basics** — ICU plurals for SK/PL, RRULE recurrence with DST and month-end, integer money with currency, SSRF-hardened fetching, iOS PWA limits
-
-## Implications for Roadmap
-
-Suggested phase structure (10 phases; user chose fine granularity):
-
-### Phase 1: Foundation and Infrastructure
-**Rationale:** Cross-cutting basics are costly to retrofit.
-**Delivers:** Compose and edge wiring, CI, DB migrations, next-intl with CI lint, PWA shell, encrypted backups with tested restore, synthetic staging data, Money/Clock helpers.
-**Avoids:** i18n, money, backup/privacy pitfalls.
-
-### Phase 2: Identity and Authorization Core
-**Rationale:** Must precede every data module.
-**Delivers:** Invite-only registration, Google linked by verified `sub`, grants matrix with presets, policy engine, audit log, session revocation, authz test harness; subject/account model decided here.
-**Avoids:** Permission leaks.
-
-### Phase 3: To-Do
-**Rationale:** Owner's first module; builds the recurrence engine reused later.
-**Delivers:** Tasks, assignment, due dates, recurrence (RRULE, schedule vs after-completion, rolling window), reminders (email baseline).
-**Avoids:** Recurrence/DST pitfalls.
-
-### Phase 4: Shared Services
-**Rationale:** Needed by wishlist, finance and medical (can fold into Phase 5).
-**Delivers:** Private upload pipeline, notification outbox, SSRF-hardened fetcher.
-
-### Phase 5: Wishlist
-**Delivers:** Wishes with multiple URLs, og:image fetch job, reservation hiding, occasions and SK/PL name days, giver-only reminders.
-**Avoids:** Reservation leaks, SSRF.
-
-### Phase 6: Finance
-**Delivers:** Ledger with integer money, per-account visibility, budgets and charts, CSV import with per-bank profiles and dedup/undo, recurring expense templates with expected-vs-actual matching.
-
-### Phase 7: Medical Records (manual)
-**Delivers:** Person profiles (subject is not a user), specialty taxonomy, per-subject grants, documents, exports by specialty and AI-friendly, per-subject AI consent flag. Fully usable without AI.
-
-### Phase 8: AI Platform
-**Rationale:** Riskiest dependency; start with a hands-on spike on real CLIs.
-**Delivers:** pg-boss queue, locked-down worker, Codex adapter end to end, zod validation, proposed/applied/rejected extraction states, side-by-side review UI, AI call log, auth probe.
-
-### Phase 9: Multi-Agent, Quota and Bulk Re-generation
-**Delivers:** Copilot adapter, router and error taxonomy, `waiting_for_quota`, bulk batch with dry-run and daily cap that never overwrites applied data, golden-set regression.
-
-### Phase 10: Hardening and v1.x extras
-**Delivers:** Audit-log UI, emergency card, optional TOTP/passkeys, re-auth for health/finance after idle.
-
-### Research Flags
-- **Phase 8:** spike for exit codes, limit text, token lifetime, plan data-use settings
-- **Phase 9:** Copilot terms and quota fixtures
-- **Phase 6:** collect real SK/PL bank CSV samples first
-- **Phases 1 and 3:** iOS PWA push/OAuth/invite flow on physical devices; Serwist vs Turbopack
-- **Phase 7:** GDPR household exemption and children's data
-- **Phase 5:** name-day dataset source and licence
-
-## Confidence Assessment
-
-| Area | Confidence | Notes |
-|------|------------|-------|
-| Stack | MEDIUM | Versions and vendor docs checked, framework fit not verified against Context7 |
-| Features | MEDIUM | No live competitor check |
-| Architecture | MEDIUM | Patterns standard, not verified against live docs |
-| Pitfalls | MEDIUM | Security/money/dates solid; AI-CLI terms and quota behaviour rest on secondary sources (LOW-MEDIUM) |
-
-**Overall confidence:** MEDIUM
-
-### Gaps to Address
-- CLI exit codes, limit text and auth-failure behaviour are undocumented; `codex exec` can exit 0 with no response, so only valid non-empty zod-valid output counts as success
-- Codex refresh-token lifetime and `auth.json` refresh race unknown
-- ChatGPT/Codex shared allowance and Copilot AUP "bulk automation" wording
-- Per-plan training and retention settings for consumer plans
-- TS 7, Better Auth, zod 4 helpers, Serwist compatibility
-- Real bank CSV samples and name-day datasets needed from the owner
-- Stalwart SPF/DKIM/DMARC deliverability for reminder emails
-- Multi-currency deferred: per-account currency and per-currency reports only
-
----
-*Research completed: 2026-11-12*
-*Ready for roadmap: yes*
+Passport and laravel/mcp runtime behaviour; client registration reality for ChatGPT and Claude; access-token TTL (1 h vs 10-15 min); Cloudflare behaviour toward connector traffic (owner dashboard action); tool-count and response-size thresholds; whether modules already soft-delete; plan eligibility for ChatGPT developer mode and Claude custom connectors on the owner's plans; Google sign-in inside embedded webviews; GDPR/household wording; audit prune policy for new API-call rows.

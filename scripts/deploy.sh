@@ -248,6 +248,13 @@ main() {
     err "WARNING: help:sync failed; the app shows the default help texts until the next successful sync."
   fi
 
+  # REST API (Phase 17): the personal access client that signs API tokens. Idempotent; prints the client id, never a secret.
+  # The signing keys are an owner-provided secret mount (secrets/passport); without them the app runs and only token minting fails.
+  log "Ensuring the API personal access client"
+  if ! dc run --rm --no-deps -T app php artisan api:ensure-client; then
+    err "WARNING: api:ensure-client failed; API tokens cannot be created until the next successful deploy."
+  fi
+
   if [ "$reseed" = 1 ]; then
     log "Staging reseed"
     if ! dc run --rm --no-deps -T app php artisan staging:seed --force; then

@@ -49,6 +49,13 @@
       "blocks": [
         { "type": "p", "text": "Zdjęcie profilowe każdego członka widzi przy imieniu każdy zalogowany członek, który może otworzyć dowolną część aplikacji. Widzi je też administrator. Zalogowane konto bez żadnego dostępu go nie widzi. Zdjęcia są przechowywane prywatnie i nigdy pod publicznym adresem: otworzyć je może tylko zalogowany członek. Ty decydujesz: usuń zdjęcie w [Ustawieniach profilu](/profile), a zamiast niego pojawi się inicjał." }
       ]
+    },
+    {
+      "id": "api-tokens",
+      "title": "Token widzi dokładnie to, co może jego właściciel",
+      "blocks": [
+        { "type": "p", "text": "Token API (patrz [Dostęp do API](api-access#what)) działa jako członek, dla którego został utworzony, i widzi dokładnie to, co ten członek może widzieć w aplikacji, nigdy więcej. Zdrowie i Finanse są uwzględnione tylko wtedy, gdy ich pola były zaznaczone przy tworzeniu tokenu, a ten członek ma do nich osobiście dostęp. Zasady, na przykład ukrycie rezerwacji życzenia przed właścicielem listy, obowiązują także token. Asystent AI podłączony zgodnie z [Podłączanie asystenta AI](connected-apps#what) działa tak samo: widzi tylko to, co członek widzi w aplikacji, **i** tylko to, co zaznaczono na ekranie zgody. Zdrowie i Finanse to osobne pola i są domyślnie wyłączone, a usuwanie to osobna zgoda. Asystenta można w dowolnej chwili odłączyć w Ustawienia > Połączone aplikacje." }
+      ]
     }
   ]
 }

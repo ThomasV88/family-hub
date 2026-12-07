@@ -1,0 +1,133 @@
+{
+  "id": "api-access",
+  "category": "admin",
+  "order": 81,
+  "title": "API prístup",
+  "summary": "Osobné tokeny, ktoré umožnia skriptu alebo inému programu používať rodinného pomocníka za vás: ako ich vytvoriť, obmedziť a zrušiť.",
+  "adminOnly": true,
+  "covers": ["settings:api_access"],
+  "sections": [
+    {
+      "id": "what",
+      "title": "Čo je token",
+      "blocks": [
+        { "type": "p", "text": "Osobný token je dlhý tajný text, ktorý umožní skriptu alebo inému programu používať rodinného pomocníka **ako vy**, bez vášho hesla. Hodí sa napríklad pre skript domácej automatizácie, ktorý pridáva položky do nákupu." },
+        { "type": "list", "items": [
+          "Tokeny vytvára a spravuje iba správca, v [Nastavenia > API prístup](/settings/api-access).",
+          "Token koná ako jeden člen (predvolene vy) a nikdy nemôže viac, než môže **tento člen** v aplikácii. Rola správcu sama o sebe nedáva prístup k žiadnemu modulu, takže token môže používať iba moduly, ku ktorým jeho člen má prístup. Stránka pri každom module ukazuje prístup tohto člena a upozorní, keď modul nemá prístup alebo je len na čítanie.",
+          "Pre token platia rovnaké pravidlá ako v aplikácii: napríklad rezervácia želania zostane skrytá pred majiteľom zoznamu."
+        ] }
+      ]
+    },
+    {
+      "id": "create",
+      "title": "Vytvorenie tokenu",
+      "blocks": [
+        { "type": "steps", "title": "Kde kliknúť", "items": [
+          "Otvorte [Nastavenia > API prístup](/settings/api-access).",
+          "V časti **Vytvoriť token** napíšte **Názov tokenu**, napríklad \"Domáci skript\".",
+          "V poli **Token pre** vyberte, pre koho token je. Predvolene ste to vy. Členovia, ktorí sa nemôžu prihlásiť, token mať nemôžu.",
+          "Vyberte **Čo smie token robiť** a **Platnosť** (pozrite nasledujúce časti).",
+          "Stlačte **Vytvoriť token**. Ak vás aplikácia požiada o potvrdenie, že ste to vy, potvrďte a stlačte tlačidlo znova.",
+          "Token skopírujte cez **Kopírovať token**, bezpečne ho uložte a stlačte **Uložil som ho**."
+        ] },
+        { "type": "warning", "text": "Token sa zobrazí iba raz. Nedá sa zobraziť znova, ani vám. Ak ho stratíte, zrušte ho a vytvorte nový." },
+        { "type": "p", "text": "Vytvorenie tokenu vyžaduje nedávne potvrdenie vašej totožnosti. Dostanete aj e-mail, že token bol vytvorený, s menom člena, pre ktorého je, takže token vytvorený bez vášho vedomia nezostane nepovšimnutý." }
+      ]
+    },
+    {
+      "id": "scopes",
+      "title": "Čo smie token robiť",
+      "blocks": [
+        { "type": "p", "text": "Pri každom module (Úlohy, Nákupy, Recepty, Zoznam želaní) zaškrtnite **Čítanie**, aby token videl údaje, a **Zápis**, aby ich mohol vytvárať a meniť. Zoznam želaní a Recepty ponúkajú aj **Dokumenty**, kde ide o súbory." },
+        { "type": "list", "items": [
+          "**Citlivé údaje**: Financie a Zdravie sú súkromné, preto sú ich políčka **predvolene nezaškrtnuté**. Zaškrtnite ich, iba ak to token naozaj potrebuje. Zdravie má samostatné políčka **Čítanie**, **Zápis** a **Dokumenty**.",
+          "**Povoliť mazanie**: umožní tokenu mazať údaje v moduloch, do ktorých môže zapisovať. Vyžaduje políčko Zápis a predvolene je vypnuté.",
+          "Úroveň zobrazená pri každom oprávnení je úroveň vybraného člena. Token nikdy nedostane viac, a kontroluje sa to pri každom volaní. Zdravie a Financie stále potrebujú zaškrtnuté políčka.",
+          "Políčko, ktoré tento člen nemôže použiť (nemá k modulu prístup alebo ho len číta), je vysvetlené vedľa neho. Token nemôže získať prístup, ktorý jeho člen nemá."
+        ] },
+        { "type": "tip", "text": "Dajte tokenu iba to, čo jeho program potrebuje. Nákupný skript potrebuje Nákupy, nie Zdravie." }
+      ]
+    },
+    {
+      "id": "lifetime",
+      "title": "Ako dlho token platí",
+      "blocks": [
+        { "type": "p", "text": "Vyberte **Platnosť**: **30 dní**, **90 dní**, **1 rok** alebo **Bez obmedzenia**. Keď platnosť skončí, token prestane fungovať a program potrebuje nový." },
+        { "type": "warning", "text": "Token bez obmedzenia, ktorý sa dostane k Zdraviu alebo Financiám, nikdy nevyprší a zobrazí upozornenie. Pri všetkom citlivom radšej zvoľte kratšiu platnosť." }
+      ]
+    },
+    {
+      "id": "list-revoke",
+      "title": "Zoznam a zrušenie",
+      "blocks": [
+        { "type": "p", "text": "V časti **Tokeny** vidíte tokeny všetkých členov: člen, **Pre** koho je, kto ho **Vytvoril**, **Prístup**, **Platnosť**, **Vytvorený**, **Naposledy použitý** a **Vyprší**. Zrušené tokeny zostanú v zozname približne 30 dní." },
+        { "type": "list", "items": [
+          "**Zrušiť** okamžite zastaví jeden token. Programy, ktoré ho používajú, prestanú fungovať. Ktorýkoľvek správca môže zrušiť ktorýkoľvek token.",
+          "Keď správca stratí rolu správcu, všetky tokeny s ním spojené sa zrušia automaticky: tokeny, ktoré drží, aj tokeny, ktoré vytvoril pre iných členov.",
+          "**Odpojiť všetko** (v časti **Odpojiť všetko**) zruší všetky tokeny naraz. Použite to, ak máte podozrenie, že token unikol. Potvrďte tlačidlom **Zrušiť všetky tokeny**. Odpojí aj všetkých pripojených AI asistentov (pozri [Pripojenie AI asistenta](connected-apps#disconnect))."
+        ] }
+      ]
+    },
+    {
+      "id": "kill-switch",
+      "title": "Vypínač API",
+      "blocks": [
+        { "type": "p", "text": "V časti **API prístup** môžete prepnúť celé API pre všetky tokeny. Zmena sa prejaví pri ďalšom volaní." },
+        { "type": "list", "items": [
+          "**Zapnuté**: tokeny fungujú tak, ako boli vytvorené.",
+          "**Zdravie a financie vypnuté**: tokeny stále fungujú, ale nie pre Zdravie a Financie.",
+          "**Vypnuté**: nefunguje žiadny token, kým ho znova nezapnete."
+        ] },
+        { "type": "p", "text": "Vypínač platí aj pre pripojených AI asistentov: keď je **Vypnuté**, asistenti sa okamžite zastavia a pri **Zdravie a financie vypnuté** o tieto dve časti prídu." },
+        { "type": "p", "text": "Stlačte **Uložiť** a potvrďte. Zmena vypínača vyžaduje nedávne potvrdenie vašej totožnosti." }
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "Čo sa zaznamenáva",
+      "blocks": [
+        { "type": "p", "text": "Každé volanie API sa objaví v [Zázname aktivity](/settings/audit) s tokenom a akciou, rovnako ako úkon vykonaný v aplikácii. Pri tokene, ktorý pre člena vytvoril niekto iný, záznam uvádza aj jeho tvorcu. Zaznamená sa aj vytvorenie, zrušenie a prepnutie. Záznam aktivity nikdy nezaznamenáva obsah žiadneho záznamu. Záznamy o volaniach API sa uchovávajú 1 rok, ostatné 2 roky." }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Bezpečné nakladanie s tokenmi",
+      "blocks": [
+        { "type": "list", "items": [
+          "S tokenom zaobchádzajte ako s heslom. Neposielajte ho v správe a nedávajte ho na verejné miesto.",
+          "Používajte krátku platnosť a len potrebný prístup.",
+          "Ak sa zariadenie alebo program stratí alebo unikne, hneď jeho token **Zrušiť**, alebo použite **Odpojiť všetko**.",
+          "Občas skontrolujte **Naposledy použitý** a zrušte tokeny, ktoré nikto nepoužíva."
+        ] }
+      ]
+    },
+    {
+      "id": "consent-actions",
+      "title": "Súhlasy cez token",
+      "blocks": [
+        { "type": "p", "text": "API môže potvrdzovať aj upozornenia a súhlasy, ktoré aplikácia od človeka vyžaduje: upozornenie o AI pri importe receptov, nastavenie **AI v Zdraví** pre osobu a upozornenia o AI v Zdraví a o rozpoznanom texte, ktoré sa potvrdzujú pred AI spracovaním alebo nahrávaním." },
+        { "type": "p", "text": "Tieto akcie sú **citlivé**. Každá sa zapíše do záznamu aktivity ako súhlas daný cez token, s tokenom a jeho členom." },
+        { "type": "warning", "text": "Upozornenie: AI asistent, ktorý číta nedôveryhodné stránky, správy alebo dokumenty, by sa mohol dať v nich ukrytým textom oklamať, aby tieto akcie zavolal. Zápisové políčka Receptov alebo Zdravia (vrátane Dokumentov) dávajte iba programom, ktorým dôverujete, a uprednostnite krátku platnosť." }
+      ]
+    },
+    {
+      "id": "using-the-api",
+      "title": "Volanie API",
+      "blocks": [
+        {"type": "p", "text": "API komunikuje iba v JSON. Základná adresa je `https://VAŠA-ADRESA/api/v1`. Token posielajte v hlavičke `Authorization: Bearer VÁŠ_TOKEN` pri každej požiadavke."},
+        {"type": "steps", "title": "Prvé volanie", "items": ["V [Nastavenia > API prístup](/settings/api-access) vytvorte token a skopírujte ho.", "Zavolajte `GET /api/v1/me` s touto hlavičkou. Potvrdí, že token funguje, a ukáže, čo môže v jednotlivých moduloch.", "Zavolajte zoznam, napríklad zoznam úloh, a prečítajte pole `data` v odpovedi."]},
+        {"type": "list", "items": ["**Stránkovanie**: zoznamy prijímajú `limit` (1 až 100, predvolene 25) a `cursor`. Ak odpoveď obsahuje `next_cursor`, pošlite ho ako `cursor` a dostanete ďalšiu stránku. Ak je prázdny, máte všetko.", "**Chyby**: odmietnuté volanie vráti `{\"error\": {\"code\": ..., \"message\": ...}}`. Kódy: `unauthenticated` (401, token chýba, je zlý, vypršal alebo bol zrušený), `forbidden` (403, token alebo vy to nesmiete), `api_disabled` a `api_sensitive_disabled` (403, správca vypol API alebo Zdravie a financie), `not_found` (404, použije sa aj vtedy, keď položku nesmiete vidieť), `validation_failed` (422, so zoznamom nesprávnych polí), `conflict` (409), `locked` (423) a `too_many_requests` (429).", "**Limity**: každý token smie 120 volaní za minútu, 60 za minútu pre Financie a Zdravie a 10 AI spracovaní za hodinu a 30 za deň. Po chybe 429 chvíľu počkajte a skúste znova.", "**Súbory**: obrázky (katalóg, obchody, želania, fotky receptov) a dokumenty sa sťahujú ako súbory. Nahrávanie ide ako multipart. Import bankového CSV a dávky nahrávania v Zdraví fungujú ako v aplikácii.", "**E-mail a sťahovanie**: poslanie nákupného zoznamu e-mailom cez API používa rovnaký hodinový a denný limit e-mailov ako aplikácia a obe sa počítajú spolu. Náhľady odkazov a sťahovanie obrázka želania sa počítajú do prísneho AI limitu. Zdieľacie odkazy a administrácia zostávajú len v aplikácii.", "**Bezpečné opakovanie**: pri akciách, ktoré vytvárajú alebo menia údaje, môžete poslať voliteľnú hlavičku `Idempotency-Key` (8 až 80 znakov: písmená, číslice a `. _ : -`). Ak ten istý kľúč pošlete znova pre tú istú požiadavku, napríklad po vypršaní času, vráti sa uložená odpoveď a akcia sa nevykoná dvakrát (uchováva sa 24 hodín). Ten istý kľúč s iným obsahom sa odmietne ako konflikt.", "**Pripojení asistenti**: prístupové tokeny AI asistentov pripojených cez ChatGPT alebo Claude fungujú aj na tomto API, s rovnakými oprávneniami, limitmi a záznamami auditu ako osobný token. Pozri [Pripojenie AI asistenta](connected-apps#what).", "**Jazyk**: pošlite `Accept-Language: sk`, `pl` alebo `en` a správy dostanete v tomto jazyku."]},
+        {"type": "tip", "text": "Token smie len to, čo smiete vy v aplikácii, a ešte menej podľa zaškrtnutých políčok. Chyba 403 alebo 404 zvyčajne znamená, že chýba políčko alebo váš vlastný prístup."}
+      ]
+    },
+    {
+      "id": "api-description",
+      "title": "Popis API",
+      "blocks": [
+        {"type": "p", "text": "V [Nastavenia > API prístup](/settings/api-access) odkaz **Stiahnuť popis API (OpenAPI)** dá strojovo čitateľný súbor so zoznamom všetkých akcií API, ich adries, polí a oprávnení, ktoré token potrebuje. Programy a AI asistenti ho môžu prečítať, aby API spoznali."},
+        {"type": "p", "text": "Súbor neobsahuje žiadne údaje ani tokeny. Po aktualizácii family hubu ho stiahnite znova, aby ste dostali nové akcie."}
+      ]
+    }
+  ]
+}

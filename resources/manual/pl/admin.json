@@ -11,7 +11,7 @@
       "id": "where",
       "title": "Gdzie są ustawienia administratora",
       "blocks": [
-        { "type": "p", "text": "Otwórz menu konta i wybierz **Ustawienia**. Jako administrator widzisz te sekcje: **Członkowie i dostęp**, **Dziennik zdarzeń**, **Konta finansowe**, **Wywołania AI**, **Agenci AI**, **Powiadomienia**, **Bezpieczeństwo** oraz **Wygląd i język**." },
+        { "type": "p", "text": "Otwórz menu konta i wybierz **Ustawienia**. Jako administrator widzisz te sekcje: **Członkowie i dostęp**, **Dziennik zdarzeń**, **Konta finansowe**, **Wywołania AI**, **Agenci AI**, **Dostęp do API**, **Powiadomienia**, **Bezpieczeństwo** oraz **Wygląd i język**." },
         { "type": "warning", "text": "Bycie administratorem nie daje dostępu do Zdrowia ani Finansów. Trzeba go nadać celowo, jak każdemu innemu członkowi." }
       ]
     },
@@ -90,7 +90,9 @@
           "**Dziadek lub babcia**: Zadania, Wishlist, Zakupy i Receptarz: edycja. Finanse i Zdrowie: brak.",
           "**Gość**: Zadania, Zakupy i Receptarz: tylko odczyt. Wszystko inne: brak."
         ] },
-        { "type": "p", "text": "Zakładka **Macierz uprawnień** pokazuje wszystkich członków i moduły w jednej tabeli, więc możesz sprawdzić wszystkich naraz. Zdrowie i Finanse są domyślnie ograniczone. Ustawienia są tylko dla administratorów. Przepisy są prywatne albo udostępnione przez autora i administrator nie ma wyjątku: widzi przepis tylko wtedy, gdy autor go udostępnił." }
+        { "type": "p", "text": "Zakładka **Macierz uprawnień** pokazuje wszystkich członków i moduły w jednej tabeli, więc możesz sprawdzić wszystkich naraz. Zdrowie i Finanse są domyślnie ograniczone. Ustawienia są tylko dla administratorów. Przepisy są prywatne albo udostępnione przez autora i administrator nie ma wyjątku: widzi przepis tylko wtedy, gdy autor go udostępnił." },
+        { "type": "p", "text": "Przełącznik **Asystenci AI (dostęp przez API)** pod modułami pozwala temu członkowi połączyć ze swoim kontem asystentów AI, takich jak Claude lub ChatGPT. Domyślnie jest wyłączony, a zestaw nigdy go nie włącza ani nie wyłącza. Administratorzy mają go zawsze, więc jest włączony i nie można go zmienić. Dziecko bez logowania go nie ma." },
+        { "type": "p", "text": "Przełącznik zapisuje się przyciskiem **Zapisz uprawnienia**. Jego wyłączenie natychmiast odłącza wszystkich asystentów tego członka. To, co członek robi potem, opisuje przewodnik łączenia asystentów." }
       ]
     },
     {
@@ -138,7 +140,7 @@
       "id": "audit-log",
       "title": "Dziennik zdarzeń",
       "blocks": [
-        { "type": "p", "text": "[Ustawienia > Dziennik zdarzeń](/settings/audit) zapisuje, kto co zrobił i kiedy: logowania, zaproszenia, zmiany uprawnień, zmiany bezpieczeństwa i dostęp do danych w Zdrowiu i Finansach. Nigdy nie zapisuje treści żadnego wpisu. Wpisy są przechowywane 2 lata." },
+        { "type": "p", "text": "[Ustawienia > Dziennik zdarzeń](/settings/audit) zapisuje, kto co zrobił i kiedy: logowania, zaproszenia, zmiany uprawnień, zmiany bezpieczeństwa i dostęp do danych w Zdrowiu i Finansach. Nigdy nie zapisuje treści żadnego wpisu. Wpisy są przechowywane 2 lata, wywołania API 1 rok. Zapisywane są też wywołania z tokenem API, z tokenem i czynnością (patrz [Dostęp do API](api-access#audit))." },
         { "type": "p", "text": "Użyj filtrów **Członek**, **Typ zdarzenia** i dat, a potem naciśnij **Zastosuj filtry**. Przydaje się przy pytaniach takich jak kto zmienił uprawnienie albo kto otworzył dokumentację." }
       ]
     },

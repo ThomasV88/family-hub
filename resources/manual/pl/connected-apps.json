@@ -1,0 +1,136 @@
+{
+  "id": "connected-apps",
+  "category": "account",
+  "order": 66,
+  "title": "Podłączanie asystenta AI",
+  "summary": "Jak pozwolić asystentowi, np. ChatGPT lub Claude, pracować z rodzinnym pomocnikiem jako Ty: kto może się połączyć, na co się zgadzasz, co asystent może, a czego nie, i jak go odłączyć.",
+  "covers": ["settings:connected_apps"],
+  "sections": [
+    {
+      "id": "what",
+      "title": "Co znaczy podłączyć asystenta",
+      "blocks": [
+        { "type": "p", "text": "Asystent AI, np. ChatGPT lub Claude, może pracować z rodzinnym pomocnikiem przez konektor (MCP). Działa **jako Ty**, z Twoimi własnymi, aktualnymi uprawnieniami: widzi tylko to, co Ty widzisz w aplikacji, i może zmieniać tylko to, co Ty możesz zmieniać, i to tylko w częściach, na które zgodziłeś się przy łączeniu." },
+        { "type": "list", "items": [
+          "Jeśli mu pozwolisz, może czytać i zmieniać **Zadania, Zakupy, Przepisy i Listę życzeń**. Te pola są domyślnie zaznaczone.",
+          "**Zdrowie** i **Finanse** są prywatne i **domyślnie wyłączone**. To osobne pola: zgoda na jedno nie oznacza zgody na drugie.",
+          "**Usuwanie** to osobna zgoda, również domyślnie wyłączona, i działa tylko w częściach, w których pozwoliłeś na zapis.",
+          "Nie może robić tego, czego Ty nie możesz. Jeśli Twój dostęp zostanie później zmniejszony, asystent natychmiast go traci."
+        ] },
+        { "type": "warning", "text": "Uwaga: asystent, który czyta tekst z zewnątrz (strony internetowe, e-maile, wiadomości, dokumenty), może dać się pokierować poleceniami ukrytymi w tym tekście. Nazywa się to prompt injection. Zdrowie, Finanse i usuwanie zostaw wyłączone, jeśli naprawdę ich nie potrzebujesz, i odłącz asystenta, jeśli zachowuje się dziwnie." }
+      ]
+    },
+    {
+      "id": "who-can",
+      "title": "Kto może się połączyć",
+      "blocks": [
+        { "type": "p", "text": "Tylko członkowie, którzy mają uprawnienie **Asystenci AI (dostęp przez API)** (nadaje je administrator w Ustawienia > Członkowie), oraz sam administrator. Żadna rola ani ustawienie wstępne nie daje go automatycznie. Członkowie, którzy nie mogą się logować, np. dzieci bez logowania, nigdy nie mogą podłączyć asystenta. Jeśli masz to uprawnienie, w Ustawieniach znajdziesz [Ustawienia > Połączone aplikacje](/settings/connected-apps)." }
+      ]
+    },
+    {
+      "id": "connect-chatgpt",
+      "title": "Połączenie z ChatGPT",
+      "blocks": [
+        { "type": "steps", "title": "Gdzie kliknąć", "items": [
+          "W ChatGPT dodaj własny konektor (aplikację używającą MCP) w jego ustawieniach.",
+          "Jako adres serwera wpisz `https://TWÓJ-ADRES/mcp`, gdzie TWÓJ-ADRES to adres Twojego rodzinnego pomocnika.",
+          "ChatGPT otworzy rodzinnego pomocnika. Zaloguj się, jeśli zostaniesz o to poproszony.",
+          "Sprawdź **ekran zgody** (zobacz **Na co się zgadzasz**) i naciśnij **Zezwól**."
+        ] },
+        { "type": "tip", "text": "We wbudowanej przeglądarce aplikacji logowanie przez Google może zostać odrzucone. Zaloguj się wtedy e-mailem i hasłem albo otwórz połączenie w Safari lub Chrome." }
+      ]
+    },
+    {
+      "id": "connect-claude",
+      "title": "Połączenie z Claude",
+      "blocks": [
+        { "type": "steps", "title": "Gdzie kliknąć", "items": [
+          "W Claude dodaj własny konektor w jego ustawieniach.",
+          "Jako adres serwera wpisz `https://TWÓJ-ADRES/mcp`.",
+          "Claude otworzy rodzinnego pomocnika. Zaloguj się, jeśli zostaniesz o to poproszony.",
+          "Sprawdź **ekran zgody** i naciśnij **Zezwól**."
+        ] },
+        { "type": "tip", "text": "Jeśli logowanie przez Google we wbudowanej przeglądarce aplikacji zostanie odrzucone, użyj e-maila i hasła albo otwórz połączenie w Safari lub Chrome." }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "Na co się zgadzasz",
+      "blocks": [
+        { "type": "p", "text": "Przed każdym połączeniem rodzinny pomocnik zawsze pokazuje ekran zgody. Podaje nazwę asystenta i adres, na który wróci, oraz listę części aplikacji z polami **Odczyt** i **Zapis**. Sprawdź adres i nazwę: jeśli to nie Ty zacząłeś połączenie, naciśnij **Odmów**." },
+        { "type": "list", "items": [
+          "**Domyślnie**: Zadania, Zakupy, Przepisy i Lista życzeń, odczyt i zapis. Nic więcej.",
+          "**Dane wrażliwe**: Finanse i Zdrowie są pokazane osobno i są **niezaznaczone**. Zdrowie ma własne pole dla dokumentów. Zaznacz je tylko, jeśli asystent naprawdę ich potrzebuje.",
+          "**Zezwól na usuwanie**: niezaznaczone i wymaga pola Zapis. Bez niego asystent nigdy niczego nie usunie.",
+          "Części aplikacji, do której nie masz dostępu, nie da się zaznaczyć.",
+          "**Potwierdzenie, że to Ty**: jeśli zaznaczysz Finanse, Zdrowie, dokumenty Zdrowia lub usuwanie, rodzinny pomocnik przed zezwoleniem ponownie poprosi o potwierdzenie tożsamości (hasło lub kod). Nie dotyczy to pól domyślnych.",
+          "**E-mail**: za każdym razem, gdy zezwolisz na połączenie, dostaniesz e-mail z nazwą asystenta i tym, co może, więc połączenie, którego nie wykonałeś Ty, nie przejdzie niezauważone."
+        ] },
+        { "type": "p", "text": "Tego samego asystenta możesz połączyć ponownie z innymi polami. Nowe połączenie zastępuje stare." }
+      ]
+    },
+    {
+      "id": "what-it-can-do",
+      "title": "Co asystent może, a czego nie",
+      "blocks": [
+        { "type": "table", "caption": "Co asystent może", "columns": ["Część", "Może", "Nie może"], "rows": [
+          ["Zadania", "Wyświetlać, czytać, dodawać, zmieniać, kończyć i pomijać zadania; wyświetlać członków", "Usuwać, jeśli nie zezwoliłeś na usuwanie"],
+          ["Zakupy", "Czytać i dodawać listy oraz pozycje, odhaczać pozycje, kopiować i kończyć listę", "Wysłać listę e-mailem; usuwać, jeśli nie zezwoliłeś na usuwanie"],
+          ["Przepisy", "Czytać, dodawać i zmieniać przepisy, oznaczać ulubione, dodać przepis do listy zakupów", "Wgrywać zdjęcia przepisów ani importować przepisów; usuwać, jeśli nie zezwolono"],
+          ["Lista życzeń", "Czytać listy i okazje, dodawać i zmieniać życzenia, rezerwować, anulować rezerwację, oznaczać jako otrzymane", "Obsługiwać obrazy; usuwać, jeśli nie zezwolono. Niespodzianki pozostają ukryte przed właścicielem listy jak w aplikacji"],
+          ["Finanse", "Tylko jeśli zaznaczone: czytać konta, kategorie, pozycje cykliczne i przegląd, dodawać i zmieniać transakcję", "Importować pliki bankowe, zmieniać budżety, kategorie lub reguły cykliczne, obsługiwać rachunki"],
+          ["Zdrowie", "Tylko jeśli zaznaczone: czytać osoby, wpisy i kartę awaryjną, dodawać i zmieniać alergie, leki, szczepienia i wizyty, czytać tekst dokumentów, jeśli zaznaczono Dokumenty", "Cokolwiek usuwać, wgrywać pliki, uruchamiać AI, potwierdzać wyniki ani udzielać zgód"]
+        ] },
+        { "type": "list", "items": [
+          "Niektóre rzeczy są dostępne tylko dla programów używających REST API (zobacz [Dostęp do API](api-access#using-the-api)), nigdy dla asystenta: pliki i zdjęcia, wgrywanie, uruchomienia AI, importy i wieloetapowe kreatory, usuwanie danych zdrowotnych oraz kroki potwierdzenia lub zgody.",
+          "Udostępnianie i administracja są tylko w aplikacji.",
+          "Asystent nie może wysłać listy zakupów e-mailem. Program używający API może i wtedy obowiązuje ten sam godzinowy i dzienny limit e-maili z listą co w aplikacji: liczą się razem."
+        ] }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Bezpieczne korzystanie",
+      "blocks": [
+        { "type": "list", "items": [
+          "Usuwanie i zmiany dotyczące pieniędzy są chronione przed przypadkowym powtórzeniem: jeśli asystent wyśle tę samą akcję dwa razy, wykona się tylko raz.",
+          "Wszystko, co robi asystent, trafia do Dziennika audytu jako akcja jego członka przez asystenta. Treść wpisów nigdy nie jest zapisywana.",
+          "Asystent ma te same limity wywołań co API, więc nie może zalać aplikacji.",
+          "Daj asystentowi tylko to, czego potrzebuje. Zdrowie, Finanse i usuwanie zostaw wyłączone, jeśli ich nie potrzebujesz, z powodu prompt injection (zobacz ostrzeżenie wyżej).",
+          "Jeśli nie jesteś pewien połączenia, odłącz je. Nic nie tracisz: możesz się połączyć ponownie w dowolnej chwili."
+        ] }
+      ]
+    },
+    {
+      "id": "disconnect",
+      "title": "Odłączanie i co zatrzymuje asystenta",
+      "blocks": [
+        { "type": "steps", "title": "Gdzie kliknąć", "items": [
+          "Otwórz [Ustawienia > Połączone aplikacje](/settings/connected-apps).",
+          "Znajdź asystenta na liście. Widać, co może i kiedy był ostatnio używany.",
+          "Naciśnij **Odłącz** i potwierdź przyciskiem **Odłącz asystenta**."
+        ] },
+        { "type": "p", "text": "Zgodę możesz w ten sposób wycofać w dowolnej chwili. Asystent natychmiast przestaje działać. Odłączone połączenia zostają na liście około 30 dni." },
+        { "type": "list", "items": [
+          "Administrator widzi połączenia wszystkich członków i może użyć **Odłącz wszystkich asystentów**. Osobiste tokeny API nie są tym objęte.",
+          "**Odłącz wszystko** w [Dostępie do API](api-access#list-revoke) odłącza także asystentów.",
+          "Asystent zatrzymuje się też natychmiast, gdy administrator odbierze Ci dostęp przez API, gdy wyłączony jest przełącznik API (główny wyłącznik **Dostęp do API** lub **Asystenci AI (dostęp przez API)** w uprawnieniach), gdy nie możesz się już logować albo gdy stracisz dostęp do części aplikacji (traci wtedy tylko tę część).",
+          "Jeśli stary token połączenia zostanie użyty po raz drugi po odnowieniu, rodzinny pomocnik z ostrożności odłączy to połączenie."
+        ] }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Gdy coś nie działa",
+      "blocks": [
+        { "type": "list", "items": [
+          "**Asystent mówi, że sesja wygasła, lub prosi o zalogowanie**: połączenie zostało odłączone albo wygasło. Usuń konektor w asystencie i połącz go ponownie.",
+          "**Strona każe zapytać administratora**: nie masz uprawnienia Asystenci AI (dostęp przez API). Poproś administratora o nadanie go w Ustawienia > Członkowie.",
+          "**Brakuje narzędzia lub części**: nie była zaznaczona na ekranie zgody albo nie masz do niej dostępu w aplikacji. Połącz się ponownie i zaznacz ją, jeśli jej chcesz.",
+          "**Potwierdzenie tożsamości wciąż się pojawia**: jest potrzebne dla Finansów, Zdrowia i usuwania. Potwierdź hasłem lub kodem.",
+          "**Logowanie przez Google w aplikacji asystenta nie działa**: użyj e-maila i hasła albo otwórz połączenie w Safari lub Chrome."
+        ] }
+      ]
+    }
+  ]
+}

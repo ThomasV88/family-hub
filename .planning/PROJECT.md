@@ -8,14 +8,18 @@ A shared web app (responsive, installable as PWA) for an extended family to orga
 
 The whole family can track shared tasks together in one trusted place, with per-member, per-module permissions so private data (health, money) stays private.
 
-## Current Milestone: v1.1 Rebranding and bulk document upload
+## Current Milestone: v1.2 API + MCP server
 
-**Goal:** Give the app its new FamilyHUB identity (GitHub #13) and let the owner upload many medical documents at once and review the AI results one by one, resumably (GitHub #14).
+**Goal:** Give AI agents the same capabilities as the app's users through a token-secured REST API and a remote MCP server hosted inside the existing Laravel app (GitHub #30), with sensitive modules (health, finance) opt-in per token.
 
 **Target features:**
-- Rebranding from the supplied brand kit: logo, favicons, PWA icons and colour tokens (logo + icons + colours, typography unchanged)
-- Bulk medical document upload with sequential AI processing, per-finding approve/reject, "Continue", re-scan, and brightness/contrast/black-and-white adjustment applied to the AI copy only
-- Server-side resumable batches (one person per batch, 30-day auto-expiry, quota pause and resume)
+- REST API under `/api` exposing every module a user can use; JWT access tokens bound to a user (inherit that user's per-module permissions) plus scopes (module + read/write); health and finance scopes are off by default and granted explicitly at consent time; every use audit-logged; tokens revocable and listable in settings
+- Remote MCP server under `/mcp` (Streamable HTTP, initialize / notifications/initialized / tools/list / tools/call) with tools carrying name, description, JSON Schema and readOnly annotations, server-side input validation
+- OAuth 2.1 Authorization Code + PKCE (S256) with discovery metadata and refresh tokens, separate clients and callback URLs per platform
+- Acceptance tests on a real phone: ChatGPT (iPhone) first, then Claude; Gemini only if an eligible account exists
+- Standing rule: every future app change must also surface in the API and MCP tools
+
+(Milestone v1.1, rebranding and bulk document upload, is shipped but not yet formally archived.)
 
 ## Requirements
 
@@ -38,6 +42,7 @@ The whole family can track shared tasks together in one trusted place, with per-
 
 - [ ] Rebranding from the FamilyHUB brand kit (#13), see REQUIREMENTS.md BRAND-*
 - [ ] Bulk upload and sequential review of medical documents (#14), see REQUIREMENTS.md BULK-*
+- [ ] API and MCP server for AI agents (#30), see REQUIREMENTS.md once defined (API-*, MCP-*, OAUTH-*)
 
 ### Out of Scope
 
@@ -92,4 +97,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-18 after starting milestone v1.1*
+*Last updated: 2026-12-03 after starting milestone v1.2*

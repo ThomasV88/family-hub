@@ -3,6 +3,7 @@
 use App\Access\AccessLevel;
 use App\Access\Module;
 use App\Access\Preset;
+use App\Models\User;
 
 function levelsOf(Preset $preset): array
 {
@@ -31,4 +32,11 @@ it('covers all six modules in every preset', function () {
 
 it('marks only finance and health as audited', function () {
     expect(array_values(array_filter(Module::cases(), fn (Module $m) => $m->audited())))->toBe([Module::Finance, Module::Health]);
+});
+
+it('never changes api_access when a preset is applied', function () {
+    foreach (Preset::cases() as $preset) {
+        $user = User::factory()->withPreset($preset)->create();
+        expect($user->fresh()->api_access)->toBeFalse();
+    }
 });

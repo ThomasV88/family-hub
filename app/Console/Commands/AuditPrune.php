@@ -9,7 +9,7 @@ class AuditPrune extends Command
 {
     protected $signature = 'audit:prune';
 
-    protected $description = 'Delete audit rows older than 2 years (owner database role only)';
+    protected $description = 'Delete API call audit rows older than 1 year and all other audit rows older than 2 years (owner database role only)';
 
     public function handle(): int
     {
@@ -23,7 +23,7 @@ class AuditPrune extends Command
         $count = DB::transaction(function (): int {
             DB::statement("set local audit.prune = 'on'");
 
-            return DB::delete("delete from audit_logs where occurred_at < now() - interval '2 years'");
+            return DB::delete("delete from audit_logs where occurred_at < now() - interval '2 years' or (event = 'api_call' and occurred_at < now() - interval '1 year')");
         });
         $this->info("Pruned {$count} audit rows.");
 

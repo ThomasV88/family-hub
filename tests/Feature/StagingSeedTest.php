@@ -68,6 +68,15 @@ it('seeds six synthetic members, one synthetic admin and one synthetic child on 
         ->and(User::where('is_admin', true)->first()->email)->toBe('admin@example.test');
 });
 
+it('gives API access to the demo parent only', function () {
+    setEnv('staging');
+
+    $this->artisan('staging:seed --force')->assertExitCode(0);
+
+    $with = User::where('api_access', true)->get();
+    expect($with)->toHaveCount(1)->and($with->first()->email)->toBe('sk_sk.1@example.test');
+});
+
 it('gives members preset grants (plus the demo health and finance grants) and the admin none', function () {
     setEnv('staging');
 
