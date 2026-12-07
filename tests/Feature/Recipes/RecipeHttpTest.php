@@ -201,7 +201,7 @@ it('creates two recipes when no token is sent (older clients) and enforces uniqu
 
     $token = 'tok-'.str_repeat('c3', 12);
     Recipe::query()->limit(2)->get()->each(fn ($r) => DB::table('recipes')->where('id', $r->id)->update(['client_token' => null]));
-    DB::table('recipes')->where('id', Recipe::query()->value('id'))->update(['client_token' => $token]);
+    DB::table('recipes')->where('id', Recipe::query()->orderBy('id')->value('id'))->update(['client_token' => $token]);
     expect(fn () => DB::table('recipes')->where('id', Recipe::query()->orderByDesc('id')->value('id'))->update(['client_token' => $token]))
         ->toThrow(UniqueConstraintViolationException::class);
 });
